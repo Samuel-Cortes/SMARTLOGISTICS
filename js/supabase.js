@@ -4,6 +4,6 @@
 // la base de datos (ver supabase/migrations).
 
 const SUPABASE_URL = "https://tlnptbnaowykaanhvitq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_K-ndZrIKTrgvzIIfL8DQDA_8ZaAU7zC";
+const SUPABASE_KEY = "sb_publishable_Zk8jlur1ztImRyJFIrjRgQ_VWKHuEI1";
 
 window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
