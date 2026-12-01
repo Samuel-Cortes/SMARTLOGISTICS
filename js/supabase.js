@@ -6,4 +6,11 @@
 const SUPABASE_URL = "https://tlnptbnaowykaanhvitq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Zk8jlur1ztImRyJFIrjRgQ_VWKHuEI1";
 
-window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// El panel de superadmin (<html data-zona="admin">) guarda su sesión aparte y
+// solo en la pestaña: se cierra al cerrar la pestaña y no se mezcla con una
+// sesión de trabajador o empresa abierta en el mismo navegador.
+const ZONA_ADMIN = document.documentElement.dataset.zona === "admin";
+
+window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, ZONA_ADMIN
+  ? { auth: { storage: window.sessionStorage, storageKey: "smart-logistics:admin-auth", detectSessionInUrl: false } }
+  : undefined);

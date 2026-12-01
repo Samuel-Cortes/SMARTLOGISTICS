@@ -159,8 +159,10 @@ const SL = (() => {
     return new Promise(() => {});
   }
 
-  // Exige sesión del modo indicado; devuelve el contexto del usuario
-  async function iniciarPanel(modo) {
+  // Exige sesión del modo indicado; devuelve el contexto del usuario.
+  // Una empresa que el superadmin aún no aprueba (o que rechazó o suspendió)
+  // solo puede ver la pantalla "en revisión" (opciones.permitirNoAprobada).
+  async function iniciarPanel(modo, opciones = {}) {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return redirigir(LOGIN[modo]);
 
@@ -182,6 +184,9 @@ const SL = (() => {
         }
         contexto.coordinador = coordinador;
         contexto.empresa = coordinador.empresa;
+        if (contexto.empresa.estado_validacion !== "APROBADA" && !opciones.permitirNoAprobada) {
+          return redirigir("../empresa/en-revision.html");
+        }
       }
     } catch (error) {
       console.error("No fue posible cargar la sesión.", error);

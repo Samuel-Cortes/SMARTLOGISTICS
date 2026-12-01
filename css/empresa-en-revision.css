@@ -1,0 +1,62 @@
+/* =========================================================
+   Smart Logistics — Empresa en revisión / rechazada / suspendida
+   ========================================================= */
+
+.review-box[aria-busy="true"] .auth-head,
+.review-box[aria-busy="true"] .review-data,
+.review-box[aria-busy="true"] .info-box {
+  visibility: hidden;
+}
+
+.review-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 100, 103, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 100, 103, 0.12);
+  color: #ffb3b4;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.review-reason strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.review-reason p {
+  white-space: pre-line;
+}
+
+.review-data {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-md);
+  background: var(--white-05);
+}
+
+.review-data div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.review-data dt {
+  color: var(--white-50);
+}
+
+.review-data dd {
+  min-width: 0;
+  color: var(--white);
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
