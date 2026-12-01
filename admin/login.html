@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-zona="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tlnptbnaowykaanhvitq.supabase.co wss://tlnptbnaowykaanhvitq.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Administración · Smart Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/accesibilidad.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <div class="auth-shell">
+    <aside class="auth-aside admin-aside">
+      <div class="auth-aside__top">
+        <span class="logo">
+          <span class="logo__mark">SL</span>
+          <span class="logo__text">
+            <span class="logo__title">SMART</span>
+            <span class="logo__subtitle">LOGISTICS</span>
+          </span>
+        </span>
+        <div class="auth-aside__intro">
+          <h2 class="auth-aside__title">Administración de la plataforma</h2>
+          <p class="auth-aside__text">Área restringida. Cada ingreso y cada acción quedan registrados en la bitácora de auditoría.</p>
+        </div>
+        <ul class="checklist">
+          <li class="checklist__item"><span class="check">✓</span>Contraseña y código de verificación (MFA)</li>
+          <li class="checklist__item"><span class="check">✓</span>La sesión se cierra al cerrar la pestaña</li>
+          <li class="checklist__item"><span class="check">✓</span>Cierre automático tras 15 minutos sin actividad</li>
+        </ul>
+      </div>
+      <p class="auth-aside__copy">© 2026 Smart Logistics</p>
+    </aside>
+
+    <main class="auth-main" id="contenido" tabindex="-1">
+      <div class="auth-box">
+        <h1 class="auth-title">Panel de administración</h1>
+        <p class="auth-subtitle" id="admin-subtitulo">Ingresa con tu cuenta de superadmin</p>
+
+        <p class="notice admin-notice" id="admin-aviso" role="status" hidden></p>
+
+        <!-- Paso 1 · Correo y contraseña -->
+        <form class="form" id="paso-clave" novalidate>
+          <div class="notice admin-badge"><span aria-hidden="true">🛡️</span> Acceso exclusivo del superadmin</div>
+          <div class="field">
+            <label class="field__label" for="email">Correo electrónico <span class="req">*</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="password">Contraseña <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+              <button class="input-group__btn" type="button" aria-label="Mostrar contraseña" aria-pressed="false">👁</button>
+            </div>
+          </div>
+          <p class="form__status" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Continuar</button>
+        </form>
+
+        <!-- Paso 2a · Primera vez: registrar la app de autenticación -->
+        <form class="form" id="paso-enrolar" novalidate hidden>
+          <div class="admin-mfa-intro">
+            <h2>Activa la verificación en dos pasos</h2>
+            <p>Escanea este código con una app de autenticación (Google Authenticator, Microsoft Authenticator, 1Password, Authy…). Es obligatoria para entrar al panel.</p>
+          </div>
+          <div class="admin-qr">
+            <img id="mfa-qr" alt="Código QR para registrar Smart Logistics en tu app de autenticación" width="200" height="200">
+          </div>
+          <details class="admin-secret">
+            <summary>¿No puedes escanear? Ingresa la clave a mano</summary>
+            <code id="mfa-secreto"></code>
+          </details>
+          <div class="field">
+            <label class="field__label" for="codigo-enrolar">Código de 6 dígitos <span class="req">*</span></label>
+            <input class="input admin-code" id="codigo-enrolar" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          </div>
+          <p class="form__status" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Activar y entrar</button>
+          <button type="button" class="btn btn--ghost btn--block" data-cancelar>Cancelar</button>
+        </form>
+
+        <!-- Paso 2b · Código de la app de autenticación -->
+        <form class="form" id="paso-codigo" novalidate hidden>
+          <div class="admin-mfa-intro">
+            <h2>Verificación en dos pasos</h2>
+            <p>Abre tu app de autenticación e ingresa el código de 6 dígitos de Smart Logistics.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="codigo">Código de 6 dígitos <span class="req">*</span></label>
+            <input class="input admin-code" id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          </div>
+          <p class="form__status" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Verificar y entrar</button>
+          <button type="button" class="btn btn--ghost btn--block" data-cancelar>Cancelar</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin-login.js"></script>
+</body>
+</html>
