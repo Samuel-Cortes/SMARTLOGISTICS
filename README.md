@@ -15,13 +15,11 @@ Plataforma web que conecta a **trabajadores logísticos** con las **empresas** q
 
 ---
 
-## 👥 Integrantes
+## 👥 Integrante
 
-| Nombre completo | Código |
+| Nombre completo 
 |---|---|
-| Samuel Cortés Páez | 1202850 |
-| Jonatan David Benavides Mora | 1202860 |
-| Andrés Sánchez | 1202828 |
+| Samuel Cortés Páez 
 
 ---
 
