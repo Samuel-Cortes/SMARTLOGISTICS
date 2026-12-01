@@ -4,11 +4,14 @@ Plataforma web que conecta a **trabajadores logísticos** con las **empresas** q
 
 | | Enlace |
 |---|---|
-| 🚀 Sitio publicado | https://tecnologias-2026-2.github.io/SMARTLOGISTICS/ |
+| 🚀 Sitio publicado | https://samuel-cortes.github.io/SMARTLOGISTICS/ |
+| 💻 Repositorio | https://github.com/Samuel-Cortes/SMARTLOGISTICS |
 | 🎨 Prototipo en Figma | https://www.figma.com/design/9Deq4FV8q5Fo29FYCCl4Mm/Untitled?node-id=8-3&t=aw6M8h1xU90aWpyA-0 |
 | 📄 Documento de ingeniería | [docs/Smart_Logistics_Documento_Ingenieria.pdf](docs/Smart_Logistics_Documento_Ingenieria.pdf) |
 
 > Proyecto del curso **Tecnologías del Internet** · 2026-2
+>
+> Desde diciembre de 2026 el proyecto continúa en este repositorio. La copia original en `Tecnologias-2026-2/SMARTLOGISTICS` ya no se mantiene.
 
 ---
 
@@ -411,7 +414,7 @@ SMARTLOGISTICS/
 1. Clonar el repositorio:
 
    ```bash
-   git clone https://github.com/Tecnologias-2026-2/SMARTLOGISTICS.git
+   git clone https://github.com/Samuel-Cortes/SMARTLOGISTICS.git
    cd SMARTLOGISTICS
    ```
 
@@ -458,7 +461,7 @@ El proyecto ya está creado y configurado; estos pasos sirven para recrearlo des
 1. Crear un proyecto en [supabase.com](https://supabase.com) (región São Paulo).
 2. En **SQL Editor**, ejecutar en orden los archivos de [`supabase/migrations/`](supabase/migrations) y luego [`supabase/seed.sql`](supabase/seed.sql).
 3. En **Authentication → Sign In / Providers → Email**: desactivar **Confirm email** (para que el registro entre directo) y poner **Email OTP Expiration** en `1800` segundos (el enlace de recuperación dura 30 minutos, RF-05).
-4. En **Authentication → URL Configuration**: *Site URL* `https://tecnologias-2026-2.github.io/SMARTLOGISTICS/` y, en *Redirect URLs*, `https://tecnologias-2026-2.github.io/SMARTLOGISTICS/**` y `http://localhost:5173/**`.
+4. En **Authentication → URL Configuration**: *Site URL* `https://samuel-cortes.github.io/SMARTLOGISTICS/` y, en *Redirect URLs*, `https://samuel-cortes.github.io/SMARTLOGISTICS/**` y `http://localhost:5173/**`.
 5. Copiar la URL del proyecto y la clave publicable (**Project Settings → API Keys**) en [`js/supabase.js`](js/supabase.js).
 
 > El servidor de correo incluido en Supabase envía pocos correos por hora y solo a los correos del equipo del proyecto. Para enviar recuperaciones a cualquier persona hay que configurar un SMTP propio en **Authentication → Emails → SMTP Settings**.
@@ -469,7 +472,7 @@ El sitio se publica con **GitHub Pages** desde la rama `main`:
 
 1. En el repositorio, ir a **Settings → Pages**.
 2. En *Build and deployment*, elegir **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-3. Guardar. El sitio queda disponible en https://tecnologias-2026-2.github.io/SMARTLOGISTICS/ y se actualiza con cada cambio que llega a `main`.
+3. Guardar. El sitio queda disponible en https://samuel-cortes.github.io/SMARTLOGISTICS/ y se actualiza con cada cambio que llega a `main`.
 
 ---
 
