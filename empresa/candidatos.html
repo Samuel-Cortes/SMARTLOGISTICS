@@ -99,7 +99,12 @@
                 <option value="4.8">4.8</option>
               </select>
             </label>
+            <label class="cert-filter">
+              <input type="checkbox" id="candidate-only-certified">
+              <span>🎓 Solo con certificaciones</span>
+            </label>
           </div>
+          <p class="candidates-required" id="candidates-required" hidden></p>
           <div class="candidates-tabs" role="group" aria-label="Filtrar candidatos por estado">
             <button class="candidates-tab is-active" type="button" data-filter="all" aria-pressed="true">Todos (<span data-count="all">0</span>)</button>
             <button class="candidates-tab" type="button" data-filter="review" aria-pressed="false">En revisión (<span data-count="review">0</span>)</button>
@@ -145,6 +150,12 @@
         <section class="profile-card" aria-labelledby="profile-skills-title">
           <h2 id="profile-skills-title">Habilidades</h2>
           <ul class="profile-skills" id="profile-skills"></ul>
+        </section>
+        <section class="profile-card" aria-labelledby="profile-certs-title">
+          <h2 id="profile-certs-title">Certificaciones</h2>
+          <p class="profile-certs__note">Declaradas por el trabajador. Abre el archivo para revisarlo antes de seleccionarlo.</p>
+          <p class="sl-inline-error" id="profile-certs-error" role="alert" hidden></p>
+          <ul class="profile-certs" id="profile-certs"></ul>
         </section>
         <section class="profile-card" aria-labelledby="profile-history-title">
           <h2 id="profile-history-title">Historial laboral</h2>

@@ -301,6 +301,177 @@
   line-height: 16px;
 }
 
+/* ---------- Certificaciones ---------- */
+.certs-panel {
+  padding: 20px;
+}
+
+.certs-panel__intro {
+  margin-top: 6px;
+  color: #62748e;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.certs-notice,
+.certs-panel .sl-inline-error {
+  margin-top: 14px;
+}
+
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 10px;
+  border: 1px solid #bedbff;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1447e6;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: middle;
+}
+
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.cert-list .sl-empty {
+  grid-column: 1 / -1;
+  color: #62748e;
+  font-size: 13px;
+}
+
+.cert-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.cert-item--expired {
+  background: #fff;
+  opacity: 0.75;
+}
+
+.cert-item__icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  background: #dbeafe;
+  font-size: 20px;
+}
+
+.cert-item__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cert-item__body strong {
+  color: #17233b;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.cert-item__body span {
+  color: #62748e;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cert-tag {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.cert-tag--valid {
+  background: #d0fae5;
+  color: #007a52;
+}
+
+.cert-tag--soon {
+  background: #fef3c6;
+  color: #973c00;
+}
+
+.cert-tag--expired {
+  background: #ffe2e2;
+  color: #b42318;
+}
+
+.cert-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.cert-item__actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #155dfc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cert-item__actions button:hover {
+  text-decoration: underline;
+}
+
+.cert-item__actions .cert-item__delete {
+  color: #b42318;
+}
+
+.cert-editor-dialog .profile-editor__fields small {
+  color: #7588a3;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.cert-editor-dialog .profile-editor__fields select,
+.cert-editor-dialog .profile-editor__fields input[type="file"] {
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 18px;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.cert-editor-dialog .profile-editor__fields select:focus,
+.cert-editor-dialog .profile-editor__fields input[type="file"]:focus {
+  border-color: #155dfc;
+  box-shadow: 0 0 0 4px rgba(21, 93, 252, 0.12);
+}
+
 .skills-editor-dialog {
   margin: auto;
   width: min(540px, calc(100% - 48px));
