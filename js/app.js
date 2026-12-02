@@ -94,6 +94,45 @@ const SL = (() => {
     return `${convocatoria.fecha} ${hora(convocatoria.hora_fin)}` <= ahoraColombia();
   }
 
+  // ---------- Certificaciones del auxiliar ----------
+  // Una certificación cuenta si no ha vencido en la fecha indicada (por
+  // defecto, hoy en Colombia). Sin fecha de vencimiento no vence.
+  function certificacionVigente(certificacion, enFecha) {
+    const dia = enFecha || ahoraColombia().slice(0, 10);
+    return !certificacion.fecha_vencimiento || certificacion.fecha_vencimiento >= dia;
+  }
+
+  function certificacionesVigentes(lista, enFecha) {
+    return (lista || []).filter((item) => certificacionVigente(item, enFecha));
+  }
+
+  // Catálogo de tipos (alturas, alimentos…), cargado una sola vez
+  let catalogoCertificacionesPromesa = null;
+  function catalogoCertificaciones() {
+    if (!catalogoCertificacionesPromesa) {
+      catalogoCertificacionesPromesa = sb.from("catalogo_certificacion").select("*").order("orden").then(datos)
+        .catch((error) => {
+          catalogoCertificacionesPromesa = null;
+          throw error;
+        });
+    }
+    return catalogoCertificacionesPromesa;
+  }
+
+  // Casillas para que la empresa elija las certificaciones exigidas
+  // ("Otra" no se puede exigir: no hay forma de compararla).
+  function pintarSelectorCertificaciones(contenedor, catalogo, seleccionadas = []) {
+    contenedor.innerHTML = catalogo.filter((tipo) => tipo.codigo !== "OTRA").map((tipo) => `
+      <label>
+        <input type="checkbox" value="${tipo.codigo}"${seleccionadas.includes(tipo.codigo) ? " checked" : ""}>
+        <span>${tipo.icono} ${escapeHTML(tipo.nombre)}</span>
+      </label>`).join("");
+  }
+
+  function certificacionesElegidas(contenedor) {
+    return [...contenedor.querySelectorAll("input:checked")].map((input) => input.value);
+  }
+
   // Estado visible de una convocatoria según su estado, fecha, hora y plazas.
   // La base de datos pasa a FINALIZADA cada 5 minutos las que ya terminaron;
   // aquí se calcula al instante para no esperar a esa tarea.
@@ -280,6 +319,8 @@ const SL = (() => {
     fecha, hora, horario, dinero, hoyISO, calificacion, porcentaje, nombreCompleto, iniciales,
     colorAvatar, categoria, escapeHTML, ordenar, estadoConvocatoria, puedeRevocar, textoRevocacion,
     ahoraColombia, convocatoriaIniciada, convocatoriaTerminada, indicadores, llenarCampos,
-    pintarAvatar, mensajeError, datos, iniciarPanel, mostrarErrorGlobal, CATEGORIAS
+    pintarAvatar, mensajeError, datos, iniciarPanel, mostrarErrorGlobal, CATEGORIAS,
+    certificacionVigente, certificacionesVigentes, catalogoCertificaciones,
+    pintarSelectorCertificaciones, certificacionesElegidas
   };
 })();

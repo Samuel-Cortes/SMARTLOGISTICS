@@ -20,14 +20,32 @@ let offers = [];
 let appliedIds = new Set();
 let selectedOffer = null;
 let activeCategory = "all";
+let catalogo = [];
+let misCertificaciones = [];
 
 const byId = (id) => offers.find((offer) => String(offer.id) === String(id));
+
+// ---------- Certificaciones exigidas ----------
+const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "🎓", orden: 0 };
+const certsExigidas = (offer) => (offer.convocatoria_certificacion || []).map((item) => item.tipo)
+  .sort((a, b) => tipoCert(a).orden - tipoCert(b).orden);
+
+// Exigidas que no tengo vigentes el día del servicio
+function certsFaltantes(offer) {
+  const vigentes = SL.certificacionesVigentes(misCertificaciones, offer.fecha);
+  return certsExigidas(offer).filter((codigo) => !vigentes.some((cert) => cert.tipo === codigo));
+}
 
 // ---------- Listado ----------
 function renderCards() {
   offerList.innerHTML = offers.map((offer) => {
     const cat = SL.categoria(offer.categoria);
     const company = offer.empresa;
+    const exigidas = certsExigidas(offer);
+    const faltan = certsFaltantes(offer).length > 0;
+    const certPill = exigidas.length
+      ? `<span class="cert-required-pill${faltan ? " cert-required-pill--missing" : ""}" title="${SL.escapeHTML(exigidas.map((codigo) => tipoCert(codigo).nombre).join(", "))}">🎓 ${faltan ? "Exige certificación que no tienes" : "Exige certificación · la tienes"}</span>`
+      : "";
     return `
       <article class="offer-card listing-card" data-id="${offer.id}" data-category="${cat.filtro}" data-date="${offer.fecha}" data-pay="${offer.remuneracion}">
         <span class="offer-card__icon" aria-hidden="true">${cat.icon}</span>
@@ -41,7 +59,7 @@ function renderCards() {
             <span>📍 ${SL.escapeHTML(offer.ubicacion)}</span><span>🗓️ ${SL.fecha(offer.fecha)}</span><span>◷ ${SL.horario(offer)}</span>
           </div>
           <div class="listing-card__pay-row">
-            <strong class="offer-card__pay">${SL.dinero(offer.remuneracion)} COP</strong><span class="places-pill">${offer.plazas_disponibles}/${offer.plazas_totales} plazas</span>
+            <strong class="offer-card__pay">${SL.dinero(offer.remuneracion)} COP</strong><span class="places-pill">${offer.plazas_disponibles}/${offer.plazas_totales} plazas</span>${certPill}
           </div>
           <a class="offer-detail-link" href="#oferta-${offer.id}">${appliedIds.has(offer.id) ? "Ya postulaste · Ver detalle" : "Ver detalle"} <span aria-hidden="true">→</span></a>
         </div>
@@ -104,6 +122,17 @@ function fillDetail(offer) {
     ? requirements.map((item) => `<li>${SL.escapeHTML(item.descripcion)}</li>`).join("")
     : "<li>Sin requisitos adicionales.</li>";
 
+  const exigidas = certsExigidas(offer);
+  const faltantes = certsFaltantes(offer);
+  document.querySelector("#detail-certs").hidden = !exigidas.length;
+  document.querySelector("#detail-certs-note").hidden = !faltantes.length || appliedIds.has(offer.id);
+  document.querySelector("#detail-certs-list").innerHTML = exigidas.map((codigo) => {
+    const tipo = tipoCert(codigo);
+    const falta = faltantes.includes(codigo);
+    return `<li><span aria-hidden="true">${tipo.icono}</span> ${SL.escapeHTML(tipo.nombre)}
+      <span class="required-certs__status required-certs__status--${falta ? "missing" : "ok"}">${falta ? "Te falta" : "✓ La tienes"}</span></li>`;
+  }).join("");
+
   text("#panel-company", company.razon_social);
   text("#panel-rating", rating);
   document.querySelector("#panel-verified").hidden = !company.verificada;
@@ -116,8 +145,11 @@ function fillDetail(offer) {
 
 function updateApplyButton(offer) {
   const applied = appliedIds.has(offer.id);
-  applyButton.disabled = applied || offer.plazas_disponibles === 0;
-  applyButton.textContent = applied ? "Ya postulaste" : offer.plazas_disponibles === 0 ? "Sin plazas" : "Postularme";
+  const missing = certsFaltantes(offer).length > 0;
+  applyButton.disabled = applied || offer.plazas_disponibles === 0 || missing;
+  applyButton.textContent = applied ? "Ya postulaste"
+    : offer.plazas_disponibles === 0 ? "Sin plazas"
+      : missing ? "Te falta una certificación" : "Postularme";
 }
 
 function updateView() {
@@ -205,15 +237,19 @@ window.addEventListener("hashchange", updateView);
 (async () => {
   const ctx = await SL.iniciarPanel("TRABAJADOR");
   try {
-    const [loadedOffers, mine] = await Promise.all([
+    const [loadedOffers, mine, tipos, certs] = await Promise.all([
       sb.from("convocatoria")
-        .select("*, empresa(razon_social, verificada, valoracion), requisito(descripcion, orden)")
+        .select("*, empresa(razon_social, verificada, valoracion), requisito(descripcion, orden), convocatoria_certificacion(tipo)")
         .eq("estado", "ACTIVA")
         .gte("fecha", SL.hoyISO())
         .order("fecha")
         .then(SL.datos),
-      sb.from("postulacion").select("id_convocatoria").eq("id_trabajador", ctx.uid).then(SL.datos)
+      sb.from("postulacion").select("id_convocatoria").eq("id_trabajador", ctx.uid).then(SL.datos),
+      SL.catalogoCertificaciones(),
+      sb.from("certificacion").select("tipo, fecha_vencimiento").eq("id_trabajador", ctx.uid).then(SL.datos)
     ]);
+    catalogo = tipos;
+    misCertificaciones = certs;
     // Las de hoy cuyo servicio ya empezó no reciben postulaciones
     offers = loadedOffers.filter((offer) => !SL.convocatoriaIniciada(offer));
     appliedIds = new Set(mine.map((application) => application.id_convocatoria));

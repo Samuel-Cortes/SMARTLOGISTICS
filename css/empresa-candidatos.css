@@ -638,3 +638,132 @@
   font-size: 14px;
   appearance: none;
 }
+
+/* ---------- Certificaciones de los candidatos ---------- */
+.cert-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #314158;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cert-filter input {
+  width: 16px;
+  height: 16px;
+  accent-color: #155dfc;
+}
+
+.candidates-required {
+  padding: 10px 14px;
+  border: 1px solid #bedbff;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1447e6;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.candidate-cell__text .cert-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: none;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1447e6;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.candidate-cell__text .cert-chip--missing {
+  background: #fef3c6;
+  color: #973c00;
+  white-space: normal;
+}
+
+.profile-certs__note {
+  margin: -4px 0 12px;
+  color: #62748e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.profile-certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+.profile-certs .sl-empty {
+  grid-column: 1 / -1;
+  color: #62748e;
+  font-size: 13px;
+}
+
+.profile-cert {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.profile-cert--expired {
+  opacity: 0.7;
+}
+
+.profile-cert__icon {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.profile-cert__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-cert__body strong {
+  color: #0f172b;
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.profile-cert__body span {
+  color: #62748e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.profile-cert__body .profile-cert__expired {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.profile-cert__body button {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #155dfc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-cert__body button:hover {
+  text-decoration: underline;
+}

@@ -9,6 +9,7 @@ const postingId = Number(params.get("id"));
 const form = document.querySelector("#edit-posting-form");
 const rows = [...document.querySelectorAll(".detail-row")];
 let posting = null;
+let catalogo = [];
 
 function showError(message) {
   let error = form.querySelector(".posting-form__error");
@@ -32,6 +33,13 @@ function renderValue(row) {
     target.innerHTML = value.length
       ? `<ul>${value.map((item) => `<li>${SL.escapeHTML(item)}</li>`).join("")}</ul>`
       : "Sin requisitos";
+  } else if (key === "certifications") {
+    target.innerHTML = value.length
+      ? `<div class="cert-chips">${value.map((codigo) => {
+        const tipo = catalogo.find((item) => item.codigo === codigo) || { icono: "🎓", nombre: codigo };
+        return `<span>${tipo.icono} ${SL.escapeHTML(tipo.nombre)}</span>`;
+      }).join("")}</div>`
+      : "Ninguna: cualquier auxiliar puede postularse";
   } else if (key === "workers") {
     target.textContent = `${ICONS.workers}${value} trabajadores`;
   } else if (key === "date") {
@@ -74,19 +82,32 @@ function openEditor(row) {
     control = `<input id="${id}" type="text" value="${SL.escapeHTML(String(value))}">`;
   }
   const label = row.querySelector(".detail-row__label").textContent;
-  row.querySelector("[data-value]").innerHTML =
-    `<div class="posting-field"><label class="visually-hidden" for="${id}">${label}</label>${control}</div>`;
+  if (kind === "certs") {
+    row.querySelector("[data-value]").innerHTML = `
+      <fieldset class="posting-field cert-picker-field">
+        <legend class="visually-hidden">${label}</legend>
+        <div class="cert-picker" id="${id}"></div>
+        <p class="posting-field__hint">Solo podrán postularse quienes las tengan vigentes en la fecha del servicio. Los candidatos actuales no cambian.</p>
+      </fieldset>`;
+    SL.pintarSelectorCertificaciones(row.querySelector(`#${id}`), catalogo, value);
+    row.querySelector(`#${id} input`)?.focus();
+  } else {
+    row.querySelector("[data-value]").innerHTML =
+      `<div class="posting-field"><label class="visually-hidden" for="${id}">${label}</label>${control}</div>`;
+  }
   const button = row.querySelector(".detail-row__edit");
   button.textContent = "✓ Listo";
   button.dataset.editing = "true";
-  row.querySelector(`#${id}`).focus();
+  if (kind !== "certs") row.querySelector(`#${id}`).focus();
 }
 
 function closeEditor(row) {
   const key = row.dataset.field;
   const kind = row.dataset.kind;
   const input = row.querySelector(`#edit-${key}`);
-  if (input) {
+  if (input && kind === "certs") {
+    posting[key] = SL.certificacionesElegidas(input);
+  } else if (input) {
     const raw = input.value.trim();
     if (kind === "list") {
       posting[key] = raw.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -139,7 +160,8 @@ form.addEventListener("submit", async (event) => {
     p_plazas: posting.workers,
     p_remuneracion: posting.pay,
     p_descripcion: posting.description,
-    p_requisitos: posting.requirements
+    p_requisitos: posting.requirements,
+    p_certificaciones: posting.certifications
   });
   submit.disabled = false;
   if (error) {
@@ -169,12 +191,16 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   try {
-    const data = await sb.from("convocatoria")
-      .select("*, requisito(descripcion, orden)")
-      .eq("id", postingId)
-      .eq("id_empresa", ctx.empresa.id)
-      .maybeSingle()
-      .then(SL.datos);
+    const [data, tipos] = await Promise.all([
+      sb.from("convocatoria")
+        .select("*, requisito(descripcion, orden), convocatoria_certificacion(tipo)")
+        .eq("id", postingId)
+        .eq("id_empresa", ctx.empresa.id)
+        .maybeSingle()
+        .then(SL.datos),
+      SL.catalogoCertificaciones()
+    ]);
+    catalogo = tipos;
     if (!data) {
       SL.mostrarErrorGlobal("No encontramos esta convocatoria en tu empresa.");
       return;
@@ -188,7 +214,9 @@ form.addEventListener("submit", async (event) => {
       hours: { start: SL.hora(data.hora_inicio), end: SL.hora(data.hora_fin) },
       pay: data.remuneracion,
       description: data.descripcion,
-      requirements: SL.ordenar(data.requisito).map((item) => item.descripcion)
+      requirements: SL.ordenar(data.requisito).map((item) => item.descripcion),
+      certifications: data.convocatoria_certificacion.map((item) => item.tipo)
+        .sort((a, b) => catalogo.findIndex((tipo) => tipo.codigo === a) - catalogo.findIndex((tipo) => tipo.codigo === b))
     };
     const state = SL.estadoConvocatoria(data);
     const pill = document.querySelector("#posting-status");

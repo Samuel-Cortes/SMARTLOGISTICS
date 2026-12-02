@@ -70,7 +70,7 @@
         <a class="profile-avatar" id="profile-avatar" href="../auth/foto-trabajador.html" aria-label="Cambiar fotografía de perfil" title="Cambiar fotografía"></a>
         <div class="profile-hero__body">
           <h2 id="profile-full-name"></h2>
-          <p class="profile-hero__role" data-campo="cargo"></p>
+          <p class="profile-hero__role"><span data-campo="cargo"></span> <span class="cert-badge" id="profile-cert-badge" hidden>🎓 Certificado</span></p>
           <p class="profile-hero__location"><span aria-hidden="true">📍</span> <b class="sl-valor" data-campo="ubicacion"></b></p>
           <div class="profile-hero__stats">
             <div><span>Calificación</span><strong><span class="profile-star" aria-hidden="true">★</span> <b class="sl-valor" data-campo="global">—</b></strong></div>
@@ -131,6 +131,20 @@
           <button class="profile-inline-edit" id="open-skills-editor" type="button">✏️ Editar</button>
         </div>
         <ul class="skill-list" id="profile-skill-list"></ul>
+      </section>
+
+      <section class="profile-panel certs-panel" aria-labelledby="certs-title">
+        <div class="profile-panel__heading">
+          <h2 id="certs-title">Certificaciones</h2>
+          <button class="profile-inline-edit" id="open-cert-editor" type="button">＋ Agregar</button>
+        </div>
+        <p class="certs-panel__intro">Las empresas ven tus certificaciones vigentes: te destacan en la lista de candidatos y algunas convocatorias las exigen para postularte.</p>
+        <div class="notice-banner certs-notice" id="certs-notice" role="status" hidden>
+          <span class="notice-banner__icon" aria-hidden="true">✓</span>
+          <div><strong id="certs-notice-title"></strong><p id="certs-notice-text"></p></div>
+        </div>
+        <p class="sl-inline-error" id="certs-error" role="alert" hidden></p>
+        <ul class="cert-list" id="cert-list"></ul>
       </section>
 
       <section class="profile-panel recent-experience" aria-labelledby="recent-experience-title">
@@ -198,6 +212,47 @@
         <button class="skills-editor__button skills-editor__button--save" id="save-skills" type="button">Guardar habilidades</button>
       </footer>
     </section>
+  </dialog>
+
+  <dialog class="profile-editor-dialog cert-editor-dialog" id="cert-editor-dialog" aria-labelledby="cert-editor-title">
+    <form class="profile-editor" id="cert-editor-form" novalidate>
+      <header class="profile-editor__header">
+        <h2 id="cert-editor-title">Agregar certificación</h2>
+        <button class="profile-editor__close" type="button" aria-label="Cerrar" data-close-cert>×</button>
+      </header>
+      <div class="profile-editor__fields">
+        <label class="profile-editor__field--full">
+          <span>Tipo de certificación</span>
+          <select id="cert-type" required></select>
+        </label>
+        <label class="profile-editor__field--full">
+          <span>Nombre <small id="cert-name-hint">(opcional: por ejemplo «Licencia C2» o «Curso avanzado»)</small></span>
+          <input id="cert-name" type="text" maxlength="100" autocomplete="off">
+        </label>
+        <label class="profile-editor__field--full">
+          <span>Entidad que la expidió</span>
+          <input id="cert-entity" type="text" required maxlength="120" placeholder="Ej: SENA, Cruz Roja, Secretaría de Movilidad" autocomplete="off">
+        </label>
+        <label>
+          <span>Fecha de expedición</span>
+          <input id="cert-issued" type="date" required>
+        </label>
+        <label>
+          <span>Vence <small>(opcional)</small></span>
+          <input id="cert-expires" type="date">
+        </label>
+        <label class="profile-editor__field--full">
+          <span>Archivo del certificado <small>(PDF, JPG o PNG · máx. 5 MB)</small></span>
+          <input id="cert-file" type="file" accept="application/pdf,image/jpeg,image/png" required>
+        </label>
+      </div>
+      <p class="profile-editor__security-note">🔒 El archivo solo lo ven las empresas a cuyas convocatorias te postules o te asignen.</p>
+      <p class="profile-editor__error" id="cert-editor-error" role="alert" hidden></p>
+      <footer class="profile-editor__actions">
+        <button class="profile-editor__button profile-editor__button--cancel" type="button" data-close-cert>Cancelar</button>
+        <button class="profile-editor__button profile-editor__button--save" type="submit">Guardar certificación</button>
+      </footer>
+    </form>
   </dialog>
 
   <dialog class="reputation-details-dialog" id="reputation-details-dialog" aria-labelledby="reputation-details-title">

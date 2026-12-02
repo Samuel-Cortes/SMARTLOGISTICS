@@ -1,12 +1,14 @@
 // Empresa · Candidatos: búsqueda y filtros (RF-19), selección o descarte
 // (RF-20), asignación directa con aviso de cruce de horario (RF-21) y perfil
-// del candidato. Se abre como candidatos.html?id=<convocatoria>.
+// del candidato con sus certificaciones (destacan, se filtran y van primero).
+// Se abre como candidatos.html?id=<convocatoria>.
 
 const listView = document.querySelector("#candidates-list-view");
 const profileView = document.querySelector("#candidate-profile");
 const tableBody = document.querySelector("#candidates-body");
 const searchInput = document.querySelector("#candidate-search");
 const minRatingSelect = document.querySelector("#candidate-min-rating");
+const onlyCertifiedInput = document.querySelector("#candidate-only-certified");
 const postingSelect = document.querySelector("#posting-select");
 const tabs = [...document.querySelectorAll(".candidates-tab")];
 const emptyMessage = document.querySelector("#candidates-empty");
@@ -27,10 +29,25 @@ let posting = null;
 let candidates = [];
 let activeFilter = "all";
 let pendingAction = null;
+let catalogo = [];
+let requiredCerts = [];
+let assignWorkers = [];
 const profileCache = new Map();
 
 const isOpen = () => posting && SL.estadoConvocatoria(posting).clave === "active";
 const findCandidate = (workerId) => candidates.find((candidate) => candidate.id_trabajador === workerId);
+
+// ---------- Certificaciones ----------
+const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "🎓", orden: 0 };
+const certsVigentes = (worker) => SL.certificacionesVigentes(worker.certificacion);
+
+// Certificaciones exigidas que el trabajador no tiene vigentes el día del servicio
+function certsFaltantes(worker) {
+  const vigentes = SL.certificacionesVigentes(worker.certificacion, posting.fecha);
+  return requiredCerts.filter((codigo) => !vigentes.some((cert) => cert.tipo === codigo));
+}
+
+const nombresCerts = (codigos) => codigos.map((codigo) => tipoCert(codigo).nombre).join(", ");
 
 // ---------- Avisos ----------
 function showNotice(title, text, isError = false) {
@@ -55,12 +72,16 @@ async function loadPostings() {
 
 async function loadCandidates() {
   candidates = await sb.from("postulacion")
-    .select("*, trabajador(*, perfil(nombres, apellidos, avatar_url))")
+    .select("*, trabajador(*, perfil(nombres, apellidos, avatar_url), certificacion(*))")
     .eq("id_convocatoria", posting.id)
     .order("created_at")
     .then(SL.datos);
-  // Recarga las plazas por si cambiaron
-  posting = await sb.from("convocatoria").select("*").eq("id", posting.id).single().then(SL.datos);
+  // Los que tienen más certificaciones vigentes van primero (orden estable)
+  candidates.sort((a, b) => certsVigentes(b.trabajador).length - certsVigentes(a.trabajador).length);
+  // Recarga las plazas y las certificaciones exigidas por si cambiaron
+  posting = await sb.from("convocatoria").select("*, convocatoria_certificacion(tipo)").eq("id", posting.id).single().then(SL.datos);
+  requiredCerts = posting.convocatoria_certificacion.map((item) => item.tipo)
+    .sort((a, b) => tipoCert(a).orden - tipoCert(b).orden);
 }
 
 // ---------- Tabla ----------
@@ -75,6 +96,11 @@ function renderHeader() {
       ? SL.textoRevocacion(posting, "Tu empresa")
       : `Convocatoria ${state.label.toLocaleLowerCase("es")}`;
   document.querySelector("#candidates-table-caption").textContent = `Candidatos postulados a ${posting.titulo}`;
+  const required = document.querySelector("#candidates-required");
+  required.hidden = !requiredCerts.length;
+  required.textContent = requiredCerts.length
+    ? `🎓 Esta convocatoria exige: ${requiredCerts.map((codigo) => `${tipoCert(codigo).icono} ${tipoCert(codigo).nombre}`).join(" · ")}`
+    : "";
   openAssignButton.disabled = !isOpen();
 }
 
@@ -103,14 +129,21 @@ function renderTable() {
     const values = SL.indicadores(worker);
     const { state, html } = renderActions(candidate);
     const rating = worker.trabajos_realizados ? Number(worker.calificacion_global) : 0;
+    const certs = certsVigentes(worker).length;
+    const missing = certsFaltantes(worker);
+    const chips = [
+      certs ? `<span class="cert-chip" title="Certificaciones vigentes">🎓 ${certs} ${certs === 1 ? "certificación" : "certificaciones"}</span>` : "",
+      missing.length ? `<span class="cert-chip cert-chip--missing">⚠️ Sin: ${SL.escapeHTML(nombresCerts(missing))}</span>` : ""
+    ].join("");
     return `
-      <tr data-id="${candidate.id_trabajador}" data-status="${state.clave}" data-rating="${rating}">
+      <tr data-id="${candidate.id_trabajador}" data-status="${state.clave}" data-rating="${rating}" data-certified="${certs > 0}">
         <th scope="row">
           <div class="candidate-cell">
             <span class="candidate-avatar candidate-avatar--${SL.colorAvatar(candidate.id_trabajador)}" aria-hidden="true">${SL.escapeHTML(SL.iniciales(person))}</span>
             <span class="candidate-cell__text">
               <strong>${SL.escapeHTML(SL.nombreCompleto(person))}</strong>
               <span>${SL.escapeHTML([worker.cargo, worker.ubicacion].filter(Boolean).join(" · "))}</span>
+              ${chips}
             </span>
           </div>
         </th>
@@ -131,11 +164,13 @@ function renderTable() {
 function applyFilters() {
   const term = searchInput.value.trim().toLocaleLowerCase("es");
   const minRating = Number(minRatingSelect.value);
+  const onlyCertified = onlyCertifiedInput.checked;
   let visible = 0;
   tableBody.querySelectorAll("tr").forEach((row) => {
     const matches =
       (activeFilter === "all" || row.dataset.status === activeFilter) &&
       Number(row.dataset.rating) >= minRating &&
+      (!onlyCertified || row.dataset.certified === "true") &&
       row.textContent.toLocaleLowerCase("es").includes(term);
     row.hidden = !matches;
     if (matches) visible += 1;
@@ -261,17 +296,24 @@ openAssignButton.addEventListener("click", async () => {
   assignDialog.showModal();
   try {
     const workers = await sb.from("trabajador")
-      .select("id, cargo, calificacion_global, trabajos_realizados, perfil(nombres, apellidos)")
+      .select("id, cargo, calificacion_global, trabajos_realizados, perfil(nombres, apellidos), certificacion(tipo, fecha_vencimiento)")
       .order("calificacion_global", { ascending: false })
       .then(SL.datos);
     const taken = new Set(candidates.map((candidate) => candidate.id_trabajador));
-    const available = workers.filter((worker) => !taken.has(worker.id));
+    // Primero quienes cumplen lo exigido, luego los más certificados (orden estable por calificación)
+    const available = workers.filter((worker) => !taken.has(worker.id))
+      .sort((a, b) => (certsFaltantes(a).length - certsFaltantes(b).length)
+        || (certsVigentes(b).length - certsVigentes(a).length));
+    assignWorkers = available;
     assignSelect.replaceChildren(new Option(available.length ? "Selecciona un trabajador" : "No hay más trabajadores disponibles", ""));
     assignSelect.options[0].disabled = true;
     assignSelect.options[0].selected = true;
     available.forEach((worker) => {
       const rating = worker.trabajos_realizados ? ` · ★ ${SL.calificacion(worker.calificacion_global)}` : "";
-      assignSelect.append(new Option(`${SL.nombreCompleto(worker.perfil)} · ${worker.cargo}${rating}`, worker.id));
+      const certs = certsVigentes(worker).length;
+      const badge = certs ? ` · 🎓 ${certs}` : "";
+      const missing = certsFaltantes(worker).length ? " · ⚠️ sin la certificación exigida" : "";
+      assignSelect.append(new Option(`${SL.nombreCompleto(worker.perfil)} · ${worker.cargo}${rating}${badge}${missing}`, worker.id));
     });
   } catch (error) {
     assignError.textContent = SL.mensajeError(error);
@@ -281,8 +323,16 @@ openAssignButton.addEventListener("click", async () => {
 
 assignSelect.addEventListener("change", async () => {
   assignWarning.hidden = true;
-  if (assignSelect.value && await scheduleClash(assignSelect.value)) {
-    assignWarning.textContent = "⚠️ Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.";
+  if (!assignSelect.value) return;
+  const warnings = [];
+  const worker = assignWorkers.find((item) => item.id === assignSelect.value);
+  const missing = worker ? certsFaltantes(worker) : [];
+  if (missing.length) warnings.push(`⚠️ No tiene vigente lo que exige esta convocatoria: ${nombresCerts(missing)}.`);
+  if (await scheduleClash(assignSelect.value)) {
+    warnings.push("⚠️ Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.");
+  }
+  if (warnings.length) {
+    assignWarning.textContent = warnings.join(" ");
     assignWarning.hidden = false;
   }
 });
@@ -316,6 +366,7 @@ assignForm.addEventListener("submit", async (event) => {
 // ---------- Filtros ----------
 searchInput.addEventListener("input", applyFilters);
 minRatingSelect.addEventListener("change", applyFilters);
+onlyCertifiedInput.addEventListener("change", applyFilters);
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     activeFilter = tab.dataset.filter;
@@ -380,6 +431,7 @@ async function fillProfile(candidate) {
     ]);
     profileCache.set(candidate.id_trabajador, { skills: SL.ordenar(skills).map((row) => row.habilidad.nombre), jobs });
   }
+  renderProfileCerts(worker);
   const { skills, jobs } = profileCache.get(candidate.id_trabajador);
   skillsList.innerHTML = skills.length
     ? skills.map((skill) => `<li>${SL.escapeHTML(skill)}</li>`).join("")
@@ -397,6 +449,52 @@ async function fillProfile(candidate) {
     }).join("")
     : '<li class="sl-empty">Sin trabajos calificados todavía.</li>';
 }
+
+function renderProfileCerts(worker) {
+  const list = document.querySelector("#profile-certs");
+  document.querySelector("#profile-certs-error").hidden = true;
+  const certs = [...(worker.certificacion || [])]
+    .sort((a, b) => Number(SL.certificacionVigente(b)) - Number(SL.certificacionVigente(a)));
+  if (!certs.length) {
+    list.innerHTML = '<li class="sl-empty">Sin certificaciones registradas.</li>';
+    return;
+  }
+  list.innerHTML = certs.map((cert) => {
+    const tipo = tipoCert(cert.tipo);
+    const vigente = SL.certificacionVigente(cert);
+    const vence = cert.fecha_vencimiento
+      ? (vigente ? `Vence: ${SL.fecha(cert.fecha_vencimiento)}` : `<b class="profile-cert__expired">Vencida el ${SL.fecha(cert.fecha_vencimiento)}</b>`)
+      : "Sin vencimiento";
+    return `
+      <li class="profile-cert${vigente ? "" : " profile-cert--expired"}">
+        <span class="profile-cert__icon" aria-hidden="true">${tipo.icono}</span>
+        <div class="profile-cert__body">
+          <strong>${SL.escapeHTML(cert.nombre)}</strong>
+          <span>${SL.escapeHTML(cert.entidad)} · Expedida: ${SL.fecha(cert.fecha_expedicion)}</span>
+          <span>${vence}</span>
+          <button type="button" data-ver-cert="${cert.id}">Ver documento</button>
+        </div>
+      </li>`;
+  }).join("");
+}
+
+document.querySelector("#profile-certs").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-ver-cert]");
+  if (!button) return;
+  const match = window.location.hash.match(/^#candidato-([0-9a-f-]{36})$/);
+  const candidate = match && findCandidate(match[1]);
+  const cert = candidate && candidate.trabajador.certificacion.find((item) => String(item.id) === button.dataset.verCert);
+  if (!cert) return;
+  // Enlace firmado de 5 minutos (el bucket es privado)
+  const { data, error } = await sb.storage.from("certificaciones").createSignedUrl(cert.ruta, 300);
+  if (error) {
+    const message = document.querySelector("#profile-certs-error");
+    message.textContent = SL.mensajeError(error);
+    message.hidden = false;
+    return;
+  }
+  window.open(data.signedUrl, "_blank", "noopener");
+});
 
 function route() {
   const match = window.location.hash.match(/^#candidato-([0-9a-f-]{36})$/);
@@ -422,7 +520,7 @@ window.addEventListener("hashchange", route);
 (async () => {
   ctx = await SL.iniciarPanel("EMPRESA");
   try {
-    await loadPostings();
+    [catalogo] = await Promise.all([SL.catalogoCertificaciones(), loadPostings()]);
     if (!postings.length) {
       document.querySelector("#posting-name").textContent = "Sin convocatorias";
       document.querySelector("#covered-places").textContent = "0/0";

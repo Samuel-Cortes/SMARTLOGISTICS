@@ -95,7 +95,8 @@ form.addEventListener("submit", async (event) => {
     workers: Number(field("workers").value),
     pay: formatPay(field("salary").value),
     description: field("description").value.trim(),
-    requirements: field("requirements").value.split(/\r?\n|;/).map((line) => line.replace(/^[-•*]\s*/, "").trim()).filter(Boolean)
+    requirements: field("requirements").value.split(/\r?\n|;/).map((line) => line.replace(/^[-•*]\s*/, "").trim()).filter(Boolean),
+    certifications: SL.certificacionesElegidas(certPicker)
   };
 
   const submit = form.querySelector('[type="submit"]');
@@ -112,7 +113,8 @@ form.addEventListener("submit", async (event) => {
     p_plazas: posting.workers,
     p_remuneracion: Number(field("salary").value.replace(/\D/g, "")),
     p_descripcion: posting.description,
-    p_requisitos: posting.requirements
+    p_requisitos: posting.requirements,
+    p_certificaciones: posting.certifications
   });
   submit.disabled = false;
   if (error) {
@@ -129,7 +131,10 @@ form.addEventListener("submit", async (event) => {
     `🏷️ ${posting.category}`,
     `📍 ${posting.location}`,
     `📅 ${posting.dateLabel} · ${posting.start} – ${posting.end}`,
-    `👥 ${posting.workers} trabajadores · ${posting.pay} COP`
+    `👥 ${posting.workers} trabajadores · ${posting.pay} COP`,
+    ...(posting.certifications.length
+      ? [`🎓 Exige: ${posting.certifications.map((codigo) => catalogo.find((tipo) => tipo.codigo === codigo).nombre).join(", ")}`]
+      : [])
   ].forEach((text) => {
     const line = document.createElement("span");
     line.textContent = text;
@@ -152,3 +157,17 @@ form.addEventListener("input", (event) => {
 
 // La fecha mínima seleccionable es hoy
 field("date").min = todayISO();
+
+// Certificaciones que la empresa puede exigir
+const certPicker = field("required-certs");
+let catalogo = [];
+panelReady
+  .then(() => SL.catalogoCertificaciones())
+  .then((tipos) => {
+    catalogo = tipos;
+    SL.pintarSelectorCertificaciones(certPicker, catalogo);
+  })
+  .catch((error) => {
+    console.error("No fue posible cargar las certificaciones.", error);
+    certPicker.textContent = "No fue posible cargar las certificaciones.";
+  });
