@@ -249,6 +249,8 @@ const SL = (() => {
     }
     if (modo === "TRABAJADOR") {
       pintarAvatar(document.querySelector(".sidebar__avatar"), contexto.perfil, "👤");
+    } else if (contexto.empresa.logo_url) {
+      pintarAvatar(document.querySelector(".sidebar__avatar"), { avatar_url: contexto.empresa.logo_url }, "🏢");
     }
   }
 

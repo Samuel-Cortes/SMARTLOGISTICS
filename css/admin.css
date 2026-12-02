@@ -584,3 +584,70 @@
     text-align: left;
   }
 }
+
+/* ---------- Verificación documental ---------- */
+.admin-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.admin-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #edf2f7;
+  border-radius: 10px;
+}
+
+.admin-doc__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-doc__body strong {
+  color: #17233b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-doc__body span {
+  color: #62748e;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.admin-doc__body .admin-tag {
+  margin-left: 4px;
+}
+
+.admin-doc__reason {
+  color: #9f0712 !important;
+}
+
+.admin-doc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-doc__missing {
+  color: #973c00;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .admin-doc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-doc__actions {
+    justify-content: flex-start;
+  }
+}

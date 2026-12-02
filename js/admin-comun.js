@@ -14,7 +14,9 @@ const Admin = (() => {
     EMPRESA_RECHAZADA: "Empresa rechazada",
     EMPRESA_SUSPENDIDA: "Empresa suspendida",
     EMPRESA_REACTIVADA: "Empresa reactivada",
-    CONVOCATORIA_REVOCADA: "Convocatoria revocada"
+    CONVOCATORIA_REVOCADA: "Convocatoria revocada",
+    DOCUMENTO_APROBADO: "Documento aprobado",
+    DOCUMENTO_RECHAZADO: "Documento rechazado"
   };
 
   // Etiqueta del estado de validación (la aprobada no se marca en listas)
