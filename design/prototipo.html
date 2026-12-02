@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0e1a2b">
-  <title>Prototipo del sistema · Smart Logistics</title>
-  <meta name="description" content="Página de validación del sistema visual «Manifiesto de carga»: color, tipo, vidrio, movimiento y la firma de ruta de los paneles.">
+  <title>Prototipo del sistema de Smart Logistics</title>
+  <meta name="description" content="Página de validación del sistema visual de Smart Logistics: color, tipo, vidrio, neumorfismo, movimiento y la ruta de convocatoria de los paneles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,39 +21,36 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <header class="p-header">
+    <div class="p-header__inner glass">
+      <a class="brand" href="../index.html" aria-label="Smart Logistics, ir al inicio">
+        <span class="brand__mark" data-logo-slot aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
+        </span>
+        <span class="brand__name">Smart Logistics</span>
+      </a>
+      <nav class="p-nav" aria-label="Navegación principal">
+        <a href="#sistema">Sistema visual</a>
+        <a href="#panel">Paneles de trabajo</a>
+        <a class="btn btn--primary btn--sm" href="../auth/registro-trabajador.html">Crear una cuenta</a>
+      </nav>
+    </div>
+  </header>
+
   <!-- ========== HERO: banda navy con el mapa de rutas ========== -->
   <div class="p-hero band-night">
-    <header class="p-header">
-      <div class="wrap p-header__inner">
-        <a class="brand" href="../index.html" aria-label="Smart Logistics, ir al inicio">
-          <span class="brand__mark" data-logo-slot aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
-          </span>
-          <span class="brand__name">Smart Logistics</span>
-        </a>
-        <nav class="p-nav" aria-label="Navegación principal">
-          <a href="#sistema">Sistema</a>
-          <a href="#panel">Panel</a>
-          <a class="btn btn--primary btn--sm" href="../auth/registro-trabajador.html">Crear cuenta</a>
-        </nav>
-      </div>
-    </header>
-
     <main id="contenido">
       <section class="wrap p-hero__grid" aria-labelledby="hero-title">
         <div class="p-hero__copy">
-          <h1 id="hero-title" data-enter style="--d: 0">Personal logístico por jornada, con reputación <em>verificada</em>.</h1>
-          <p class="p-hero__lead" data-enter style="--d: 120">Las empresas publican convocatorias para eventos, almacén, montajes y reparto. Cada jornada cumplida queda en el historial del trabajador, y cualquiera puede comprobarlo.</p>
+          <h1 id="hero-title" data-enter style="--d: 0">Personal logístico por jornada, con reputación verificada.</h1>
+          <p class="p-hero__lead" data-enter style="--d: 120">Las empresas publican convocatorias para eventos, almacén, montajes y reparto. Cada jornada cumplida queda en el historial del trabajador, con la calificación de quien lo contrató.</p>
           <div class="p-hero__actions" data-enter style="--d: 220">
-            <a class="btn btn--primary" href="../auth/registro-trabajador.html">
-              Buscar jornadas
-              <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg>
-            </a>
-            <a class="btn btn--secondary" href="../auth/registro-empresa.html">Publicar convocatoria</a>
+            <a class="btn btn--primary" href="../auth/registro-trabajador.html">Buscar jornadas cerca de mí</a>
+            <a class="btn btn--glass" href="../auth/registro-empresa.html">Publicar una convocatoria</a>
           </div>
         </div>
 
-        <div class="p-hero__map rmap" data-rmap>
+        <div class="p-hero__map rmap" data-rmap data-rmap-ticker="#ticker-hero">
           <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <g class="rmap__grid">
 <line x1="62.8" y1="0" x2="62.8" y2="1000"/>
@@ -91,21 +88,34 @@
 <text x="8" y="27.9">12°N</text>
 </g>
 <g class="rmap__routes">
-<path id="r-bog-mde" class="rmap__route" style="--i:0" pathLength="1" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
-<path id="r-bog-clo" class="rmap__route" style="--i:1" pathLength="1" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
-<path id="r-bog-bga" class="rmap__route" style="--i:2" pathLength="1" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
-<path id="r-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
-<path id="r-bga-baq" class="rmap__route" style="--i:4" pathLength="1" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
-<path id="r-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
-<path id="r-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
-<path id="r-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
-<path id="r-baq-smr" class="rmap__route" style="--i:8" pathLength="1" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
-<path id="r-mde-pei" class="rmap__route" style="--i:9" pathLength="1" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
-<path id="r-pei-clo" class="rmap__route" style="--i:10" pathLength="1" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
-<path id="r-pei-bog" class="rmap__route" style="--i:11" pathLength="1" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
-<path id="r-clo-pso" class="rmap__route" style="--i:12" pathLength="1" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
-<path id="r-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
-<path id="r-mde-bga" class="rmap__route" style="--i:14" pathLength="1" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+<path id="r-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="r-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="r-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="r-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="r-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="r-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="r-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="r-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="r-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="r-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="r-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="r-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="r-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="r-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="r-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
 </g>
 <g class="rmap__pulses">
 <circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#r-bog-mde"/></animateMotion></circle>
@@ -138,46 +148,41 @@
           <article class="p-pane p-pane--notice glass" data-refract data-enter style="--d: 1500">
             <div class="p-notice">
               <span class="p-notice__icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-badge-check"/></svg></span>
-              <p><strong>Te seleccionaron</strong> Cargue nocturno · Barranquilla <time datetime="PT2M">hace 2 min</time></p>
+              <p>Te seleccionaron para el cargue nocturno en Barranquilla.<time datetime="PT2M">hace 2 minutos</time></p>
             </div>
           </article>
 
           <article class="p-pane p-pane--profile glass" data-refract data-enter style="--d: 1250">
-            <div class="p-pane__top">
-              <span class="t-data">Auxiliar logístico</span>
-              <span class="demo-tag">Ejemplo</span>
-            </div>
             <div class="p-person">
               <span class="p-avatar" aria-hidden="true">CR</span>
               <div>
                 <p class="p-pane__title">Carlos Rodríguez</p>
-                <p class="p-person__role">Medellín · Montaje y almacén</p>
+                <p class="p-person__role">Auxiliar logístico en Medellín</p>
               </div>
             </div>
-            <dl class="p-stats">
-              <div><dt>Calificación</dt><dd><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg>4,8</dd></div>
-              <div><dt>Jornadas</dt><dd>37</dd></div>
-              <div><dt>Asistencia</dt><dd>96%</dd></div>
-            </dl>
             <div class="p-tags">
               <span class="chip chip--ok">Montacargas</span>
               <span class="chip chip--ok">Trabajo en alturas</span>
+              <span class="demo-tag">Ejemplo</span>
             </div>
+            <ul class="p-history" aria-label="Últimas jornadas">
+              <li><span>Montaje de feria en Bogotá</span><time class="t-data" datetime="2026-11-28">28 nov</time></li>
+              <li><span>Inventario de bodega en Medellín</span><time class="t-data" datetime="2026-11-21">21 nov</time></li>
+            </ul>
           </article>
 
           <article class="p-pane p-pane--job glass" data-refract data-enter style="--d: 1000"
             data-cycle='[{"estado":"Abierta","tone":"info","cupos":"2 de 10 cupos","value":0.2},{"estado":"Seleccionando","tone":"route","cupos":"6 de 10 cupos","value":0.6},{"estado":"Completa","tone":"ok","cupos":"10 de 10 cupos","value":1}]'>
-            <div class="p-pane__top">
-              <span class="t-data">SL-0412</span>
+            <div class="p-pane__head">
+              <p class="p-pane__title">Montaje de evento corporativo</p>
               <span class="demo-tag">Ejemplo</span>
             </div>
-            <p class="p-pane__title">Montaje de evento corporativo</p>
-            <ul class="p-pane__meta">
+            <ul class="p-meta">
               <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Bogotá</li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar"/></svg><time class="t-data" datetime="2026-12-12T06:00">12 dic · 06:00</time></li>
-              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-banknote"/></svg><span class="t-data">$90.000 / jornada</span></li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar"/></svg><time class="t-data" datetime="2026-12-12T06:00">12 dic, 06:00</time></li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-banknote"/></svg><span class="t-data">$90.000 por jornada</span></li>
             </ul>
-            <div class="p-pane__cupos" aria-live="off">
+            <div class="p-pane__cupos">
               <div class="p-pane__cupos-row">
                 <span class="t-data" data-cycle-text="cupos">2 de 10 cupos</span>
                 <span class="chip chip--info" data-cycle-tone data-cycle-text="estado">Abierta</span>
@@ -185,12 +190,17 @@
               <div class="meter"><div class="meter__bar" data-cycle-value></div></div>
             </div>
           </article>
+
+          <p class="p-ticker glass" data-enter style="--d: 1700">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-route"/></svg>
+            Siguiendo el corredor <strong id="ticker-hero">Bogotá – Medellín</strong>
+          </p>
         </div>
       </section>
 
       <button class="btn btn--ghost btn--sm p-motion-toggle" type="button" data-motion-toggle aria-pressed="false">
         <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg>
-        <span data-motion-label>Pausar animación</span>
+        <span data-motion-label>Pausar la animación</span>
       </button>
     </main>
   </div>
@@ -199,105 +209,357 @@
   <section class="p-section" id="sistema" aria-labelledby="sistema-title">
     <div class="wrap">
       <div class="p-section__head">
-        <h2 id="sistema-title">Un solo sistema para las 25 pantallas</h2>
-        <p>Papel cálido y tinta para trabajar; bandas navy donde hay movimiento; naranja de seguridad solo para la acción principal y lo que está en ruta.</p>
+        <h2 id="sistema-title">Un solo sistema para las 25 pantallas de la plataforma</h2>
+        <p>Concreto y tinta para trabajar, bandas navy donde hay movimiento, vidrio sobre lo que se mueve y controles en relieve que se sienten al tocarlos.</p>
       </div>
 
-      <div class="p-spec">
-        <div class="p-spec--wide">
-          <h3>Color</h3>
-          <div class="p-swatches">
-            <div class="p-swatch"><span style="background: var(--paper-100)"></span>Papel<code>#F6F4EF</code></div>
-            <div class="p-swatch"><span style="background: var(--paper-50)"></span>Superficie<code>#FBFAF7</code></div>
-            <div class="p-swatch"><span style="background: var(--paper-300)"></span>Línea<code>#DCD6CB</code></div>
-            <div class="p-swatch"><span style="background: var(--ink-900)"></span>Tinta<code>#0E1A2B</code></div>
-            <div class="p-swatch"><span style="background: var(--ink-500)"></span>Tinta 2<code>#4A5463</code></div>
-            <div class="p-swatch"><span style="background: var(--orange-500)"></span>Seguridad<code>#EA580C</code></div>
-            <div class="p-swatch"><span style="background: var(--green-700)"></span>Cumplido<code>#1A6B43</code></div>
-            <div class="p-swatch"><span style="background: var(--amber-700)"></span>Atención<code>#8A5A00</code></div>
-            <div class="p-swatch"><span style="background: var(--red-700)"></span>Problema<code>#B42318</code></div>
-            <div class="p-swatch"><span style="background: var(--blue-700)"></span>Información<code>#1D5FB8</code></div>
-          </div>
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>La paleta sale de una bodega: concreto, tinta y naranja de seguridad</h3>
+          <p>El naranja marca la acción principal y lo que está en ruta. Sobre él, el texto siempre va en tinta.</p>
         </div>
-
-        <div>
-          <h3>Tipografía</h3>
-          <div class="p-type">
-            <div class="p-type__row"><small>Archivo · ancho 72 · 800</small><span class="t-display" style="font-size: 3.5rem">Cargue nocturno</span></div>
-            <div class="p-type__row"><small>Archivo · ancho 82 · 750</small><span class="t-h3">Montaje de evento corporativo</span></div>
-            <div class="p-type__row"><small>Archivo · ancho 100 · 400</small><span>Cada jornada cumplida suma a un historial que cualquiera puede comprobar.</span></div>
-            <div class="p-type__row"><small>IBM Plex Mono · datos</small><span class="t-data">SL-0412 · 12 dic · 06:00 · $90.000 · 6/10</span></div>
-          </div>
+        <div class="p-strip">
+          <span style="background: var(--concrete-100); color: var(--ink-900)">Concreto<code>#E4E8ED</code></span>
+          <span style="background: var(--ink-900); color: var(--ink-100)">Tinta<code>#0E1A2B</code></span>
+          <span style="background: var(--orange-500); color: var(--ink-900)">Seguridad<code>#EA580C</code></span>
+          <span style="background: var(--green-700); color: #fff">Cumplido<code>#1A6B43</code></span>
+          <span style="background: var(--amber-700); color: #fff">Atención<code>#8A5A00</code></span>
+          <span style="background: var(--red-700); color: #fff">Problema<code>#B42318</code></span>
+          <span style="background: var(--blue-700); color: #fff">Aviso<code>#1D5FB8</code></span>
         </div>
+      </div>
 
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>Titulares de rótulo y datos de guía de despacho</h3>
+          <p>Archivo condensado para lo que se lee de lejos. IBM Plex Mono para lo que se compara o se copia.</p>
+        </div>
+        <div class="p-type">
+          <div class="p-type__row"><small>Archivo, ancho 72, peso 800</small><span class="t-display" style="font-size: 3.5rem">Cargue nocturno en Barranquilla</span></div>
+          <div class="p-type__row"><small>Archivo, ancho 82, peso 750</small><span class="t-h3">Montaje de evento corporativo</span></div>
+          <div class="p-type__row"><small>Archivo, ancho 100, peso 400</small><span>Cada jornada cumplida suma al historial que cualquier empresa puede comprobar.</span></div>
+          <div class="p-type__row"><small>IBM Plex Mono para datos</small><span class="t-data" style="word-spacing: 1.25em">SL-0412 12/12 06:00 $90.000 6/10</span></div>
+        </div>
+      </div>
+
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>Los controles se sienten físicos sobre el concreto</h3>
+          <p>El neumorfismo se usa solo en controles que se tocan: interruptores, segmentos, botones de ícono, campos hundidos y la tarjeta destacada.</p>
+        </div>
         <div class="p-stack">
-          <h3>Controles</h3>
           <div class="p-row">
-            <button class="btn btn--primary" type="button">Postularme <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></button>
-            <button class="btn btn--secondary" type="button">Ver detalle</button>
-            <button class="btn btn--ghost" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg>Editar</button>
+            <div class="segmented" role="group" aria-label="Modo de la cuenta">
+              <button type="button" aria-pressed="true">Modo trabajador</button>
+              <button type="button" aria-pressed="false">Modo empresa</button>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="switch__track" aria-hidden="true"></span>
+              Disponible para jornadas esta semana
+            </label>
+          </div>
+          <div class="p-row">
+            <button class="btn btn--primary" type="button">Postularme a la jornada</button>
+            <button class="btn btn--secondary" type="button">Ver el detalle</button>
+            <button class="neu-btn" type="button" aria-label="Notificaciones"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg></button>
+            <button class="neu-btn" type="button" aria-label="Filtrar" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sliders-horizontal"/></svg></button>
+            <button class="neu-btn" type="button" aria-label="Editar"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg></button>
           </div>
           <div class="p-row">
             <span class="chip chip--info">Abierta</span>
-            <span class="chip chip--route">En ruta</span>
+            <span class="chip chip--route">En selección</span>
             <span class="chip chip--ok">Completa</span>
-            <span class="chip chip--warn">Faltan cupos</span>
+            <span class="chip chip--warn">Faltan 2 a 18 h</span>
             <span class="chip chip--danger">Cancelada</span>
             <span class="chip">Borrador</span>
           </div>
-          <label class="field">
-            <span class="field__label">Ciudad de la jornada</span>
-            <select class="input"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option></select>
-          </label>
           <div class="field field--error">
             <label class="field__label" for="p-tarifa">Tarifa por jornada</label>
             <input class="input" id="p-tarifa" inputmode="numeric" value="9000" aria-describedby="p-tarifa-error" aria-invalid="true">
             <span class="field__error" id="p-tarifa-error"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-alert"/></svg>La tarifa mínima es $50.000. Revisa el valor.</span>
           </div>
+          <article class="card p-neu-card">
+            <div class="p-neu-card__head">
+              <div>
+                <h4>Montaje de evento corporativo</h4>
+                <ul class="p-meta">
+                  <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Bogotá</li>
+                  <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar"/></svg><time class="t-data" datetime="2026-12-12T06:00">12 dic, 06:00</time></li>
+                  <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>10 cupos</li>
+                </ul>
+              </div>
+              <span class="chip chip--route">En selección</span>
+            </div>
+            <ol class="route" aria-label="Avance de la convocatoria">
+              <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li>
+              <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">24 postulaciones</span></li>
+              <li class="route__stop route__stop--current" aria-current="step"><span class="route__node"></span><span class="route__label">Selección, 6 de 10</span></li>
+              <li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li>
+              <li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li>
+            </ol>
+          </article>
         </div>
+      </div>
 
-        <div class="p-brand-demo">
-          <h3>Espacio para el logotipo</h3>
-          <p class="t-small" style="color: var(--text-2)">El hueco mide siempre lo mismo. Cuando llegue el logo basta con definir <code class="t-data">--brand-logo</code> en <code class="t-data">tokens.css</code>; nada se mueve.</p>
-          <div class="p-brand-demo__night band-night">
-            <span class="brand p-brand-demo__slot">
-              <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
-              <span class="brand__name">Smart Logistics</span>
-            </span>
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>El vidrio aparece donde hay movimiento detrás</h3>
+          <p>Sobre el mapa de rutas el vidrio deja ver los corredores deformados. Sobre una superficie quieta no tiene nada que mostrar, así que no se usa.</p>
+        </div>
+        <div class="p-glass-stage band-night">
+          <div class="rmap rmap--faint" data-rmap aria-hidden="true">
+            <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="g-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="g-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="g-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="g-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="g-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="g-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="g-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="g-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="g-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="g-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="g-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="g-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="g-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="g-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="g-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#g-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#g-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#g-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#g-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#g-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#g-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#g-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#g-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#g-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#g-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#g-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+          </div>
+          <div class="p-glass-stage__content">
+            <div class="glass" data-refract>
+              <p class="p-pane__title">Cargue nocturno</p>
+              <ul class="p-meta">
+                <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Barranquilla</li>
+                <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg><time class="t-data" datetime="2026-12-04T22:00">04 dic, 22:00</time></li>
+              </ul>
+            </div>
+            <div class="p-stack">
+              <a class="btn btn--glass" href="#sistema">Ver convocatorias de esta ruta</a>
+              <a class="btn btn--primary" href="#sistema">Postularme al cargue</a>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div>
-          <h3>Íconos</h3>
-          <div class="p-icons">
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-warehouse"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-package"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hard-hat"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-route"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-check"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-graduation-cap"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg></span>
-            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-days"/></svg></span>
-          </div>
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>El logotipo tiene su lugar reservado</h3>
+          <p>El hueco mide siempre lo mismo. Cuando llegue el logo basta con definir <code class="t-data">--brand-logo</code> en <code class="t-data">tokens.css</code> y nada se mueve.</p>
+        </div>
+        <div class="p-brand-slot">
+          <span class="brand">
+            <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
+            <span class="brand__name">Smart Logistics</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="p-block">
+        <div class="p-block__intro">
+          <h3>Íconos de un solo trazo para toda la plataforma</h3>
+          <p>Lucide, trazo redondeado. Reemplazan los emojis y los glifos que hoy hacen de íconos.</p>
+        </div>
+        <div class="p-icons">
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-warehouse"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-package"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hard-hat"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-route"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-check"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-graduation-cap"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg></span>
+          <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-days"/></svg></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== PANEL (modo Operate) ========== -->
-  <section class="p-section" id="panel" aria-labelledby="panel-title" style="padding-top: 0">
+  <!-- ========== PANEL (modo Operate) sobre navy ========== -->
+  <section class="p-section p-panel-band band-night" id="panel" aria-labelledby="panel-title">
+    <div class="rmap rmap--faint" data-rmap aria-hidden="true">
+      <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="f-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="f-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="f-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="f-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="f-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="f-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="f-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="f-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="f-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="f-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="f-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="f-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="f-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="f-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="f-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#f-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#f-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#f-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#f-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#f-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#f-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+    </div>
     <div class="wrap">
       <div class="p-section__head">
-        <h2 id="panel-title">Los paneles: ordenados para trabajar</h2>
-        <p>Barra lateral en tinta, contenido en papel y una barra superior de vidrio claro. La firma es la ruta: cada convocatoria muestra en qué parada va.</p>
+        <h2 id="panel-title">Los paneles quedan ordenados para trabajar</h2>
+        <p>La barra lateral es vidrio sobre la red de rutas; el área de trabajo vuelve al concreto. Cada convocatoria muestra en qué parada de su ruta va.</p>
       </div>
 
       <div class="p-app">
-        <aside class="p-app__side band-night" aria-label="Menú del panel">
+        <aside class="p-app__side glass" aria-label="Menú del panel">
           <span class="brand">
             <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
             <span class="brand__name">Smart Logistics</span>
@@ -307,7 +569,7 @@
             <a href="#panel" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg>Convocatorias</a>
             <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>Candidatos</a>
             <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-handshake"/></svg>Equipo</a>
-            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg>Perfil de empresa</a>
+            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg>Perfil de la empresa</a>
           </nav>
           <div class="p-app__mode"><strong>Modo empresa</strong>Logística Andina S.A.S.</div>
         </aside>
@@ -316,8 +578,8 @@
           <div class="p-app__top glass glass--light">
             <p class="p-app__crumb">Empresa / <strong>Convocatorias</strong></p>
             <div class="p-app__tools">
-              <span class="p-search"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg><span>Buscar convocatoria</span></span>
-              <button class="p-icon-btn" type="button" aria-label="Notificaciones, 3 sin leer"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg><span class="p-dot"></span></button>
+              <span class="p-search"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg><span>Buscar una convocatoria</span></span>
+              <button class="neu-btn" type="button" aria-label="Notificaciones, 3 sin leer"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg><span class="p-dot"></span></button>
             </div>
           </div>
 
@@ -325,61 +587,68 @@
             <div class="p-app__title">
               <div>
                 <h2>Convocatorias</h2>
-                <p>4 activas esta semana · 31 trabajadores convocados</p>
+                <p>Las convocatorias que publicaste, ordenadas por la fecha de la jornada.</p>
               </div>
-              <button class="btn btn--primary" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Nueva convocatoria</button>
+              <button class="btn btn--primary" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Publicar convocatoria</button>
             </div>
 
-            <article class="card p-featured">
-              <div class="p-featured__head">
+            <article class="card p-neu-card">
+              <div class="p-neu-card__head">
                 <div>
-                  <span class="t-data" style="color: var(--text-3)">SL-0412</span>
                   <h3>Montaje de evento corporativo</h3>
-                  <p>Bogotá · <time class="t-data" datetime="2026-12-12T06:00">12 dic · 06:00</time> · 10 cupos</p>
+                  <ul class="p-meta">
+                    <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Bogotá</li>
+                    <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar"/></svg><time class="t-data" datetime="2026-12-12T06:00">12 dic, 06:00</time></li>
+                    <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-tag"/></svg><span class="t-data">SL-0412</span></li>
+                  </ul>
                 </div>
                 <span class="chip chip--route">En selección</span>
               </div>
               <ol class="route" aria-label="Avance de la convocatoria">
                 <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li>
-                <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones · 24</span></li>
-                <li class="route__stop route__stop--current" aria-current="step"><span class="route__node"></span><span class="route__label">Selección · 6/10</span></li>
+                <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">24 postulaciones</span></li>
+                <li class="route__stop route__stop--current" aria-current="step"><span class="route__node"></span><span class="route__label">Selección, 6 de 10</span></li>
                 <li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li>
                 <li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li>
               </ol>
             </article>
 
-            <div class="p-table-wrap">
+            <div class="p-table">
               <table class="table">
                 <thead>
-                  <tr><th scope="col">Convocatoria</th><th scope="col">Fecha</th><th scope="col">Cupos</th><th scope="col">Avance</th><th scope="col">Estado</th></tr>
+                  <tr><th scope="col">Convocatoria</th><th scope="col">Código</th><th scope="col">Fecha</th><th scope="col">Cupos</th><th scope="col">Avance</th><th scope="col">Estado</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><div class="p-job"><strong>Cargue nocturno</strong><span>Barranquilla · SL-0409</span></div></td>
-                    <td><time class="t-data" datetime="2026-12-04T22:00">04 dic · 22:00</time></td>
+                    <td><strong>Cargue nocturno</strong><br><span class="t-small" style="color: var(--text-3)">Barranquilla</span></td>
+                    <td class="t-data">SL-0409</td>
+                    <td><time class="t-data" datetime="2026-12-04T22:00">04 dic, 22:00</time></td>
                     <td><div class="p-cupos"><span class="t-data">8/8</span><div class="meter"><div class="meter__bar" style="--value: 1"></div></div></div></td>
-                    <td><ol class="route route--compact" aria-label="Avance: Jornada"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><ol class="route route--compact" aria-label="Avance: jornada"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
                     <td><span class="chip chip--ok">Completa</span></td>
                   </tr>
                   <tr>
-                    <td><div class="p-job"><strong>Inventario de bodega</strong><span>Medellín · SL-0415</span></div></td>
-                    <td><time class="t-data" datetime="2026-12-06T07:00">06 dic · 07:00</time></td>
+                    <td><strong>Inventario de bodega</strong><br><span class="t-small" style="color: var(--text-3)">Medellín</span></td>
+                    <td class="t-data">SL-0415</td>
+                    <td><time class="t-data" datetime="2026-12-06T07:00">06 dic, 07:00</time></td>
                     <td><div class="p-cupos"><span class="t-data">4/6</span><div class="meter"><div class="meter__bar" style="--value: 0.66"></div></div></div></td>
-                    <td><ol class="route route--compact" aria-label="Avance: Selección"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><ol class="route route--compact" aria-label="Avance: selección"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
                     <td><span class="chip chip--warn">Faltan 2 a 18 h</span></td>
                   </tr>
                   <tr>
-                    <td><div class="p-job"><strong>Reparto de última milla</strong><span>Cali · SL-0418</span></div></td>
-                    <td><time class="t-data" datetime="2026-12-09T05:30">09 dic · 05:30</time></td>
+                    <td><strong>Reparto de última milla</strong><br><span class="t-small" style="color: var(--text-3)">Cali</span></td>
+                    <td class="t-data">SL-0418</td>
+                    <td><time class="t-data" datetime="2026-12-09T05:30">09 dic, 05:30</time></td>
                     <td><div class="p-cupos"><span class="t-data">0/12</span><div class="meter"><div class="meter__bar" style="--value: 0"></div></div></div></td>
-                    <td><ol class="route route--compact" aria-label="Avance: Postulaciones"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><ol class="route route--compact" aria-label="Avance: postulaciones"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
                     <td><span class="chip chip--info">Abierta</span></td>
                   </tr>
                   <tr>
-                    <td><div class="p-job"><strong>Montaje de feria</strong><span>Bogotá · SL-0401</span></div></td>
-                    <td><time class="t-data" datetime="2026-11-28T06:00">28 nov · 06:00</time></td>
+                    <td><strong>Montaje de feria</strong><br><span class="t-small" style="color: var(--text-3)">Bogotá</span></td>
+                    <td class="t-data">SL-0401</td>
+                    <td><time class="t-data" datetime="2026-11-28T06:00">28 nov, 06:00</time></td>
                     <td><div class="p-cupos"><span class="t-data">14/14</span><div class="meter"><div class="meter__bar" style="--value: 1"></div></div></div></td>
-                    <td><ol class="route route--compact" aria-label="Avance: Calificación"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><ol class="route route--compact" aria-label="Avance: calificación"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
                     <td><span class="chip">Por calificar</span></td>
                   </tr>
                 </tbody>
@@ -392,7 +661,7 @@
   </section>
 
   <footer class="p-footer">
-    <div class="wrap">Prototipo del sistema visual · Fase 0. Perfiles, convocatorias y cifras son datos de ejemplo. Íconos: Lucide (ISC).</div>
+    <div class="wrap">Prototipo del sistema visual, fase 0. Perfiles, empresas y convocatorias son datos de ejemplo. Íconos de Lucide con licencia ISC.</div>
   </footer>
 
   <!-- Distorsión del vidrio líquido (la usa .glass--refract) -->
@@ -400,7 +669,7 @@
     <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="noise"/>
       <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
-      <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="52" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </svg>
 </body>

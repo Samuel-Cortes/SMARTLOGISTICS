@@ -1,51 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T23:23:28+00:00",
+  "generatedAt": "2026-12-02T23:44:52+00:00",
   "title": "Design System: Smart Logistics",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Papel",
-        "tonalRamp": [
-          "#3a362e",
-          "#6b655a",
-          "#9a9283",
-          "#c4bcae",
-          "#dcd6cb",
-          "#eeeae2",
-          "#f6f4ef",
-          "#fbfaf7"
-        ]
-      },
-      "paper-surface": {
-        "role": "neutral",
-        "displayName": "Superficie",
-        "tonalRamp": [
-          "#3a362e",
-          "#6b655a",
-          "#9a9283",
-          "#c4bcae",
-          "#dcd6cb",
-          "#eeeae2",
-          "#f6f4ef",
-          "#fbfaf7"
-        ]
-      },
-      "paper-line": {
-        "role": "neutral",
-        "displayName": "Línea",
-        "tonalRamp": [
-          "#3a362e",
-          "#6b655a",
-          "#9a9283",
-          "#c4bcae",
-          "#dcd6cb",
-          "#eeeae2",
-          "#f6f4ef",
-          "#fbfaf7"
-        ]
-      },
       "ink": {
         "role": "neutral",
         "displayName": "Tinta",
@@ -54,8 +12,8 @@
           "#16263c",
           "#20334d",
           "#2e4462",
-          "#4a5463",
-          "#5c6573",
+          "#3f4a5a",
+          "#556070",
           "#8fa0b6",
           "#a9b4c4"
         ]
@@ -68,8 +26,8 @@
           "#16263c",
           "#20334d",
           "#2e4462",
-          "#4a5463",
-          "#5c6573",
+          "#3f4a5a",
+          "#556070",
           "#8fa0b6",
           "#a9b4c4"
         ]
@@ -80,8 +38,8 @@
         "tonalRamp": [
           "#a9b4c4",
           "#8fa0b6",
-          "#5c6573",
-          "#4a5463",
+          "#556070",
+          "#3f4a5a",
           "#2e4462",
           "#20334d",
           "#16263c",
@@ -160,7 +118,7 @@
       },
       "status-info": {
         "role": "tertiary",
-        "displayName": "Información",
+        "displayName": "Aviso",
         "tonalRamp": [
           "#0b2752",
           "#123b78",
@@ -170,6 +128,48 @@
           "#9fbdec",
           "#c9daf4",
           "#e3ecf8"
+        ]
+      },
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Concreto",
+        "tonalRamp": [
+          "#3b434d",
+          "#5f6874",
+          "#8691a0",
+          "#a9b3bf",
+          "#cbd2da",
+          "#dadfe5",
+          "#e4e8ed",
+          "#eef1f4"
+        ]
+      },
+      "concrete-sunken": {
+        "role": "neutral",
+        "displayName": "Concreto hundido",
+        "tonalRamp": [
+          "#3b434d",
+          "#5f6874",
+          "#8691a0",
+          "#a9b3bf",
+          "#cbd2da",
+          "#dadfe5",
+          "#e4e8ed",
+          "#eef1f4"
+        ]
+      },
+      "concrete-line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "tonalRamp": [
+          "#3b434d",
+          "#5f6874",
+          "#8691a0",
+          "#a9b3bf",
+          "#cbd2da",
+          "#dadfe5",
+          "#e4e8ed",
+          "#eef1f4"
         ]
       }
     },
@@ -197,28 +197,45 @@
       "data": {
         "displayName": "Data",
         "purpose": "IDs, fechas, tarifas, cupos y códigos de ciudad, con cifras tabulares."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Nombre junto al hueco del logotipo."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Metadatos, navegación y mensajes de campo."
+      },
+      "demo": {
+        "displayName": "Demo",
+        "purpose": "Etiqueta «Ejemplo» en datos ilustrativos."
       }
     },
     "shadows": [
       {
-        "name": "reposo",
-        "value": "0 1px 2px rgba(14,26,43,.06), 0 1px 1px rgba(14,26,43,.04)",
-        "purpose": "Tarjetas y tablas en papel."
+        "name": "relieve",
+        "value": "-6px -6px 14px rgba(255,255,255,.9), 6px 6px 14px rgba(150,162,178,.55)",
+        "purpose": "Tarjeta destacada y tira de paleta sobre concreto."
       },
       {
-        "name": "elevada",
-        "value": "0 2px 4px rgba(14,26,43,.05), 0 10px 24px -10px rgba(14,26,43,.22)",
-        "purpose": "Tarjeta enlazada en hover."
+        "name": "relieve-corto",
+        "value": "-3px -3px 7px rgba(255,255,255,.9), 3px 3px 7px rgba(150,162,178,.55)",
+        "purpose": "Botones de ícono, segmento activo, perilla."
       },
       {
-        "name": "flotante",
-        "value": "0 4px 8px rgba(14,26,43,.08), 0 28px 56px -20px rgba(14,26,43,.38)",
-        "purpose": "Marcos y overlays grandes."
+        "name": "hundido",
+        "value": "inset 3px 3px 7px rgba(150,162,178,.55), inset -3px -3px 7px rgba(255,255,255,.9)",
+        "purpose": "Campos, búsqueda, pistas y contenedores de segmentos."
+      },
+      {
+        "name": "presionado",
+        "value": "inset 2px 2px 5px rgba(150,162,178,.55), inset -2px -2px 5px rgba(255,255,255,.9)",
+        "purpose": "Botón de ícono activo o presionado."
       },
       {
         "name": "vidrio",
-        "value": "inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(243,239,230,.22), 0 30px 60px -24px rgba(0,0,0,.6)",
-        "purpose": "Tarjetas de vidrio sobre bandas navy."
+        "value": "inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(238,242,246,.22), 0 30px 60px -24px rgba(0,0,0,.6)",
+        "purpose": "Paneles de vidrio sobre navy."
       }
     ],
     "motion": [
@@ -280,8 +297,8 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "La acción principal de cada pantalla.",
-      "html": "<button class=\"ds-btn-primary\">Postularme <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:#ea580c;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary svg{transition:transform 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#f26b1d}.ds-btn-primary:hover svg{transform:translateX(3px)}.ds-btn-primary:active{transform:scale(.97);background:#c2410c}.ds-btn-primary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
+      "html": "<button class=\"ds-btn-primary\">Postularme a la jornada</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:#ea580c;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#f26b1d}.ds-btn-primary:active{transform:scale(.97);background:#c2410c}.ds-btn-primary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
     },
     {
       "name": "Botón secundario",
@@ -289,7 +306,7 @@
       "refersTo": "button-secondary",
       "description": "Acción alternativa junto a la principal.",
       "html": "<button class=\"ds-btn-secondary\">Ver detalle</button>",
-      "css": ".ds-btn-secondary{min-height:48px;padding:0 24px;border:1.5px solid #c4bcae;border-radius:8px;background:transparent;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-secondary:hover{border-color:#0e1a2b}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 24px;border:1.5px solid #a9b3bf;border-radius:8px;background:transparent;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-secondary:hover{border-color:#0e1a2b}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
     },
     {
       "name": "Chips de estado",
@@ -297,7 +314,7 @@
       "refersTo": "chip-ok",
       "description": "Estado de una convocatoria o postulación.",
       "html": "<span class=\"ds-chip ds-chip--info\">Abierta</span> <span class=\"ds-chip ds-chip--route\">En ruta</span> <span class=\"ds-chip ds-chip--ok\">Completa</span> <span class=\"ds-chip ds-chip--warn\">Faltan cupos</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:650}.ds-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-chip--info{background:#e3ecf8;color:#1d5fb8}.ds-chip--route{background:#ea580c;color:#0e1a2b}.ds-chip--ok{background:#e3f1e8;color:#1a6b43}.ds-chip--warn{background:#fbefd3;color:#8a5a00}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:650}.ds-chip--info{background:#d9e5f5;color:#1d5fb8}.ds-chip--route{background:#ea580c;color:#0e1a2b}.ds-chip--ok{background:#d7ebdf;color:#1a6b43}.ds-chip--warn{background:#f5e6c4;color:#8a5a00}"
     },
     {
       "name": "Campo",
@@ -305,15 +322,23 @@
       "refersTo": "input",
       "description": "Campo de texto o selección.",
       "html": "<label class=\"ds-field\"><span>Tarifa por jornada</span><input class=\"ds-input\" value=\"90000\"></label>",
-      "css": ".ds-field{display:grid;gap:6px;font-family:Archivo,Arial,sans-serif;font-size:14px;font-weight:650;color:#0e1a2b}.ds-input{min-height:48px;padding:0 16px;border:1px solid #c4bcae;border-radius:4px;background:#fbfaf7;color:#0e1a2b;font:inherit;font-size:16px;font-weight:400;caret-color:#ea580c;transition:border-color 180ms,box-shadow 180ms}.ds-input:focus-visible{outline:none;border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.28)}"
+      "css": ".ds-field{display:grid;gap:6px;font-family:Archivo,Arial,sans-serif;font-size:14px;font-weight:650;color:#0e1a2b}.ds-input{min-height:48px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:#dadfe5;box-shadow:inset 3px 3px 7px rgba(150,162,178,.55),inset -3px -3px 7px rgba(255,255,255,.9);color:#0e1a2b;font:inherit;font-size:16px;font-weight:400;caret-color:#ea580c;transition:border-color 180ms,box-shadow 180ms}.ds-input:focus-visible{outline:none;border-color:#ea580c;box-shadow:inset 3px 3px 7px rgba(150,162,178,.55),inset -3px -3px 7px rgba(255,255,255,.9),0 0 0 3px rgba(234,88,12,.28)}"
+    },
+    {
+      "name": "Segmentos e interruptor",
+      "kind": "custom",
+      "refersTo": "segmented-active",
+      "description": "Controles neumórficos para elegir modo o encender disponibilidad.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Modo trabajador</button><button>Modo empresa</button></div> <label class=\"ds-switch\"><input type=\"checkbox\" checked><i></i>Disponible esta semana</label>",
+      "css": ".ds-seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:5px;border-radius:16px;background:#dadfe5;box-shadow:inset 3px 3px 7px rgba(150,162,178,.55),inset -3px -3px 7px rgba(255,255,255,.9)}.ds-seg button{min-height:40px;padding:0 20px;border:0;border-radius:12px;background:transparent;color:#3f4a5a;font-family:Archivo,Arial,sans-serif;font-weight:700;cursor:pointer;transition:background-color 180ms,box-shadow 180ms}.ds-seg button[aria-pressed=true]{background:#eef1f4;color:#0e1a2b;box-shadow:-3px -3px 7px rgba(255,255,255,.9),3px 3px 7px rgba(150,162,178,.55)}.ds-switch{display:inline-flex;align-items:center;gap:12px;font-family:Archivo,Arial,sans-serif;font-weight:650;font-size:14px;color:#0e1a2b;cursor:pointer}.ds-switch input{position:absolute;opacity:0}.ds-switch i{position:relative;width:52px;height:30px;border-radius:999px;background:#dadfe5;box-shadow:inset 3px 3px 7px rgba(150,162,178,.55),inset -3px -3px 7px rgba(255,255,255,.9);transition:background-color 240ms}.ds-switch i::after{content:'';position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#eef1f4;box-shadow:-3px -3px 7px rgba(255,255,255,.9),3px 3px 7px rgba(150,162,178,.55);transition:transform 240ms cubic-bezier(.23,1,.32,1)}.ds-switch input:checked+i{background:#ea580c}.ds-switch input:checked+i::after{transform:translateX(22px)}"
     },
     {
       "name": "Tarjeta",
       "kind": "card",
       "refersTo": "card",
       "description": "El único contenedor sólido sobre papel.",
-      "html": "<a class=\"ds-card\" href=\"#\"><small>SL-0412</small><strong>Montaje de evento corporativo</strong><span>Bogotá · 12 dic · 10 cupos</span></a>",
-      "css": ".ds-card{display:grid;gap:4px;max-width:320px;padding:24px;border:1px solid #dcd6cb;border-radius:8px;background:#fbfaf7;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(14,26,43,.06);transition:transform 180ms cubic-bezier(.23,1,.32,1),box-shadow 180ms}.ds-card small{font-family:'IBM Plex Mono',monospace;color:#5c6573}.ds-card strong{font-size:22px;font-weight:750;font-variation-settings:'wdth' 82}.ds-card span{color:#4a5463;font-size:14px}.ds-card:hover{transform:translateY(-2px);border-color:#c4bcae;box-shadow:0 2px 4px rgba(14,26,43,.05),0 10px 24px -10px rgba(14,26,43,.22)}"
+      "html": "<a class=\"ds-card\" href=\"#\"><strong>Montaje de evento corporativo</strong><span>Bogotá, 12 dic, 10 cupos</span><small>SL-0412</small></a>",
+      "css": ".ds-card{display:grid;gap:4px;max-width:320px;padding:24px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:#e4e8ed;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;text-decoration:none;box-shadow:-6px -6px 14px rgba(255,255,255,.9),6px 6px 14px rgba(150,162,178,.55);transition:transform 180ms cubic-bezier(.23,1,.32,1),box-shadow 180ms}.ds-card small{font-family:'IBM Plex Mono',monospace;color:#556070}.ds-card strong{font-size:22px;font-weight:750;font-variation-settings:'wdth' 82}.ds-card span{color:#3f4a5a;font-size:14px}.ds-card:hover{transform:translateY(-2px);box-shadow:-8px -8px 18px rgba(255,255,255,.9),8px 8px 18px rgba(150,162,178,.55)}"
     },
     {
       "name": "Ruta de convocatoria",
@@ -321,7 +346,7 @@
       "refersTo": "",
       "description": "Firma de los paneles: el avance de una convocatoria como ruta con paradas.",
       "html": "<ol class=\"ds-route\"><li class=\"done\"><i></i>Publicada</li><li class=\"done\"><i></i>Postulaciones</li><li class=\"now\"><i></i>Selección</li><li><i></i>Jornada</li><li><i></i>Calificación</li></ol>",
-      "css": ".ds-route{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;list-style:none;padding:0;margin:0;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:600;color:#5c6573}.ds-route li{position:relative;display:grid;gap:8px}.ds-route li::after{content:'';position:absolute;top:5px;left:16px;right:4px;border-top:2px dashed #c4bcae}.ds-route li:last-child::after{display:none}.ds-route i{width:12px;height:12px;border:2px solid #c4bcae;border-radius:50%;background:#fbfaf7;box-sizing:border-box}.ds-route .done{color:#4a5463}.ds-route .done i{border-color:#0e1a2b;background:#0e1a2b}.ds-route .done::after{border-top-style:solid;border-top-color:#0e1a2b}.ds-route .now{color:#0e1a2b}.ds-route .now i{border-color:#ea580c;background:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.25)}"
+      "css": ".ds-route{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;list-style:none;padding:0;margin:0;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:600;color:#556070}.ds-route li{position:relative;display:grid;gap:8px}.ds-route li::after{content:'';position:absolute;top:5px;left:16px;right:4px;border-top:2px dashed #a9b3bf}.ds-route li:last-child::after{display:none}.ds-route i{width:12px;height:12px;border:2px solid #a9b3bf;border-radius:50%;background:#e4e8ed;box-sizing:border-box}.ds-route .done{color:#3f4a5a}.ds-route .done i{border-color:#0e1a2b;background:#0e1a2b}.ds-route .done::after{border-top-style:solid;border-top-color:#0e1a2b}.ds-route .now{color:#0e1a2b}.ds-route .now i{border-color:#ea580c;background:#ea580c;outline:1.5px solid #ea580c;outline-offset:3px}"
     },
     {
       "name": "Vidrio líquido",
@@ -334,18 +359,19 @@
   ],
   "narrative": {
     "northStar": "El tablero de despacho",
-    "overview": "Smart Logistics se ve como el tablero de una operación logística real: rutas entre ciudades, jornadas con cupos, paradas cumplidas. El trabajo diario ocurre sobre papel cálido con tinta navy, en superficies sobrias y densas que se escanean de un vistazo. El movimiento vive en bandas navy: ahí la red de corredores de Colombia se dibuja y los pulsos naranjas viajan entre ciudades, y encima flotan tarjetas de vidrio líquido que dejan ver la ruta deformada detrás.\n\nLa personalidad es industrial y precisa, no decorativa. Los titulares hablan como rótulos de bodega (Archivo condensado); los datos hablan como una guía de despacho (IBM Plex Mono con cifras tabulares). El naranja de seguridad marca solo dos cosas: la acción principal y lo que está en ruta ahora. La identidad anterior (navy con azul de Tailwind, gradientes, emojis como íconos) quedó descartada; el logotipo definitivo llegará después y el sistema le reserva un hueco fijo.",
+    "overview": "Smart Logistics se ve como el tablero de una operación logística: corredores entre ciudades, jornadas con cupos, paradas cumplidas. Se trabaja sobre concreto frío, el piso de una bodega, con tinta navy. Los controles que se tocan salen del concreto en relieve (neumorfismo) y se hunden al presionarlos. El movimiento vive en bandas navy: la red de corredores de Colombia se dibuja, los pulsos naranjas viajan con una estela corta y un tramo se enciende cada pocos segundos. Encima flota el vidrio líquido, que deja ver la ruta deformada detrás.\n\nLa personalidad es industrial, audaz y precisa. Los titulares hablan como rótulos de bodega (Archivo condensado). Los datos hablan como una guía de despacho (IBM Plex Mono con cifras tabulares). El naranja de seguridad marca solo la acción principal y lo que está en ruta ahora. La identidad anterior (navy con azul de Tailwind, gradientes, emojis como íconos) quedó descartada, igual que el fondo crema de la primera versión de este sistema. El logotipo definitivo llegará después y el sistema le reserva un hueco fijo.",
     "keyCharacteristics": [
-      "Papel cálido para trabajar, bandas navy donde hay movimiento.",
+      "Concreto frío para trabajar, bandas navy donde hay movimiento.",
+      "Vidrio líquido sobre todo lo que se mueve: barra superior, tarjetas del mapa, barra lateral de los paneles.",
+      "Neumorfismo solo en controles que se tocan sobre concreto.",
       "Un solo acento, naranja de seguridad, siempre con texto en tinta.",
       "Titulares condensados; datos en monoespaciada tabular, nunca como adorno.",
-      "Vidrio líquido solo sobre algo que deformar: el mapa en movimiento o una fotografía.",
       "La ruta con paradas como firma de los paneles."
     ],
     "rules": [
       {
         "name": "The One Signal Rule",
-        "body": "El naranja marca la acción principal y lo que está en ruta ahora; nada más. Si dos cosas compiten en naranja en la misma pantalla, una sobra.",
+        "body": "El naranja marca la acción principal y lo que está en ruta ahora; nada más.",
         "section": "colors"
       },
       {
@@ -354,31 +380,61 @@
         "section": "colors"
       },
       {
+        "name": "The Cold Floor Rule",
+        "body": "Ningún fondo es crema, beige ni papel cálido. Los claros son concreto frío.",
+        "section": "colors"
+      },
+      {
         "name": "The Manifest Rule",
-        "body": "La monoespaciada es solo para datos que se comparan o se copian: códigos, fechas, montos, cupos. Nunca para titulares ni para dar un aire «técnico».",
+        "body": "La monoespaciada es solo para datos que se comparan o se copian. Nunca para titulares ni para dar un aire «técnico».",
+        "section": "typography"
+      },
+      {
+        "name": "The Full Sentence Rule",
+        "body": "Títulos y textos se escriben como frases completas con sustantivo y verbo. Nada de fragmentos de dos palabras ni palabras sueltas destacadas en cursiva o en color.",
         "section": "typography"
       },
       {
         "name": "The Glass Needs Weather Rule",
-        "body": "El vidrio líquido solo se usa sobre algo que se mueve o tiene textura (el mapa de rutas, una fotografía, contenido que pasa por debajo al hacer scroll). Sobre papel liso es una tarjeta sólida.",
+        "body": "El vidrio va sobre algo que se mueve o tiene textura: el mapa de rutas, una fotografía o contenido que pasa por debajo al hacer scroll. Sobre una superficie quieta es una tarjeta en relieve.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Touch Only Rule",
+        "body": "El neumorfismo es para lo que se toca: interruptores, segmentos, botones de ícono, campos y la tarjeta destacada. Nunca para texto largo ni sobre navy.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do usar papel (#f6f4ef) y tinta (#0e1a2b) para toda pantalla de trabajo, y reservar las bandas navy para el movimiento.",
-      "Do escribir toda cifra comparable (IDs, fechas, tarifas, cupos) en IBM Plex Mono tabular.",
-      "Do marcar con la etiqueta «Ejemplo» cualquier perfil, convocatoria o cifra ilustrativa.",
-      "Do animar solo transform, opacity, filter y backdrop-filter, con ease-out y menos de 300ms en la interfaz (las entradas del primer pantallazo pueden durar 700ms).",
-      "Do usar los íconos del sprite Lucide (trazo 1,85, redondeado) para todo ícono.",
+      "Do usar concreto (#e4e8ed) y tinta (#0e1a2b) para toda pantalla de trabajo, y bandas navy donde hay movimiento.",
+      "Do poner vidrio sobre el mapa en movimiento, una foto o contenido que pasa por debajo.",
+      "Do usar neumorfismo en controles que se tocan sobre concreto.",
+      "Do escribir toda cifra comparable (códigos, fechas, tarifas, cupos) en IBM Plex Mono tabular.",
+      "Do marcar con la etiqueta «Ejemplo» cualquier perfil, convocatoria o empresa ilustrativa.",
+      "Do separar datos con su propio elemento, ícono o coma.",
+      "Do animar solo transform, opacity, filter y backdrop-filter, con ease-out y menos de 300ms en la interfaz (la entrada del primer pantallazo puede durar 700ms).",
       "Do dar a cada animación continua una forma de pausarla y un estado quieto con movimiento reducido."
     ],
     "donts": [
+      "Don't poner flechas (→) en los botones.",
+      "Don't separar palabras o datos con puntos medios (·).",
+      "Don't poner antetítulos, etiquetas o píldoras encima de los titulares.",
+      "Don't usar fondos crema, beige o papel cálido.",
+      "Don't destacar una sola palabra del titular en cursiva o en color.",
+      "Don't usar íconos de destellos (✨) ni emojis o glifos Unicode como íconos.",
+      "Don't meter todo en tarjetas, ni armar filas de tres tarjetas con ícono.",
+      "Don't usar las palabras «silencioso» ni «real» en el texto.",
+      "Don't numerar secciones (01, 02, 03).",
+      "Don't usar puntos verdes ni pulsos que parpadean para indicar «en vivo».",
+      "Don't poner resplandores borrosos detrás del hero ni halos en los pulsos.",
+      "Don't usar la fuente Instrument Serif.",
+      "Don't usar bordes izquierdos de color en tarjetas o avisos.",
+      "Don't mostrar estadísticas inventadas.",
+      "Don't escribir frases de dos palabras como título o eslogan.",
+      "Don't hacer aparecer secciones con fundido al hacer scroll.",
       "Don't usar gradientes decorativos, violeta, ni el azul de Tailwind (#155dfc) de la identidad anterior.",
-      "Don't usar emojis ni glifos Unicode (★ ✓ ←) como íconos.",
       "Don't poner texto blanco sobre el naranja de seguridad.",
-      "Don't poner vidrio sobre papel liso.",
-      "Don't poner etiquetas o «eyebrows» encima de los titulares.",
-      "Don't animar al hacer scroll dentro de los paneles; allí el movimiento es solo respuesta a una acción o cambio de estado."
+      "Don't usar neumorfismo sobre navy ni vidrio sobre una superficie quieta."
     ]
   }
 }

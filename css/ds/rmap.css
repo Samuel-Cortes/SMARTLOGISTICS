@@ -17,12 +17,12 @@
 }
 
 .rmap__grid line {
-  stroke: rgba(243, 239, 230, 0.06);
+  stroke: rgba(238, 242, 246, 0.06);
   stroke-width: 1;
 }
 
 .rmap__grid text {
-  fill: rgba(243, 239, 230, 0.28);
+  fill: rgba(238, 242, 246, 0.28);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -50,11 +50,24 @@
   to { stroke-dashoffset: 0; }
 }
 
-.rmap__pulse {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.9));
+/* pulso nítido, sin resplandor; lo sigue una estela corta */
+.rmap__pulse,
+.rmap__trail {
   opacity: 0;
   animation: rmap-fade 0.6s var(--ease-out) 1.8s forwards;
+}
+
+.rmap__pulse {
+  fill: var(--accent);
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.rmap__trail {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
 }
 
 @keyframes rmap-fade {
@@ -88,6 +101,7 @@
 
 .motion-paused .rmap__route,
 .motion-paused .rmap__pulse,
+.motion-paused .rmap__trail,
 .motion-paused [data-enter] {
   animation-play-state: paused;
 }
@@ -98,10 +112,21 @@
     stroke-dashoffset: 0;
   }
 
-  .rmap__pulse {
+  .rmap__pulse,
+  .rmap__trail {
     animation: none;
     opacity: 1;
   }
+}
+
+/* versión tenue del mapa, de fondo detrás de otra sección */
+.rmap--faint .rmap__grid text,
+.rmap--faint .rmap__node text {
+  display: none;
+}
+
+.rmap--faint .rmap__route {
+  stroke: rgba(169, 180, 196, 0.22);
 }
 
 /* ---------- Entrada del primer pantallazo ---------- */

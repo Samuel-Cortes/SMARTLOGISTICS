@@ -84,25 +84,38 @@
     document.querySelectorAll("[data-rmap]").forEach(function (map) {
       var svg = map.querySelector("svg");
       var routes = Array.prototype.slice.call(map.querySelectorAll(".rmap__route"));
+      var tickerSel = map.getAttribute("data-rmap-ticker");
+      var ticker = tickerSel ? document.querySelector(tickerSel) : null;
       if (!svg) return;
+
+      function light(r) {
+        routes.forEach(function (x) { x.classList.remove("is-hot"); });
+        if (!r) return;
+        r.classList.add("is-hot");
+        if (ticker && r.getAttribute("data-name")) {
+          ticker.classList.remove("is-swapping");
+          void ticker.offsetWidth;
+          ticker.classList.add("is-swapping");
+          ticker.textContent = r.getAttribute("data-name");
+        }
+      }
 
       if (reduce.matches) {
         if (svg.pauseAnimations) {
           svg.pauseAnimations();
           svg.setCurrentTime(2.5);
         }
-        routes.slice(0, 3).forEach(function (r) { r.classList.add("is-hot"); });
+        light(routes[0]);
         return;
       }
 
       // un tramo encendido a la vez, como un despacho en curso
-      var hot = 0;
+      var hot = 1;
       var order = [0, 4, 1, 6, 2, 9, 13, 7, 3, 11];
+      light(routes[order[0]]);
       var t = window.setInterval(function () {
         if (paused) return;
-        routes.forEach(function (r) { r.classList.remove("is-hot"); });
-        var r = routes[order[hot % order.length]];
-        if (r) r.classList.add("is-hot");
+        light(routes[order[hot % order.length]]);
         hot += 1;
       }, 2800);
       timers.push(t);

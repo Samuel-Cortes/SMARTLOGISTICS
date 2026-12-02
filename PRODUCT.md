@@ -39,12 +39,13 @@ Hoy la vinculación se hace por llamada o por grupos de WhatsApp, sin registro d
 - Nombre: Smart Logistics.
 - Identidad visual anterior descartada por decisión del usuario (2026-12-02); el logotipo nuevo llegará después y el diseño reserva su espacio.
 - Idioma: español de Colombia.
+- Exclusiones obligatorias (decisión del usuario, 2026-12-02): ninguna pantalla puede mostrar señales de interfaz hecha con IA. Flechas en los botones; puntos medios entre palabras; antetítulos; fondos crema; una sola palabra del titular en cursiva; íconos de destellos; todo metido en tarjetas; la palabra «silencioso»; secciones numeradas; puntos verdes parpadeando; resplandores borrosos detrás del hero; la fuente Instrument Serif; bordes izquierdos de color; tres tarjetas con íconos en fila; píldoras encima del titular; la palabra «real»; estadísticas inventadas; frases de dos palabras; secciones que aparecen con fundido al hacer scroll.
 
 ## Evidence on Hand
 
 - No hay fotografías propias, testimonios ni clientes reales.
-- Las cifras de la landing (4.800+ trabajadores, 320+ empresas, 12.000+ servicios) son ilustrativas: se muestran marcadas como dato de demostración.
-- Los perfiles, convocatorias y tarifas que aparecen en la landing son de ejemplo.
+- Las cifras de la landing (4.800+ trabajadores, 320+ empresas, 12.000+ servicios) no son reales y se quitan: no se muestran estadísticas inventadas.
+- Los perfiles, convocatorias y tarifas que aparecen en la landing son de ejemplo y llevan la etiqueta «Ejemplo».
 
 ## Product Principles
 

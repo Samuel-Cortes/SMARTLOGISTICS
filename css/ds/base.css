@@ -196,7 +196,7 @@ html {
   --text-2: var(--night-text-2);
   --text-3: var(--night-text-3);
   --line: var(--night-line);
-  --line-strong: rgba(243, 239, 230, 0.24);
+  --line-strong: rgba(238, 242, 246, 0.24);
   --surface: var(--night-2);
 }
 
