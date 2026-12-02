@@ -59,13 +59,76 @@
     </aside>
 
     <main class="dashboard__main company-main" id="inicio" tabindex="-1">
-      <header class="company-page-header">
-        <h1>Perfil de empresa</h1>
-        <p>Información pública de tu empresa</p>
+      <header class="company-page-header company-page-header--actions">
+        <div>
+          <h1>Perfil de empresa</h1>
+          <p>Información pública de tu empresa</p>
+        </div>
+        <button type="button" class="profile-edit-toggle" id="profile-edit-toggle" aria-expanded="false" aria-controls="company-edit" hidden>✏️ Editar perfil</button>
       </header>
 
+      <div class="notice-banner" id="profile-notice" role="status" hidden>
+        <span class="notice-banner__icon" aria-hidden="true">✓</span>
+        <div>
+          <strong id="profile-notice-title"></strong>
+          <p id="profile-notice-text"></p>
+        </div>
+      </div>
+
+      <section class="company-panel profile-edit" id="company-edit" aria-labelledby="company-edit-heading" hidden>
+        <h2 id="company-edit-heading">Editar datos de la empresa</h2>
+        <form class="profile-form" id="company-edit-form" novalidate>
+          <div class="profile-field">
+            <label for="edit-razon_social">Razón social <span class="req" aria-hidden="true">*</span></label>
+            <input id="edit-razon_social" name="razon_social" type="text" maxlength="150" required>
+          </div>
+          <div class="profile-field">
+            <label for="edit-nit">NIT <span class="optional">(con dígito de verificación)</span></label>
+            <input id="edit-nit" name="nit" type="text" inputmode="numeric" maxlength="14" placeholder="900123456-7">
+          </div>
+          <div class="profile-field">
+            <label for="edit-sector">Sector <span class="req" aria-hidden="true">*</span></label>
+            <select id="edit-sector" name="sector" required></select>
+          </div>
+          <div class="profile-field">
+            <label for="edit-ciudad">Ciudad <span class="req" aria-hidden="true">*</span></label>
+            <input id="edit-ciudad" name="ciudad" type="text" maxlength="80" required>
+          </div>
+          <div class="profile-field">
+            <label for="edit-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+            <input id="edit-telefono" name="telefono" type="tel" maxlength="30" required>
+          </div>
+          <div class="profile-field">
+            <label for="edit-correo">Correo de contacto <span class="req" aria-hidden="true">*</span></label>
+            <input id="edit-correo" name="correo" type="email" maxlength="120" required>
+          </div>
+          <div class="profile-field">
+            <label for="edit-direccion">Dirección <span class="optional">(opcional)</span></label>
+            <input id="edit-direccion" name="direccion" type="text" maxlength="150">
+          </div>
+          <div class="profile-field">
+            <label for="edit-sitio_web">Sitio web <span class="optional">(opcional)</span></label>
+            <input id="edit-sitio_web" name="sitio_web" type="url" maxlength="150" placeholder="https://miempresa.com">
+          </div>
+          <div class="profile-field profile-field--wide">
+            <label for="edit-descripcion">Descripción <span class="optional">(opcional · <span id="edit-descripcion-count">0</span>/1000)</span></label>
+            <textarea id="edit-descripcion" name="descripcion" maxlength="1000" rows="4" placeholder="Cuéntales a los auxiliares logísticos qué hace tu empresa."></textarea>
+          </div>
+          <p class="profile-form__hint profile-field--wide" id="edit-locked-hint" hidden>Tu empresa está verificada: la razón social y el NIT ya no se pueden cambiar.</p>
+          <p class="profile-form__error profile-field--wide" id="edit-error" role="alert" hidden></p>
+          <div class="profile-form__actions profile-field--wide">
+            <button type="button" class="sl-btn sl-btn--secondary" id="edit-cancel">Cancelar</button>
+            <button type="submit" class="sl-btn sl-btn--primary">Guardar cambios</button>
+          </div>
+        </form>
+      </section>
+
       <section class="company-hero" id="empresa" aria-labelledby="company-name">
-        <div class="company-logo" aria-hidden="true">🏢</div>
+        <div class="company-logo-wrap">
+          <div class="company-logo" id="company-logo" aria-hidden="true">🏢</div>
+          <button type="button" class="company-logo-change" id="company-logo-change" hidden>Cambiar logo</button>
+          <input type="file" id="company-logo-input" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
         <div class="company-hero__body">
           <h2 id="company-name" data-campo="razon_social">…</h2>
           <p class="company-hero__type" data-campo="sector"></p>
@@ -116,7 +179,35 @@
             <dt><span aria-hidden="true">💼</span>Sector</dt>
             <dd data-campo="sector"></dd>
           </div>
+          <div>
+            <dt><span aria-hidden="true">🏠</span>Dirección</dt>
+            <dd data-campo="direccion"></dd>
+          </div>
+          <div>
+            <dt><span aria-hidden="true">🌐</span>Sitio web</dt>
+            <dd id="company-website"></dd>
+          </div>
+          <div>
+            <dt><span aria-hidden="true">🧾</span>NIT</dt>
+            <dd data-campo="nit"></dd>
+          </div>
         </dl>
+      </section>
+
+      <section class="company-panel company-docs" id="verificacion" aria-labelledby="docs-heading">
+        <div class="company-docs__heading">
+          <div>
+            <h2 id="docs-heading">Verificación de la empresa</h2>
+            <p>Carga tus documentos legales. Cuando los tres estén aprobados por Smart Logistics, tu empresa recibirá el sello <strong>✓ Verificada</strong>.</p>
+          </div>
+          <span class="company-docs__progress" id="docs-progress">0 de 3 aprobados</span>
+        </div>
+        <div class="company-docs__bar" aria-hidden="true"><span id="docs-bar"></span></div>
+        <p class="company-docs__note" id="docs-note" hidden>Solo el titular de la empresa puede cargar los documentos legales.</p>
+        <p class="profile-form__error" id="docs-error" role="alert" hidden></p>
+        <ul class="company-docs__list" id="docs-list">
+          <li class="sl-empty">Cargando documentos…</li>
+        </ul>
       </section>
 
       <section class="company-panel company-opportunities" id="convocatorias" aria-labelledby="opportunities-heading">

@@ -21,6 +21,7 @@
     });
     SL.llenarCampos(valores);
     document.querySelector("#admin-pendientes").hidden = !Number(resumen.value.empresas_pendientes);
+    document.querySelector("#admin-documentos").hidden = !Number(resumen.value.documentos_pendientes);
   } else {
     console.error(resumen.reason);
     SL.mostrarErrorGlobal("No fue posible cargar los indicadores.");

@@ -3,6 +3,11 @@
   padding: 34px;
 }
 
+/* Las secciones conservan su alto: la página hace scroll en vez de aplastarlas */
+.company-main > * {
+  flex-shrink: 0;
+}
+
 .company-page-header h1 {
   color: #17233b;
   font-size: 20px;
@@ -434,4 +439,355 @@
 
 .company-hero__location {
   font-size: 14px;
+}
+
+/* =========================================================
+   Edición del perfil, logo y verificación documental (Fase 5)
+   ========================================================= */
+.company-page-header--actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-edit-toggle {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #155dfc;
+  border-radius: 10px;
+  background: #fff;
+  color: #155dfc;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-edit-toggle:hover {
+  background: #eff6ff;
+}
+
+.profile-edit h2,
+.company-docs h2 {
+  margin-bottom: 4px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-top: 14px;
+}
+
+.profile-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-field--wide {
+  grid-column: 1 / -1;
+}
+
+.profile-field label {
+  color: #314158;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-field .req {
+  color: #fb2c36;
+}
+
+.profile-field .optional {
+  color: #90a1b9;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.profile-field input,
+.profile-field select,
+.profile-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172b;
+  font: inherit;
+  font-size: 14px;
+}
+
+.profile-field textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.profile-field input:disabled {
+  background: #f1f5f9;
+  color: #62748e;
+}
+
+.profile-field input:focus-visible,
+.profile-field select:focus-visible,
+.profile-field textarea:focus-visible {
+  outline: 2px solid #155dfc;
+  outline-offset: 1px;
+}
+
+.profile-form__hint {
+  color: #155dfc;
+  font-size: 13px;
+}
+
+.profile-form__error {
+  color: #c10007;
+  font-size: 14px;
+}
+
+.profile-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- Logo ---------- */
+.company-logo-wrap {
+  display: flex;
+  flex: 0 0 88px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.company-logo--image {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e1e7ef;
+}
+
+.company-logo--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.company-logo-change {
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  color: #155dfc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.company-logo-change:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Documentos ---------- */
+.company-docs__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.company-docs__heading p {
+  max-width: 640px;
+  color: #62748e;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.company-docs__progress {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #314158;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.company-docs__progress--done {
+  background: #dbeafe;
+  color: #155dfc;
+}
+
+.company-docs__bar {
+  height: 8px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.company-docs__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00bc7d, #155dfc);
+  transition: width 0.3s;
+}
+
+.company-docs__note {
+  margin-bottom: 10px;
+  color: #62748e;
+  font-size: 13px;
+}
+
+.company-docs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.doc-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+}
+
+.doc-item--rejected {
+  border-color: #ffc9c9;
+  background: #fffafa;
+}
+
+.doc-item--approved {
+  border-color: #b9f8cf;
+}
+
+.doc-item__icon {
+  font-size: 22px;
+  text-align: center;
+}
+
+.doc-item__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-item__body strong {
+  color: #17233b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.doc-item__body > span {
+  overflow: hidden;
+  color: #62748e;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.doc-item__reason {
+  margin-top: 4px;
+  color: #9f0712;
+  font-size: 13px;
+}
+
+.doc-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.doc-tag--missing { background: #f1f5f9; color: #45556c; }
+.doc-tag--review { background: #fef3c6; color: #973c00; }
+.doc-tag--approved { background: #dcfce7; color: #016630; }
+.doc-tag--rejected { background: #ffe2e2; color: #c10007; }
+
+.doc-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.doc-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #cad5e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #314158;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.doc-btn:hover {
+  background: #f1f5f9;
+}
+
+.doc-btn--primary {
+  border-color: #155dfc;
+  background: #155dfc;
+  color: #fff;
+}
+
+.doc-btn--primary:hover {
+  background: #1447e6;
+}
+
+.doc-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.doc-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #45556c;
+  font-size: 12px;
+}
+
+.doc-date input {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid #cad5e2;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.company-status--ongoing { color: #973c00; }
+.company-status--revoked { color: #c10007; }
+
+@media (max-width: 768px) {
+  .profile-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .doc-item__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
 }
