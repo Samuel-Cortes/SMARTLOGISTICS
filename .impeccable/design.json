@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T23:23:28+00:00",
+  "title": "Design System: Smart Logistics",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "tonalRamp": [
+          "#3a362e",
+          "#6b655a",
+          "#9a9283",
+          "#c4bcae",
+          "#dcd6cb",
+          "#eeeae2",
+          "#f6f4ef",
+          "#fbfaf7"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "tonalRamp": [
+          "#3a362e",
+          "#6b655a",
+          "#9a9283",
+          "#c4bcae",
+          "#dcd6cb",
+          "#eeeae2",
+          "#f6f4ef",
+          "#fbfaf7"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "tonalRamp": [
+          "#3a362e",
+          "#6b655a",
+          "#9a9283",
+          "#c4bcae",
+          "#dcd6cb",
+          "#eeeae2",
+          "#f6f4ef",
+          "#fbfaf7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "#0e1a2b",
+          "#16263c",
+          "#20334d",
+          "#2e4462",
+          "#4a5463",
+          "#5c6573",
+          "#8fa0b6",
+          "#a9b4c4"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "tonalRamp": [
+          "#0e1a2b",
+          "#16263c",
+          "#20334d",
+          "#2e4462",
+          "#4a5463",
+          "#5c6573",
+          "#8fa0b6",
+          "#a9b4c4"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Texto nocturno",
+        "tonalRamp": [
+          "#a9b4c4",
+          "#8fa0b6",
+          "#5c6573",
+          "#4a5463",
+          "#2e4462",
+          "#20334d",
+          "#16263c",
+          "#0e1a2b"
+        ]
+      },
+      "safety-orange": {
+        "role": "primary",
+        "displayName": "Naranja de seguridad",
+        "tonalRamp": [
+          "#5c1d06",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f26b1d",
+          "#f79a5c",
+          "#fde3cf"
+        ]
+      },
+      "rust-text": {
+        "role": "primary",
+        "displayName": "Óxido",
+        "tonalRamp": [
+          "#5c1d06",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f26b1d",
+          "#f79a5c",
+          "#fde3cf"
+        ]
+      },
+      "status-ok": {
+        "role": "tertiary",
+        "displayName": "Cumplido",
+        "tonalRamp": [
+          "#0c3a23",
+          "#124d30",
+          "#1a6b43",
+          "#2b8a5a",
+          "#56a87d",
+          "#8cc9a6",
+          "#c3e3cf",
+          "#e3f1e8"
+        ]
+      },
+      "status-warn": {
+        "role": "tertiary",
+        "displayName": "Atención",
+        "tonalRamp": [
+          "#3f2900",
+          "#5c3c00",
+          "#8a5a00",
+          "#ad7400",
+          "#d19a2a",
+          "#e8c16f",
+          "#f5dca6",
+          "#fbefd3"
+        ]
+      },
+      "status-danger": {
+        "role": "tertiary",
+        "displayName": "Problema",
+        "tonalRamp": [
+          "#4d0f0a",
+          "#7a1912",
+          "#b42318",
+          "#d0402f",
+          "#e5705f",
+          "#f1a397",
+          "#f8cbc4",
+          "#fbe4e1"
+        ]
+      },
+      "status-info": {
+        "role": "tertiary",
+        "displayName": "Información",
+        "tonalRamp": [
+          "#0b2752",
+          "#123b78",
+          "#1d5fb8",
+          "#3a7ad0",
+          "#6b9be0",
+          "#9fbdec",
+          "#c9daf4",
+          "#e3ecf8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular del primer pantallazo, Archivo a ancho 72."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y de pantalla."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de tarjeta y de convocatoria."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, encabezados de tabla, etiquetas de ruta."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "IDs, fechas, tarifas, cupos y códigos de ciudad, con cifras tabulares."
+      }
+    },
+    "shadows": [
+      {
+        "name": "reposo",
+        "value": "0 1px 2px rgba(14,26,43,.06), 0 1px 1px rgba(14,26,43,.04)",
+        "purpose": "Tarjetas y tablas en papel."
+      },
+      {
+        "name": "elevada",
+        "value": "0 2px 4px rgba(14,26,43,.05), 0 10px 24px -10px rgba(14,26,43,.22)",
+        "purpose": "Tarjeta enlazada en hover."
+      },
+      {
+        "name": "flotante",
+        "value": "0 4px 8px rgba(14,26,43,.08), 0 28px 56px -20px rgba(14,26,43,.38)",
+        "purpose": "Marcos y overlays grandes."
+      },
+      {
+        "name": "vidrio",
+        "value": "inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(243,239,230,.22), 0 30px 60px -24px rgba(0,0,0,.6)",
+        "purpose": "Tarjetas de vidrio sobre bandas navy."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Toda respuesta de interfaz y entradas."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Movimientos de un punto a otro en pantalla."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Cajones y hojas."
+      },
+      {
+        "name": "press",
+        "value": "140ms",
+        "purpose": "Presión de botón (escala 0,97)."
+      },
+      {
+        "name": "fast",
+        "value": "180ms",
+        "purpose": "Hover, menús, foco."
+      },
+      {
+        "name": "base",
+        "value": "240ms",
+        "purpose": "Cambios de estado de chips."
+      },
+      {
+        "name": "route-cycle",
+        "value": "2800ms",
+        "purpose": "Tramo encendido del mapa de rutas."
+      },
+      {
+        "name": "status-cycle",
+        "value": "3000ms",
+        "purpose": "Ciclo de estado en tarjetas del primer pantallazo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de cada pantalla.",
+      "html": "<button class=\"ds-btn-primary\">Postularme <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:#ea580c;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary svg{transition:transform 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#f26b1d}.ds-btn-primary:hover svg{transform:translateX(3px)}.ds-btn-primary:active{transform:scale(.97);background:#c2410c}.ds-btn-primary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción alternativa junto a la principal.",
+      "html": "<button class=\"ds-btn-secondary\">Ver detalle</button>",
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 24px;border:1.5px solid #c4bcae;border-radius:8px;background:transparent;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 88;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-secondary:hover{border-color:#0e1a2b}.ds-btn-secondary:active{transform:scale(.97)}.ds-btn-secondary:focus-visible{outline:2px solid #ea580c;outline-offset:3px}"
+    },
+    {
+      "name": "Chips de estado",
+      "kind": "chip",
+      "refersTo": "chip-ok",
+      "description": "Estado de una convocatoria o postulación.",
+      "html": "<span class=\"ds-chip ds-chip--info\">Abierta</span> <span class=\"ds-chip ds-chip--route\">En ruta</span> <span class=\"ds-chip ds-chip--ok\">Completa</span> <span class=\"ds-chip ds-chip--warn\">Faltan cupos</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:650}.ds-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-chip--info{background:#e3ecf8;color:#1d5fb8}.ds-chip--route{background:#ea580c;color:#0e1a2b}.ds-chip--ok{background:#e3f1e8;color:#1a6b43}.ds-chip--warn{background:#fbefd3;color:#8a5a00}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto o selección.",
+      "html": "<label class=\"ds-field\"><span>Tarifa por jornada</span><input class=\"ds-input\" value=\"90000\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:Archivo,Arial,sans-serif;font-size:14px;font-weight:650;color:#0e1a2b}.ds-input{min-height:48px;padding:0 16px;border:1px solid #c4bcae;border-radius:4px;background:#fbfaf7;color:#0e1a2b;font:inherit;font-size:16px;font-weight:400;caret-color:#ea580c;transition:border-color 180ms,box-shadow 180ms}.ds-input:focus-visible{outline:none;border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.28)}"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "El único contenedor sólido sobre papel.",
+      "html": "<a class=\"ds-card\" href=\"#\"><small>SL-0412</small><strong>Montaje de evento corporativo</strong><span>Bogotá · 12 dic · 10 cupos</span></a>",
+      "css": ".ds-card{display:grid;gap:4px;max-width:320px;padding:24px;border:1px solid #dcd6cb;border-radius:8px;background:#fbfaf7;color:#0e1a2b;font-family:Archivo,Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(14,26,43,.06);transition:transform 180ms cubic-bezier(.23,1,.32,1),box-shadow 180ms}.ds-card small{font-family:'IBM Plex Mono',monospace;color:#5c6573}.ds-card strong{font-size:22px;font-weight:750;font-variation-settings:'wdth' 82}.ds-card span{color:#4a5463;font-size:14px}.ds-card:hover{transform:translateY(-2px);border-color:#c4bcae;box-shadow:0 2px 4px rgba(14,26,43,.05),0 10px 24px -10px rgba(14,26,43,.22)}"
+    },
+    {
+      "name": "Ruta de convocatoria",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Firma de los paneles: el avance de una convocatoria como ruta con paradas.",
+      "html": "<ol class=\"ds-route\"><li class=\"done\"><i></i>Publicada</li><li class=\"done\"><i></i>Postulaciones</li><li class=\"now\"><i></i>Selección</li><li><i></i>Jornada</li><li><i></i>Calificación</li></ol>",
+      "css": ".ds-route{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;list-style:none;padding:0;margin:0;font-family:Archivo,Arial,sans-serif;font-size:12px;font-weight:600;color:#5c6573}.ds-route li{position:relative;display:grid;gap:8px}.ds-route li::after{content:'';position:absolute;top:5px;left:16px;right:4px;border-top:2px dashed #c4bcae}.ds-route li:last-child::after{display:none}.ds-route i{width:12px;height:12px;border:2px solid #c4bcae;border-radius:50%;background:#fbfaf7;box-sizing:border-box}.ds-route .done{color:#4a5463}.ds-route .done i{border-color:#0e1a2b;background:#0e1a2b}.ds-route .done::after{border-top-style:solid;border-top-color:#0e1a2b}.ds-route .now{color:#0e1a2b}.ds-route .now i{border-color:#ea580c;background:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.25)}"
+    },
+    {
+      "name": "Vidrio líquido",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Tarjeta sobre el mapa de rutas o una foto; nunca sobre papel liso.",
+      "html": "<div style=\"padding:32px;background:#0e1a2b repeating-linear-gradient(115deg,#20334d 0 2px,transparent 2px 40px)\"><div class=\"ds-glass\"><small>SL-0412</small><strong>Montaje de evento corporativo</strong></div></div>",
+      "css": ".ds-glass{display:grid;gap:6px;max-width:280px;padding:20px;border-radius:16px;background:rgba(22,38,60,.42);backdrop-filter:blur(16px) saturate(170%) brightness(1.08);-webkit-backdrop-filter:blur(16px) saturate(170%) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(243,239,230,.22),0 30px 60px -24px rgba(0,0,0,.6);color:#f3efe6;font-family:Archivo,Arial,sans-serif}.ds-glass small{font-family:'IBM Plex Mono',monospace;color:#8fa0b6}.ds-glass strong{font-size:19px;font-weight:750}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El tablero de despacho",
+    "overview": "Smart Logistics se ve como el tablero de una operación logística real: rutas entre ciudades, jornadas con cupos, paradas cumplidas. El trabajo diario ocurre sobre papel cálido con tinta navy, en superficies sobrias y densas que se escanean de un vistazo. El movimiento vive en bandas navy: ahí la red de corredores de Colombia se dibuja y los pulsos naranjas viajan entre ciudades, y encima flotan tarjetas de vidrio líquido que dejan ver la ruta deformada detrás.\n\nLa personalidad es industrial y precisa, no decorativa. Los titulares hablan como rótulos de bodega (Archivo condensado); los datos hablan como una guía de despacho (IBM Plex Mono con cifras tabulares). El naranja de seguridad marca solo dos cosas: la acción principal y lo que está en ruta ahora. La identidad anterior (navy con azul de Tailwind, gradientes, emojis como íconos) quedó descartada; el logotipo definitivo llegará después y el sistema le reserva un hueco fijo.",
+    "keyCharacteristics": [
+      "Papel cálido para trabajar, bandas navy donde hay movimiento.",
+      "Un solo acento, naranja de seguridad, siempre con texto en tinta.",
+      "Titulares condensados; datos en monoespaciada tabular, nunca como adorno.",
+      "Vidrio líquido solo sobre algo que deformar: el mapa en movimiento o una fotografía.",
+      "La ruta con paradas como firma de los paneles."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "El naranja marca la acción principal y lo que está en ruta ahora; nada más. Si dos cosas compiten en naranja en la misma pantalla, una sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-On-Orange Rule",
+        "body": "Sobre naranja el texto es tinta (#0e1a2b), nunca blanco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Manifest Rule",
+        "body": "La monoespaciada es solo para datos que se comparan o se copian: códigos, fechas, montos, cupos. Nunca para titulares ni para dar un aire «técnico».",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Needs Weather Rule",
+        "body": "El vidrio líquido solo se usa sobre algo que se mueve o tiene textura (el mapa de rutas, una fotografía, contenido que pasa por debajo al hacer scroll). Sobre papel liso es una tarjeta sólida.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar papel (#f6f4ef) y tinta (#0e1a2b) para toda pantalla de trabajo, y reservar las bandas navy para el movimiento.",
+      "Do escribir toda cifra comparable (IDs, fechas, tarifas, cupos) en IBM Plex Mono tabular.",
+      "Do marcar con la etiqueta «Ejemplo» cualquier perfil, convocatoria o cifra ilustrativa.",
+      "Do animar solo transform, opacity, filter y backdrop-filter, con ease-out y menos de 300ms en la interfaz (las entradas del primer pantallazo pueden durar 700ms).",
+      "Do usar los íconos del sprite Lucide (trazo 1,85, redondeado) para todo ícono.",
+      "Do dar a cada animación continua una forma de pausarla y un estado quieto con movimiento reducido."
+    ],
+    "donts": [
+      "Don't usar gradientes decorativos, violeta, ni el azul de Tailwind (#155dfc) de la identidad anterior.",
+      "Don't usar emojis ni glifos Unicode (★ ✓ ←) como íconos.",
+      "Don't poner texto blanco sobre el naranja de seguridad.",
+      "Don't poner vidrio sobre papel liso.",
+      "Don't poner etiquetas o «eyebrows» encima de los titulares.",
+      "Don't animar al hacer scroll dentro de los paneles; allí el movimiento es solo respuesta a una acción o cambio de estado."
+    ]
+  }
+}

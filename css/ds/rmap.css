@@ -1,0 +1,139 @@
+/* =========================================================
+   Smart Logistics — Mapa de rutas (motion graphic)
+   Red de corredores entre ciudades de Colombia sobre una
+   cuadrícula de coordenadas. Va dentro de una .band-night.
+   <div class="rmap" data-rmap> + SVG generado.
+   ========================================================= */
+
+.rmap {
+  position: relative;
+  aspect-ratio: 9 / 10;
+}
+
+.rmap__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rmap__grid line {
+  stroke: rgba(243, 239, 230, 0.06);
+  stroke-width: 1;
+}
+
+.rmap__grid text {
+  fill: rgba(243, 239, 230, 0.28);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.rmap__route {
+  fill: none;
+  stroke: rgba(169, 180, 196, 0.38);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rmap-draw 1.6s var(--ease-out) forwards;
+  animation-delay: calc(0.35s + var(--i) * 70ms);
+  transition:
+    stroke var(--dur-slow) var(--ease-out),
+    stroke-width var(--dur-slow) var(--ease-out);
+}
+
+.rmap__route.is-hot {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+
+@keyframes rmap-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.rmap__pulse {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.9));
+  opacity: 0;
+  animation: rmap-fade 0.6s var(--ease-out) 1.8s forwards;
+}
+
+@keyframes rmap-fade {
+  to { opacity: 1; }
+}
+
+.rmap__node circle {
+  fill: var(--night);
+  stroke: var(--night-text-2);
+  stroke-width: 2;
+}
+
+.rmap__node--hub circle {
+  fill: var(--night-text);
+  stroke: var(--night);
+  stroke-width: 3;
+}
+
+.rmap__node text {
+  fill: var(--night-text-2);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.rmap__node--hub text {
+  fill: var(--night-text);
+  font-weight: 600;
+}
+
+.motion-paused .rmap__route,
+.motion-paused .rmap__pulse,
+.motion-paused [data-enter] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rmap__route {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .rmap__pulse {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Entrada del primer pantallazo ---------- */
+[data-enter] {
+  animation: enter 700ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+/* parte de un estado ya visible: si la animación no corre, el contenido se lee igual */
+@keyframes enter {
+  from {
+    opacity: 0.3;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    animation: none;
+  }
+}
+
+/* cambio de texto dentro de un ciclo de estado */
+.is-swapping {
+  animation: swap 320ms var(--ease-out);
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(4px);
+  }
+}

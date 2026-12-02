@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e1a2b">
+  <title>Prototipo del sistema · Smart Logistics</title>
+  <meta name="description" content="Página de validación del sistema visual «Manifiesto de carga»: color, tipo, vidrio, movimiento y la firma de ruta de los paneles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ds/tokens.css">
+  <link rel="stylesheet" href="../css/ds/base.css">
+  <link rel="stylesheet" href="../css/ds/components.css">
+  <link rel="stylesheet" href="../css/ds/glass.css">
+  <link rel="stylesheet" href="../css/ds/rmap.css">
+  <link rel="stylesheet" href="../css/ds/prototipo.css">
+  <script src="../js/ds/motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== HERO: banda navy con el mapa de rutas ========== -->
+  <div class="p-hero band-night">
+    <header class="p-header">
+      <div class="wrap p-header__inner">
+        <a class="brand" href="../index.html" aria-label="Smart Logistics, ir al inicio">
+          <span class="brand__mark" data-logo-slot aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
+          </span>
+          <span class="brand__name">Smart Logistics</span>
+        </a>
+        <nav class="p-nav" aria-label="Navegación principal">
+          <a href="#sistema">Sistema</a>
+          <a href="#panel">Panel</a>
+          <a class="btn btn--primary btn--sm" href="../auth/registro-trabajador.html">Crear cuenta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="wrap p-hero__grid" aria-labelledby="hero-title">
+        <div class="p-hero__copy">
+          <h1 id="hero-title" data-enter style="--d: 0">Personal logístico por jornada, con reputación <em>verificada</em>.</h1>
+          <p class="p-hero__lead" data-enter style="--d: 120">Las empresas publican convocatorias para eventos, almacén, montajes y reparto. Cada jornada cumplida queda en el historial del trabajador, y cualquiera puede comprobarlo.</p>
+          <div class="p-hero__actions" data-enter style="--d: 220">
+            <a class="btn btn--primary" href="../auth/registro-trabajador.html">
+              Buscar jornadas
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="../auth/registro-empresa.html">Publicar convocatoria</a>
+          </div>
+        </div>
+
+        <div class="p-hero__map rmap" data-rmap>
+          <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="r-bog-mde" class="rmap__route" style="--i:0" pathLength="1" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="r-bog-clo" class="rmap__route" style="--i:1" pathLength="1" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="r-bog-bga" class="rmap__route" style="--i:2" pathLength="1" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="r-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="r-bga-baq" class="rmap__route" style="--i:4" pathLength="1" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="r-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="r-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="r-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="r-baq-smr" class="rmap__route" style="--i:8" pathLength="1" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="r-mde-pei" class="rmap__route" style="--i:9" pathLength="1" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="r-pei-clo" class="rmap__route" style="--i:10" pathLength="1" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="r-pei-bog" class="rmap__route" style="--i:11" pathLength="1" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="r-clo-pso" class="rmap__route" style="--i:12" pathLength="1" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="r-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="r-mde-bga" class="rmap__route" style="--i:14" pathLength="1" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#r-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#r-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#r-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#r-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#r-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#r-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+
+          <article class="p-pane p-pane--notice glass" data-refract data-enter style="--d: 1500">
+            <div class="p-notice">
+              <span class="p-notice__icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-badge-check"/></svg></span>
+              <p><strong>Te seleccionaron</strong> Cargue nocturno · Barranquilla <time datetime="PT2M">hace 2 min</time></p>
+            </div>
+          </article>
+
+          <article class="p-pane p-pane--profile glass" data-refract data-enter style="--d: 1250">
+            <div class="p-pane__top">
+              <span class="t-data">Auxiliar logístico</span>
+              <span class="demo-tag">Ejemplo</span>
+            </div>
+            <div class="p-person">
+              <span class="p-avatar" aria-hidden="true">CR</span>
+              <div>
+                <p class="p-pane__title">Carlos Rodríguez</p>
+                <p class="p-person__role">Medellín · Montaje y almacén</p>
+              </div>
+            </div>
+            <dl class="p-stats">
+              <div><dt>Calificación</dt><dd><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg>4,8</dd></div>
+              <div><dt>Jornadas</dt><dd>37</dd></div>
+              <div><dt>Asistencia</dt><dd>96%</dd></div>
+            </dl>
+            <div class="p-tags">
+              <span class="chip chip--ok">Montacargas</span>
+              <span class="chip chip--ok">Trabajo en alturas</span>
+            </div>
+          </article>
+
+          <article class="p-pane p-pane--job glass" data-refract data-enter style="--d: 1000"
+            data-cycle='[{"estado":"Abierta","tone":"info","cupos":"2 de 10 cupos","value":0.2},{"estado":"Seleccionando","tone":"route","cupos":"6 de 10 cupos","value":0.6},{"estado":"Completa","tone":"ok","cupos":"10 de 10 cupos","value":1}]'>
+            <div class="p-pane__top">
+              <span class="t-data">SL-0412</span>
+              <span class="demo-tag">Ejemplo</span>
+            </div>
+            <p class="p-pane__title">Montaje de evento corporativo</p>
+            <ul class="p-pane__meta">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Bogotá</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar"/></svg><time class="t-data" datetime="2026-12-12T06:00">12 dic · 06:00</time></li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-banknote"/></svg><span class="t-data">$90.000 / jornada</span></li>
+            </ul>
+            <div class="p-pane__cupos" aria-live="off">
+              <div class="p-pane__cupos-row">
+                <span class="t-data" data-cycle-text="cupos">2 de 10 cupos</span>
+                <span class="chip chip--info" data-cycle-tone data-cycle-text="estado">Abierta</span>
+              </div>
+              <div class="meter"><div class="meter__bar" data-cycle-value></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <button class="btn btn--ghost btn--sm p-motion-toggle" type="button" data-motion-toggle aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg>
+        <span data-motion-label>Pausar animación</span>
+      </button>
+    </main>
+  </div>
+
+  <!-- ========== SISTEMA ========== -->
+  <section class="p-section" id="sistema" aria-labelledby="sistema-title">
+    <div class="wrap">
+      <div class="p-section__head">
+        <h2 id="sistema-title">Un solo sistema para las 25 pantallas</h2>
+        <p>Papel cálido y tinta para trabajar; bandas navy donde hay movimiento; naranja de seguridad solo para la acción principal y lo que está en ruta.</p>
+      </div>
+
+      <div class="p-spec">
+        <div class="p-spec--wide">
+          <h3>Color</h3>
+          <div class="p-swatches">
+            <div class="p-swatch"><span style="background: var(--paper-100)"></span>Papel<code>#F6F4EF</code></div>
+            <div class="p-swatch"><span style="background: var(--paper-50)"></span>Superficie<code>#FBFAF7</code></div>
+            <div class="p-swatch"><span style="background: var(--paper-300)"></span>Línea<code>#DCD6CB</code></div>
+            <div class="p-swatch"><span style="background: var(--ink-900)"></span>Tinta<code>#0E1A2B</code></div>
+            <div class="p-swatch"><span style="background: var(--ink-500)"></span>Tinta 2<code>#4A5463</code></div>
+            <div class="p-swatch"><span style="background: var(--orange-500)"></span>Seguridad<code>#EA580C</code></div>
+            <div class="p-swatch"><span style="background: var(--green-700)"></span>Cumplido<code>#1A6B43</code></div>
+            <div class="p-swatch"><span style="background: var(--amber-700)"></span>Atención<code>#8A5A00</code></div>
+            <div class="p-swatch"><span style="background: var(--red-700)"></span>Problema<code>#B42318</code></div>
+            <div class="p-swatch"><span style="background: var(--blue-700)"></span>Información<code>#1D5FB8</code></div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Tipografía</h3>
+          <div class="p-type">
+            <div class="p-type__row"><small>Archivo · ancho 72 · 800</small><span class="t-display" style="font-size: 3.5rem">Cargue nocturno</span></div>
+            <div class="p-type__row"><small>Archivo · ancho 82 · 750</small><span class="t-h3">Montaje de evento corporativo</span></div>
+            <div class="p-type__row"><small>Archivo · ancho 100 · 400</small><span>Cada jornada cumplida suma a un historial que cualquiera puede comprobar.</span></div>
+            <div class="p-type__row"><small>IBM Plex Mono · datos</small><span class="t-data">SL-0412 · 12 dic · 06:00 · $90.000 · 6/10</span></div>
+          </div>
+        </div>
+
+        <div class="p-stack">
+          <h3>Controles</h3>
+          <div class="p-row">
+            <button class="btn btn--primary" type="button">Postularme <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></button>
+            <button class="btn btn--secondary" type="button">Ver detalle</button>
+            <button class="btn btn--ghost" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg>Editar</button>
+          </div>
+          <div class="p-row">
+            <span class="chip chip--info">Abierta</span>
+            <span class="chip chip--route">En ruta</span>
+            <span class="chip chip--ok">Completa</span>
+            <span class="chip chip--warn">Faltan cupos</span>
+            <span class="chip chip--danger">Cancelada</span>
+            <span class="chip">Borrador</span>
+          </div>
+          <label class="field">
+            <span class="field__label">Ciudad de la jornada</span>
+            <select class="input"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option></select>
+          </label>
+          <div class="field field--error">
+            <label class="field__label" for="p-tarifa">Tarifa por jornada</label>
+            <input class="input" id="p-tarifa" inputmode="numeric" value="9000" aria-describedby="p-tarifa-error" aria-invalid="true">
+            <span class="field__error" id="p-tarifa-error"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-alert"/></svg>La tarifa mínima es $50.000. Revisa el valor.</span>
+          </div>
+        </div>
+
+        <div class="p-brand-demo">
+          <h3>Espacio para el logotipo</h3>
+          <p class="t-small" style="color: var(--text-2)">El hueco mide siempre lo mismo. Cuando llegue el logo basta con definir <code class="t-data">--brand-logo</code> en <code class="t-data">tokens.css</code>; nada se mueve.</p>
+          <div class="p-brand-demo__night band-night">
+            <span class="brand p-brand-demo__slot">
+              <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
+              <span class="brand__name">Smart Logistics</span>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h3>Íconos</h3>
+          <div class="p-icons">
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-truck"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-warehouse"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-package"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-hard-hat"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-route"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-check"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-graduation-cap"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg></span>
+            <span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-calendar-days"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PANEL (modo Operate) ========== -->
+  <section class="p-section" id="panel" aria-labelledby="panel-title" style="padding-top: 0">
+    <div class="wrap">
+      <div class="p-section__head">
+        <h2 id="panel-title">Los paneles: ordenados para trabajar</h2>
+        <p>Barra lateral en tinta, contenido en papel y una barra superior de vidrio claro. La firma es la ruta: cada convocatoria muestra en qué parada va.</p>
+      </div>
+
+      <div class="p-app">
+        <aside class="p-app__side band-night" aria-label="Menú del panel">
+          <span class="brand">
+            <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
+            <span class="brand__name">Smart Logistics</span>
+          </span>
+          <nav class="p-app__nav" aria-label="Secciones">
+            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg>Inicio</a>
+            <a href="#panel" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg>Convocatorias</a>
+            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>Candidatos</a>
+            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-handshake"/></svg>Equipo</a>
+            <a href="#panel"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg>Perfil de empresa</a>
+          </nav>
+          <div class="p-app__mode"><strong>Modo empresa</strong>Logística Andina S.A.S.</div>
+        </aside>
+
+        <div class="p-app__main">
+          <div class="p-app__top glass glass--light">
+            <p class="p-app__crumb">Empresa / <strong>Convocatorias</strong></p>
+            <div class="p-app__tools">
+              <span class="p-search"><svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg><span>Buscar convocatoria</span></span>
+              <button class="p-icon-btn" type="button" aria-label="Notificaciones, 3 sin leer"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg><span class="p-dot"></span></button>
+            </div>
+          </div>
+
+          <div class="p-app__body">
+            <div class="p-app__title">
+              <div>
+                <h2>Convocatorias</h2>
+                <p>4 activas esta semana · 31 trabajadores convocados</p>
+              </div>
+              <button class="btn btn--primary" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Nueva convocatoria</button>
+            </div>
+
+            <article class="card p-featured">
+              <div class="p-featured__head">
+                <div>
+                  <span class="t-data" style="color: var(--text-3)">SL-0412</span>
+                  <h3>Montaje de evento corporativo</h3>
+                  <p>Bogotá · <time class="t-data" datetime="2026-12-12T06:00">12 dic · 06:00</time> · 10 cupos</p>
+                </div>
+                <span class="chip chip--route">En selección</span>
+              </div>
+              <ol class="route" aria-label="Avance de la convocatoria">
+                <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li>
+                <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones · 24</span></li>
+                <li class="route__stop route__stop--current" aria-current="step"><span class="route__node"></span><span class="route__label">Selección · 6/10</span></li>
+                <li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li>
+                <li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li>
+              </ol>
+            </article>
+
+            <div class="p-table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th scope="col">Convocatoria</th><th scope="col">Fecha</th><th scope="col">Cupos</th><th scope="col">Avance</th><th scope="col">Estado</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="p-job"><strong>Cargue nocturno</strong><span>Barranquilla · SL-0409</span></div></td>
+                    <td><time class="t-data" datetime="2026-12-04T22:00">04 dic · 22:00</time></td>
+                    <td><div class="p-cupos"><span class="t-data">8/8</span><div class="meter"><div class="meter__bar" style="--value: 1"></div></div></div></td>
+                    <td><ol class="route route--compact" aria-label="Avance: Jornada"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><span class="chip chip--ok">Completa</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="p-job"><strong>Inventario de bodega</strong><span>Medellín · SL-0415</span></div></td>
+                    <td><time class="t-data" datetime="2026-12-06T07:00">06 dic · 07:00</time></td>
+                    <td><div class="p-cupos"><span class="t-data">4/6</span><div class="meter"><div class="meter__bar" style="--value: 0.66"></div></div></div></td>
+                    <td><ol class="route route--compact" aria-label="Avance: Selección"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><span class="chip chip--warn">Faltan 2 a 18 h</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="p-job"><strong>Reparto de última milla</strong><span>Cali · SL-0418</span></div></td>
+                    <td><time class="t-data" datetime="2026-12-09T05:30">09 dic · 05:30</time></td>
+                    <td><div class="p-cupos"><span class="t-data">0/12</span><div class="meter"><div class="meter__bar" style="--value: 0"></div></div></div></td>
+                    <td><ol class="route route--compact" aria-label="Avance: Postulaciones"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><span class="chip chip--info">Abierta</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="p-job"><strong>Montaje de feria</strong><span>Bogotá · SL-0401</span></div></td>
+                    <td><time class="t-data" datetime="2026-11-28T06:00">28 nov · 06:00</time></td>
+                    <td><div class="p-cupos"><span class="t-data">14/14</span><div class="meter"><div class="meter__bar" style="--value: 1"></div></div></div></td>
+                    <td><ol class="route route--compact" aria-label="Avance: Calificación"><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Publicada</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Postulaciones</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Selección</span></li><li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Jornada</span></li><li class="route__stop route__stop--current"><span class="route__node"></span><span class="route__label">Calificación</span></li></ol></td>
+                    <td><span class="chip">Por calificar</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="p-footer">
+    <div class="wrap">Prototipo del sistema visual · Fase 0. Perfiles, convocatorias y cifras son datos de ejemplo. Íconos: Lucide (ISC).</div>
+  </footer>
+
+  <!-- Distorsión del vidrio líquido (la usa .glass--refract) -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+</body>
+</html>
