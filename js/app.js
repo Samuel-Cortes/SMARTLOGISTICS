@@ -80,12 +80,28 @@ const SL = (() => {
 
   // Estado visible de una convocatoria según su fecha y plazas
   function estadoConvocatoria(convocatoria) {
-    if (convocatoria.estado === "CANCELADA") return { clave: "closed", label: "Cancelada" };
+    if (convocatoria.estado === "CANCELADA") return { clave: "revoked", label: "Revocada" };
     if (convocatoria.fecha < hoyISO()) return { clave: "finished", label: "Finalizada" };
     if (convocatoria.estado === "CERRADA" || convocatoria.plazas_disponibles === 0) {
       return { clave: "closed", label: "Completa" };
     }
     return { clave: "active", label: "Activa" };
+  }
+
+  // ¿Se puede revocar? Hasta que empiece el servicio (la base de datos lo
+  // vuelve a validar con la hora de Colombia).
+  function puedeRevocar(convocatoria) {
+    if (convocatoria.estado === "CANCELADA") return false;
+    const hoy = hoyISO();
+    if (convocatoria.fecha !== hoy) return convocatoria.fecha > hoy;
+    const ahora = new Date().toTimeString().slice(0, 5);
+    return ahora < hora(convocatoria.hora_inicio);
+  }
+
+  // Quién revocó una convocatoria, para mostrarlo con el motivo
+  function textoRevocacion(convocatoria, empresa) {
+    const quien = convocatoria.revocada_por_plataforma ? "Smart Logistics" : (empresa || "La empresa");
+    return `${quien} revocó esta convocatoria${convocatoria.motivo_cancelacion ? `. Motivo: ${convocatoria.motivo_cancelacion}` : "."}`;
   }
 
   // Indicadores del trabajador ya formateados para mostrar
@@ -239,7 +255,7 @@ const SL = (() => {
 
   return {
     fecha, hora, horario, dinero, hoyISO, calificacion, porcentaje, nombreCompleto, iniciales,
-    colorAvatar, categoria, escapeHTML, ordenar, estadoConvocatoria, indicadores, llenarCampos,
+    colorAvatar, categoria, escapeHTML, ordenar, estadoConvocatoria, puedeRevocar, textoRevocacion, indicadores, llenarCampos,
     pintarAvatar, mensajeError, datos, iniciarPanel, mostrarErrorGlobal, CATEGORIAS
   };
 })();

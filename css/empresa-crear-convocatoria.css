@@ -120,6 +120,7 @@
 .posting-field textarea {
   min-height: 102px;
   padding: 10px 12px;
+  font-family: inherit;
   resize: vertical;
 }
 
