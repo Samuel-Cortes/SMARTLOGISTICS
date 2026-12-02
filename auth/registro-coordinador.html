@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Únete al equipo · Smart Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script src="../js/accesibilidad.js" defer></script>
+  <script src="../js/cookies.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div class="auth-aside__top">
+        <a href="../index.html" class="logo">
+          <span class="logo__mark">SL</span>
+          <span class="logo__text">
+            <span class="logo__title">SMART</span>
+            <span class="logo__subtitle">LOGISTICS</span>
+          </span>
+        </a>
+        <div class="auth-aside__intro">
+          <h2 class="auth-aside__title">Trabaja en equipo con tu empresa</h2>
+          <p class="auth-aside__text">Todos los coordinadores de una empresa comparten sus convocatorias, candidatos y calificaciones.</p>
+        </div>
+        <ul class="checklist checklist--success">
+          <li class="checklist__item"><span class="check">✓</span>Gestiona las convocatorias de tu empresa</li>
+          <li class="checklist__item"><span class="check">✓</span>Revisa y selecciona candidatos</li>
+          <li class="checklist__item"><span class="check">✓</span>Califica el servicio de los auxiliares</li>
+        </ul>
+      </div>
+      <p class="auth-aside__copy">© 2026 Smart Logistics</p>
+    </aside>
+
+    <main class="auth-main" id="contenido" tabindex="-1">
+      <div class="auth-box">
+        <span class="pill pill--success">👥 Invitación de coordinador</span>
+        <h1 class="auth-title" id="invite-title">Revisando tu invitación…</h1>
+        <p class="auth-subtitle" id="invite-subtitle"></p>
+
+        <form class="form" method="post" novalidate data-auth-form="register" data-tipo="COORDINADOR" data-next="../empresa/inicio.html" id="invite-form" hidden>
+          <div class="notice notice--success" id="invite-notice"></div>
+          <input type="hidden" name="invitacion" id="invitacion">
+          <div class="field">
+            <label class="field__label" for="email">Correo invitado</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" readonly required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="nombres">Nombres <span class="req">*</span></label>
+              <input class="input" id="nombres" name="nombres" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="apellidos">Apellidos <span class="req">*</span></label>
+              <input class="input" id="apellidos" name="apellidos" type="text" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="celular">Celular <span class="req">*</span></label>
+            <input class="input" id="celular" name="celular" type="tel" placeholder="+57 300 000 0000" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="password">Contraseña <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input" id="password" name="password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+              <button class="input-group__btn" type="button" aria-label="Mostrar contraseña">👁</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="password2">Confirmar contraseña <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input" id="password2" name="password2" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+              <button class="input-group__btn" type="button" aria-label="Mostrar contraseña">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--success btn--lg btn--block">Crear mi cuenta y unirme</button>
+          <p class="auth-alt auth-alt--sm">¿Ya tienes cuenta de coordinador? <a href="login-empresa.html" class="link link--strong link--success">Iniciar sesión</a></p>
+        </form>
+
+        <p class="back-link" id="invite-back" hidden><a href="../index.html">← Volver al inicio</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/registro-coordinador.js"></script>
+</body>
+</html>

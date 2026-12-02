@@ -4,7 +4,8 @@
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RECOVERY_EMAIL_KEY = "smart-logistics:correo-recuperacion";
-const MODO = /-empresa\.html$/.test(window.location.pathname) ? "EMPRESA" : "TRABAJADOR";
+// Las páginas de empresa y la de registro por invitación de coordinador son del modo EMPRESA
+const MODO = /-(empresa|coordinador)\.html$/.test(window.location.pathname) ? "EMPRESA" : "TRABAJADOR";
 const LOGIN_PAGE = MODO === "EMPRESA" ? "login-empresa.html" : "login-trabajador.html";
 
 // ---------- Mostrar / ocultar contraseña ----------
@@ -98,13 +99,18 @@ const ACTIONS = {
     if (error) throw error;
 
     const table = MODO === "EMPRESA" ? "coordinador" : "trabajador";
-    const { data: row, error: rowError } = await sb.from(table).select("id").eq("id", data.user.id).maybeSingle();
+    const columns = MODO === "EMPRESA" ? "id, activo" : "id";
+    const { data: row, error: rowError } = await sb.from(table).select(columns).eq("id", data.user.id).maybeSingle();
     if (rowError) throw rowError;
     if (!row) {
       await sb.auth.signOut();
       throw new Error(MODO === "EMPRESA"
         ? "Esta cuenta no es de empresa. Inicia sesión como trabajador."
         : "Esta cuenta es de empresa. Inicia sesión como empresa.");
+    }
+    if (row.activo === false) {
+      await sb.auth.signOut();
+      throw new Error("Tu acceso al panel de esta empresa fue desactivado. Comunícate con el titular de la empresa.");
     }
     window.location.href = form.dataset.next;
   },
@@ -114,7 +120,8 @@ const ACTIONS = {
     const values = Object.fromEntries(new FormData(form));
     const { email, password, password2, ...profile } = values;
     Object.keys(profile).forEach((key) => { profile[key] = String(profile[key]).trim(); });
-    profile.tipo = MODO;
+    // El registro por invitación declara tipo COORDINADOR y lleva el token de la invitación
+    profile.tipo = form.dataset.tipo || MODO;
 
     const { data, error } = await sb.auth.signUp({
       email: email.trim(),
