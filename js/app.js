@@ -79,9 +79,30 @@ const SL = (() => {
   }
 
   // Estado visible de una convocatoria según su fecha y plazas
+  // Momento actual en Colombia como "AAAA-MM-DD HH:MM" (igual que la base de
+  // datos, sin importar la zona horaria del equipo del usuario)
+  function ahoraColombia() {
+    return new Date().toLocaleString("sv-SE", { timeZone: "America/Bogota", hour12: false }).slice(0, 16);
+  }
+
+  // ¿El servicio ya empezó / ya terminó? (fecha + hora de inicio / de fin)
+  function convocatoriaIniciada(convocatoria) {
+    return `${convocatoria.fecha} ${hora(convocatoria.hora_inicio)}` <= ahoraColombia();
+  }
+
+  function convocatoriaTerminada(convocatoria) {
+    return `${convocatoria.fecha} ${hora(convocatoria.hora_fin)}` <= ahoraColombia();
+  }
+
+  // Estado visible de una convocatoria según su estado, fecha, hora y plazas.
+  // La base de datos pasa a FINALIZADA cada 5 minutos las que ya terminaron;
+  // aquí se calcula al instante para no esperar a esa tarea.
   function estadoConvocatoria(convocatoria) {
     if (convocatoria.estado === "CANCELADA") return { clave: "revoked", label: "Revocada" };
-    if (convocatoria.fecha < hoyISO()) return { clave: "finished", label: "Finalizada" };
+    if (convocatoria.estado === "FINALIZADA" || convocatoriaTerminada(convocatoria)) {
+      return { clave: "finished", label: "Finalizada" };
+    }
+    if (convocatoriaIniciada(convocatoria)) return { clave: "ongoing", label: "En curso" };
     if (convocatoria.estado === "CERRADA" || convocatoria.plazas_disponibles === 0) {
       return { clave: "closed", label: "Completa" };
     }
@@ -91,11 +112,8 @@ const SL = (() => {
   // ¿Se puede revocar? Hasta que empiece el servicio (la base de datos lo
   // vuelve a validar con la hora de Colombia).
   function puedeRevocar(convocatoria) {
-    if (convocatoria.estado === "CANCELADA") return false;
-    const hoy = hoyISO();
-    if (convocatoria.fecha !== hoy) return convocatoria.fecha > hoy;
-    const ahora = new Date().toTimeString().slice(0, 5);
-    return ahora < hora(convocatoria.hora_inicio);
+    if (convocatoria.estado === "CANCELADA" || convocatoria.estado === "FINALIZADA") return false;
+    return !convocatoriaIniciada(convocatoria);
   }
 
   // Quién revocó una convocatoria, para mostrarlo con el motivo
@@ -258,7 +276,8 @@ const SL = (() => {
 
   return {
     fecha, hora, horario, dinero, hoyISO, calificacion, porcentaje, nombreCompleto, iniciales,
-    colorAvatar, categoria, escapeHTML, ordenar, estadoConvocatoria, puedeRevocar, textoRevocacion, indicadores, llenarCampos,
+    colorAvatar, categoria, escapeHTML, ordenar, estadoConvocatoria, puedeRevocar, textoRevocacion,
+    ahoraColombia, convocatoriaIniciada, convocatoriaTerminada, indicadores, llenarCampos,
     pintarAvatar, mensajeError, datos, iniciarPanel, mostrarErrorGlobal, CATEGORIAS
   };
 })();

@@ -31,7 +31,10 @@
       sb.from("postulacion").select("id_convocatoria").eq("id_trabajador", ctx.uid).then(SL.datos)
     ]);
     const postuladas = new Set(propias.map((p) => p.id_convocatoria));
-    const recomendadas = ofertas.filter((oferta) => !postuladas.has(oferta.id)).slice(0, 3);
+    // Solo ofertas cuyo servicio aún no empieza (las de hoy que ya iniciaron no reciben postulaciones)
+    const recomendadas = ofertas
+      .filter((oferta) => !postuladas.has(oferta.id) && !SL.convocatoriaIniciada(oferta))
+      .slice(0, 3);
 
     if (!recomendadas.length) {
       lista.innerHTML = '<p class="sl-empty">Por ahora no hay ofertas nuevas para ti. ¡Vuelve pronto!</p>';

@@ -195,8 +195,13 @@ form.addEventListener("submit", async (event) => {
     pill.className = `status-pill status-pill--${state.clave}`;
     pill.innerHTML = `<span aria-hidden="true">●</span> ${state.label}`;
     rows.forEach(renderValue);
-    if (state.clave === "revoked") {
-      SL.mostrarErrorGlobal(`${SL.textoRevocacion(data, ctx.empresa.razon_social)} Una convocatoria revocada no se puede editar.`);
+    const bloqueo = {
+      revoked: `${SL.textoRevocacion(data, ctx.empresa.razon_social)} Una convocatoria revocada no se puede editar.`,
+      finished: "Esta convocatoria ya finalizó y no se puede editar.",
+      ongoing: "El servicio ya comenzó: esta convocatoria no se puede editar."
+    }[state.clave];
+    if (bloqueo) {
+      SL.mostrarErrorGlobal(bloqueo);
       form.querySelectorAll("button, input, select, textarea").forEach((control) => { control.disabled = true; });
     }
   } catch (error) {
