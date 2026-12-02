@@ -22,7 +22,8 @@ function showNotice(title, text) {
 }
 
 // Una convocatoria se califica cuando ya se prestó el servicio y tiene seleccionados
-const canRate = (posting) => posting.fecha <= SL.hoyISO() && posting.plazas_totales - posting.plazas_disponibles > 0;
+const canRate = (posting) => posting.estado !== "CANCELADA"
+  && posting.fecha <= SL.hoyISO() && posting.plazas_totales - posting.plazas_disponibles > 0;
 
 function renderRows() {
   body.innerHTML = postings.map((posting) => {
@@ -31,12 +32,18 @@ function renderRows() {
     const covered = posting.plazas_totales - posting.plazas_disponibles;
     const percent = Math.min(100, (covered / posting.plazas_totales) * 100);
     const actions = [`<a href="candidatos.html?id=${posting.id}" class="action-btn action-btn--primary">Candidatos</a>`];
-    if (state.clave !== "finished") {
+    if (state.clave !== "finished" && state.clave !== "revoked") {
       actions.push(`<a href="editar-convocatoria.html?id=${posting.id}" class="action-btn action-btn--edit">Editar</a>`);
     }
     if (canRate(posting)) {
       actions.push(`<button type="button" class="action-btn action-btn--rate" data-rate="${posting.id}">Calificar</button>`);
     }
+    if (SL.puedeRevocar(posting)) {
+      actions.push(`<button type="button" class="action-btn action-btn--revoke" data-revoke="${posting.id}">Revocar</button>`);
+    }
+    const revokedReason = state.clave === "revoked" && posting.motivo_cancelacion
+      ? `<small class="company-revoked-reason">${posting.revocada_por_plataforma ? "Revocada por Smart Logistics. " : ""}Motivo: ${SL.escapeHTML(posting.motivo_cancelacion)}</small>`
+      : "";
     return `
       <tr data-id="${posting.id}">
         <td class="company-event-name">
@@ -44,6 +51,7 @@ function renderRows() {
           <div>
             <strong>${SL.escapeHTML(posting.titulo)}</strong>
             <small>${SL.escapeHTML(posting.ubicacion)}</small>
+            ${revokedReason}
           </div>
         </td>
         <td><span class="company-tag company-tag--soft-${cat.color}">${cat.label}</span></td>
@@ -154,6 +162,89 @@ ratingForm.addEventListener("submit", async (event) => {
   }
   ratingDialog.close();
   showNotice("Calificación registrada", `${workerName} recibió un puntaje de ${SL.calificacion(score)} y su reputación se actualizó.`);
+});
+
+// ---------- Revocar convocatoria ----------
+const revokeDialog = document.querySelector("#revoke-dialog");
+const revokeForm = document.querySelector("#revoke-form");
+const revokeReason = document.querySelector("#revoke-reason");
+const revokeError = document.querySelector("#revoke-error");
+const revokeImpact = document.querySelector("#revoke-impact");
+let revokePosting = null;
+
+function plural(count, singular, pluralText) {
+  return `${count} ${count === 1 ? singular : pluralText}`;
+}
+
+async function describeImpact(posting) {
+  const applications = await sb.from("postulacion")
+    .select("estado")
+    .eq("id_convocatoria", posting.id)
+    .in("estado", ["EN_REVISION", "SELECCIONADO"])
+    .then(SL.datos);
+  const selected = applications.filter((application) => application.estado === "SELECCIONADO").length;
+  const inReview = applications.length - selected;
+  if (!applications.length) return "Nadie se ha postulado todavía: no hay trabajadores afectados.";
+  const parts = [];
+  if (selected) parts.push(plural(selected, "trabajador seleccionado", "trabajadores seleccionados"));
+  if (inReview) parts.push(plural(inReview, "postulación en revisión", "postulaciones en revisión"));
+  return `Se notificará a ${parts.join(" y ")}. Sus postulaciones quedarán como revocadas.`;
+}
+
+body.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-revoke]");
+  if (!button) return;
+  revokePosting = postings.find((posting) => String(posting.id) === button.dataset.revoke);
+  if (!revokePosting) return;
+  revokeForm.reset();
+  revokeError.hidden = true;
+  document.querySelector("#revoke-name").textContent = `${revokePosting.titulo} · ${SL.fecha(revokePosting.fecha)}`;
+  revokeImpact.textContent = "Calculando a quiénes afecta…";
+  revokeDialog.showModal();
+  revokeReason.focus();
+  try {
+    revokeImpact.textContent = await describeImpact(revokePosting);
+  } catch (error) {
+    revokeImpact.textContent = "No fue posible calcular a quiénes afecta; igual se notificará a todos los postulantes.";
+  }
+});
+
+document.querySelectorAll("[data-close-revoke]").forEach((button) => {
+  button.addEventListener("click", () => revokeDialog.close());
+});
+
+revokeForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const reason = revokeReason.value.trim();
+  if (!reason) {
+    revokeError.textContent = "Escribe el motivo: los postulantes lo verán.";
+    revokeError.hidden = false;
+    revokeReason.focus();
+    return;
+  }
+  const submit = document.querySelector("#revoke-submit");
+  submit.disabled = true;
+  const { data, error } = await sb.rpc("revocar_convocatoria", {
+    p_convocatoria: revokePosting.id,
+    p_motivo: reason
+  });
+  submit.disabled = false;
+  if (error) {
+    revokeError.textContent = SL.mensajeError(error);
+    revokeError.hidden = false;
+    return;
+  }
+  revokeDialog.close();
+  const notified = Number(data && data.notificados) || 0;
+  showNotice("Convocatoria revocada", notified
+    ? `«${revokePosting.titulo}» se revocó y ${plural(notified, "trabajador fue notificado", "trabajadores fueron notificados")}.`
+    : `«${revokePosting.titulo}» se revocó. No había trabajadores postulados.`);
+  try {
+    postings = await Empresa.convocatorias(ctx.empresa.id);
+    renderRows();
+  } catch (reloadError) {
+    console.error(reloadError);
+  }
 });
 
 // ---------- Carga inicial ----------

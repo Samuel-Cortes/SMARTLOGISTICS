@@ -23,6 +23,7 @@ const Empresa = {
   // Estado del candidato tal como lo muestra la empresa
   estadoCandidato(postulacion) {
     if (postulacion.estado === "SELECCIONADO") return { clave: "selected", label: "Seleccionado" };
+    if (postulacion.estado === "REVOCADA") return { clave: "discarded", label: "Revocada" };
     if (postulacion.estado === "NO_SELECCIONADO") {
       return { clave: "discarded", label: postulacion.respuesta_trabajador === "RECHAZADA" ? "Rechazó asignación" : "Descartado" };
     }

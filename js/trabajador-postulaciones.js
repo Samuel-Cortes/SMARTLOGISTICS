@@ -32,6 +32,13 @@ function viewStatus(application) {
       note: direct ? "¡Aceptaste esta asignación directa! Ya estás confirmado." : "¡Felicitaciones! Has sido seleccionado para este trabajo."
     };
   }
+  if (application.estado === "REVOCADA") {
+    const offer = application.convocatoria;
+    return {
+      key: "rejected", icon: "⛔", label: "● Revocada",
+      note: SL.textoRevocacion(offer, offer.empresa && offer.empresa.razon_social)
+    };
+  }
   if (application.estado === "NO_SELECCIONADO") {
     const rejectedByMe = application.respuesta_trabajador === "RECHAZADA";
     return {
@@ -176,7 +183,7 @@ function renderList() {
   const labels = {
     review: `En revisión (${counts.review})`,
     selected: `Seleccionado (${counts.selected})`,
-    rejected: `No seleccionado (${counts.rejected})`
+    rejected: `No seleccionado / revocada (${counts.rejected})`
   };
   filterButtons.forEach((button) => {
     if (button.dataset.status !== "all") button.textContent = labels[button.dataset.status];

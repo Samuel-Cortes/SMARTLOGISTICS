@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-zona="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tlnptbnaowykaanhvitq.supabase.co wss://tlnptbnaowykaanhvitq.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Convocatorias · Administración · Smart Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/empresa-inicio.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/accesibilidad.js" defer></script>
+  <script src="../js/menu.js" defer></script>
+</head>
+<body class="worker-dashboard admin-cargando">
+  <a class="skip-link" href="#convocatorias">Saltar al contenido principal</a>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a href="inicio.html" class="logo sidebar__logo" aria-label="Smart Logistics, ir al inicio del panel">
+        <span class="logo__mark" aria-hidden="true">SL</span>
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__title">SMART</span>
+          <span class="logo__subtitle">LOGISTICS</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle sidebar__toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="sidebar__menu" id="sidebar-menu" data-menu>
+        <div class="sidebar__profile">
+          <span class="sidebar__avatar" aria-hidden="true">🛡️</span>
+          <span class="sidebar__identity">
+            <strong>…</strong>
+            <span></span>
+          </span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Navegación de administración">
+          <a class="sidebar__link" href="inicio.html"><span aria-hidden="true">🏠</span>Inicio</a>
+          <a class="sidebar__link" href="empresas.html"><span aria-hidden="true">🏢</span>Empresas</a>
+          <a class="sidebar__link sidebar__link--active" href="convocatorias.html" aria-current="page"><span aria-hidden="true">📣</span>Convocatorias</a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <span class="session-pill session-pill--admin"><span aria-hidden="true">•</span> Sesión de superadmin</span>
+          <a class="sidebar__link sidebar__logout" href="login.html"><span aria-hidden="true">🚪</span>Cerrar sesión</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard__main company-dashboard" id="convocatorias" tabindex="-1">
+      <header class="admin-welcome">
+        <p class="admin-welcome__eyebrow">Panel de administración</p>
+        <h1>Moderación de convocatorias</h1>
+        <p class="admin-welcome__meta">Revisa las convocatorias de todas las empresas y revoca las que incumplan las reglas. Los postulantes y la empresa reciben el motivo, y la acción queda en la bitácora.</p>
+      </header>
+
+      <div class="admin-toolbar">
+        <div class="admin-filters" role="group" aria-label="Filtrar convocatorias por estado">
+          <button type="button" class="admin-filter" data-estado="VIGENTES" aria-pressed="false">Vigentes <span data-cuenta="VIGENTES">0</span></button>
+          <button type="button" class="admin-filter" data-estado="REVOCADAS" aria-pressed="false">Revocadas <span data-cuenta="REVOCADAS">0</span></button>
+          <button type="button" class="admin-filter" data-estado="FINALIZADAS" aria-pressed="false">Finalizadas <span data-cuenta="FINALIZADAS">0</span></button>
+          <button type="button" class="admin-filter" data-estado="TODAS" aria-pressed="false">Todas <span data-cuenta="TODAS">0</span></button>
+        </div>
+        <label class="admin-search">
+          <span class="visually-hidden">Buscar por convocatoria o empresa</span>
+          <input type="search" id="admin-search" placeholder="Buscar por convocatoria o empresa" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="admin-feedback" id="admin-feedback" role="status" hidden></p>
+
+      <ul class="admin-list" id="admin-posting-list" aria-live="polite">
+        <li class="sl-empty">Cargando convocatorias…</li>
+      </ul>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-dialog-title">
+    <form class="admin-dialog__form" id="admin-dialog-form" novalidate>
+      <h2 id="admin-dialog-title">Confirmar</h2>
+      <p class="admin-dialog__text" id="admin-dialog-text"></p>
+      <div class="admin-dialog__field" id="admin-dialog-field">
+        <label for="admin-dialog-motivo">Motivo <span aria-hidden="true">*</span></label>
+        <textarea id="admin-dialog-motivo" rows="4" maxlength="500" placeholder="Los postulantes y la empresa verán este motivo."></textarea>
+        <span class="admin-dialog__hint"><span id="admin-dialog-count">0</span>/500</span>
+      </div>
+      <p class="admin-dialog__error" id="admin-dialog-error" role="alert" hidden></p>
+      <div class="admin-dialog__actions">
+        <button type="button" class="admin-btn admin-btn--ghost" id="admin-dialog-cancel">Cancelar</button>
+        <button type="submit" class="admin-btn" id="admin-dialog-confirm">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin-comun.js"></script>
+  <script src="../js/admin-convocatorias.js"></script>
+</body>
+</html>

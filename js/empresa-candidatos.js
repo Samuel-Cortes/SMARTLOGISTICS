@@ -71,7 +71,9 @@ function renderHeader() {
   const state = SL.estadoConvocatoria(posting);
   document.querySelector("#available-places").textContent = state.clave === "active"
     ? `${posting.plazas_disponibles} ${posting.plazas_disponibles === 1 ? "plaza disponible" : "plazas disponibles"}`
-    : `Convocatoria ${state.label.toLocaleLowerCase("es")}`;
+    : state.clave === "revoked"
+      ? SL.textoRevocacion(posting, "Tu empresa")
+      : `Convocatoria ${state.label.toLocaleLowerCase("es")}`;
   document.querySelector("#candidates-table-caption").textContent = `Candidatos postulados a ${posting.titulo}`;
   openAssignButton.disabled = !isOpen();
 }

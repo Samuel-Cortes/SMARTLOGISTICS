@@ -147,6 +147,29 @@
     </form>
   </dialog>
 
+  <dialog class="sl-dialog revoke-dialog" id="revoke-dialog" aria-labelledby="revoke-title">
+    <form class="sl-dialog__form" id="revoke-form" novalidate>
+      <header class="sl-dialog__header">
+        <h2 id="revoke-title">Revocar convocatoria</h2>
+        <button class="sl-dialog__close" type="button" data-close-revoke aria-label="Cerrar">✕</button>
+      </header>
+      <div class="sl-dialog__body">
+        <p class="sl-dialog__text"><strong id="revoke-name"></strong></p>
+        <p class="revoke-impact" id="revoke-impact">Calculando a quiénes afecta…</p>
+        <div class="posting-field">
+          <label for="revoke-reason">Motivo de la revocación <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="revoke-reason" maxlength="500" placeholder="Explica por qué se revoca. Los postulantes y seleccionados verán este motivo."></textarea>
+        </div>
+        <p class="posting-field__error" id="revoke-error" role="alert" hidden></p>
+        <p class="sl-dialog__text revoke-warning">Esta acción no se puede deshacer: la convocatoria deja de recibir postulaciones y no podrá editarse.</p>
+        <div class="sl-dialog__actions">
+          <button class="sl-btn sl-btn--secondary" type="button" data-close-revoke>Cancelar</button>
+          <button class="sl-btn sl-btn--danger" type="submit" id="revoke-submit">Revocar</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="../js/supabase.js"></script>
   <script src="../js/app.js"></script>

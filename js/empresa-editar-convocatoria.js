@@ -195,6 +195,10 @@ form.addEventListener("submit", async (event) => {
     pill.className = `status-pill status-pill--${state.clave}`;
     pill.innerHTML = `<span aria-hidden="true">●</span> ${state.label}`;
     rows.forEach(renderValue);
+    if (state.clave === "revoked") {
+      SL.mostrarErrorGlobal(`${SL.textoRevocacion(data, ctx.empresa.razon_social)} Una convocatoria revocada no se puede editar.`);
+      form.querySelectorAll("button, input, select, textarea").forEach((control) => { control.disabled = true; });
+    }
   } catch (error) {
     console.error("No fue posible cargar la convocatoria.", error);
     SL.mostrarErrorGlobal(SL.mensajeError(error));

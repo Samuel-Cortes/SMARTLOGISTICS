@@ -284,6 +284,45 @@
   color: #155dfc;
 }
 
+.action-btn--revoke {
+  border-color: #ffc9c9;
+  background: #fff;
+  color: #c10007;
+  cursor: pointer;
+}
+
+.action-btn--revoke:hover {
+  background: #fff1f2;
+}
+
+.company-revoked-reason {
+  display: block;
+  max-width: 280px;
+  margin-top: 4px;
+  color: #c10007;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: normal;
+}
+
+.revoke-dialog {
+  width: min(440px, calc(100% - 32px));
+}
+
+.revoke-impact {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #9f2d00;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.revoke-warning {
+  font-size: 12px;
+  line-height: 16px;
+}
+
 @media (max-width: 1320px) {
   .company-table-main {
     padding: 28px 24px 0;
