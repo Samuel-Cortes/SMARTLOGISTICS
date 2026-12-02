@@ -50,7 +50,7 @@ function renderRows() {
           <span class="company-icon${posting.categoria === "EVENTO" ? " company-icon--event" : ""}" aria-hidden="true">${cat.icon}</span>
           <div>
             <strong>${SL.escapeHTML(posting.titulo)}</strong>
-            <small>${SL.escapeHTML(posting.ubicacion)}</small>
+            <small>${SL.escapeHTML(posting.ubicacion)}${posting.creador ? ` · Creada por ${SL.escapeHTML(SL.nombreCompleto(posting.creador))}` : ""}</small>
             ${revokedReason}
           </div>
         </td>

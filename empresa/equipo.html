@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipo · Smart Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/empresa-equipo.css">
+  <script src="../js/accesibilidad.js" defer></script>
+  <script src="../js/cookies.js" defer></script>
+  <script src="../js/menu.js" defer></script>
+</head>
+<body class="worker-dashboard">
+  <a class="skip-link" href="#equipo">Saltar al contenido principal</a>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a href="inicio.html" class="logo sidebar__logo" aria-label="Smart Logistics, ir al inicio">
+        <span class="logo__mark" aria-hidden="true">SL</span>
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__title">SMART</span>
+          <span class="logo__subtitle">LOGISTICS</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle sidebar__toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="sidebar__menu" id="sidebar-menu" data-menu>
+
+        <a href="perfil.html" class="sidebar__profile">
+          <span class="sidebar__avatar" aria-hidden="true">🏢</span>
+          <span class="sidebar__identity">
+            <strong>…</strong>
+            <span>Coordinador de empresa</span>
+          </span>
+        </a>
+
+        <nav class="sidebar__nav" aria-label="Navegación de la empresa">
+          <a class="sidebar__link" href="inicio.html"><span aria-hidden="true">🏠</span>Inicio</a>
+          <a class="sidebar__link" href="convocatorias.html"><span aria-hidden="true">📣</span>Convocatorias</a>
+          <a class="sidebar__link" href="crear-convocatoria.html"><span aria-hidden="true">➕</span>Crear</a>
+          <a class="sidebar__link" href="candidatos.html"><span aria-hidden="true">👥</span>Candidatos</a>
+          <a class="sidebar__link sidebar__link--active" href="equipo.html" aria-current="page"><span aria-hidden="true">🤝</span>Equipo</a>
+          <a class="sidebar__link" href="perfil.html"><span aria-hidden="true">🏢</span>Empresa</a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <span class="session-pill session-pill--empresa"><span aria-hidden="true">•</span> Sesión de empresa</span>
+          <a class="sidebar__link sidebar__logout" href="../auth/login-empresa.html"><span aria-hidden="true">🚪</span>Cerrar sesión</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard__main team-main" id="equipo" tabindex="-1">
+      <header class="team-header">
+        <div>
+          <h1>Equipo de <span data-campo="razon_social">tu empresa</span></h1>
+          <p>Todos los coordinadores activos comparten las convocatorias, los candidatos y las calificaciones de la empresa.</p>
+        </div>
+        <span class="team-role" id="team-my-role"></span>
+      </header>
+
+      <div class="notice-banner" id="team-notice" role="status" hidden>
+        <span class="notice-banner__icon" aria-hidden="true">✓</span>
+        <div>
+          <strong id="team-notice-title"></strong>
+          <p id="team-notice-text"></p>
+        </div>
+      </div>
+
+      <section class="team-card" id="team-invite" aria-labelledby="team-invite-heading" hidden>
+        <div class="team-card__heading">
+          <h2 id="team-invite-heading">Invitar a un coordinador</h2>
+          <p>Generamos un enlace de un solo uso, válido por 7 días y solo para el correo que indiques.</p>
+        </div>
+        <form class="team-invite-form" id="team-invite-form" novalidate>
+          <div class="team-field">
+            <label for="invite-email">Correo <span class="req" aria-hidden="true">*</span></label>
+            <input id="invite-email" type="email" autocomplete="off" placeholder="nombre@empresa.com" required>
+          </div>
+          <div class="team-field">
+            <label for="invite-cargo">Cargo <span class="optional">(opcional)</span></label>
+            <input id="invite-cargo" type="text" maxlength="80" placeholder="Coordinador de empresa">
+          </div>
+          <button class="sl-btn sl-btn--primary" type="submit">Generar invitación</button>
+        </form>
+        <p class="team-error" id="team-invite-error" role="alert" hidden></p>
+      </section>
+
+      <section class="team-card" aria-labelledby="team-members-heading">
+        <div class="team-card__heading">
+          <h2 id="team-members-heading">Coordinadores</h2>
+        </div>
+        <ul class="team-list" id="team-members">
+          <li class="sl-empty">Cargando equipo…</li>
+        </ul>
+      </section>
+
+      <section class="team-card" aria-labelledby="team-invitations-heading">
+        <div class="team-card__heading">
+          <h2 id="team-invitations-heading">Invitaciones pendientes</h2>
+        </div>
+        <ul class="team-list" id="team-invitations">
+          <li class="sl-empty">Cargando invitaciones…</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sl-dialog team-dialog" id="invite-dialog" aria-labelledby="invite-dialog-title">
+    <div class="sl-dialog__form">
+      <header class="sl-dialog__header">
+        <h2 id="invite-dialog-title">Invitación creada</h2>
+        <button class="sl-dialog__close" type="button" data-close-invite aria-label="Cerrar">✕</button>
+      </header>
+      <div class="sl-dialog__body">
+        <p class="sl-dialog__text">Envía este enlace a <strong id="invite-dialog-email"></strong>. Por seguridad <strong>solo se muestra ahora</strong>: si lo pierdes, genera una invitación nueva.</p>
+        <div class="team-field">
+          <label for="invite-link">Enlace de invitación</label>
+          <input id="invite-link" type="text" readonly>
+        </div>
+        <p class="team-copy-status" id="invite-copy-status" role="status"></p>
+        <div class="sl-dialog__actions">
+          <button class="sl-btn sl-btn--secondary" type="button" id="invite-copy">Copiar enlace</button>
+          <a class="sl-btn sl-btn--primary" id="invite-mail" href="#">Enviar por correo</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sl-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form class="sl-dialog__form" id="confirm-form" novalidate>
+      <header class="sl-dialog__header">
+        <h2 id="confirm-dialog-title">Confirmar</h2>
+        <button class="sl-dialog__close" type="button" data-close-confirm aria-label="Cerrar">✕</button>
+      </header>
+      <div class="sl-dialog__body">
+        <p class="sl-dialog__text" id="confirm-dialog-text"></p>
+        <p class="team-error" id="confirm-error" role="alert" hidden></p>
+        <div class="sl-dialog__actions">
+          <button class="sl-btn sl-btn--secondary" type="button" data-close-confirm>Cancelar</button>
+          <button class="sl-btn sl-btn--primary" type="submit" id="confirm-submit">Confirmar</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/empresa-comun.js"></script>
+  <script src="../js/empresa-equipo.js"></script>
+</body>
+</html>

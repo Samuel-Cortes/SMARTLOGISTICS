@@ -1,10 +1,11 @@
 // Consultas compartidas por las páginas de la empresa.
 
 const Empresa = {
-  // Convocatorias de la empresa (más recientes primero)
+  // Convocatorias de la empresa (más recientes primero), con quién las creó:
+  // son de toda la empresa, pero cada coordinador ve quién publicó cada una
   convocatorias(idEmpresa) {
     return sb.from("convocatoria")
-      .select("*")
+      .select("*, creador:perfil!convocatoria_creada_por_fkey(nombres, apellidos)")
       .eq("id_empresa", idEmpresa)
       .order("fecha", { ascending: false })
       .then(SL.datos);

@@ -148,6 +148,7 @@ const SL = (() => {
       "Invalid login credentials": "Correo o contraseña incorrectos.",
       "Email not confirmed": "Debes confirmar tu correo antes de iniciar sesión. Revisa tu bandeja de entrada.",
       "User already registered": "Ya existe una cuenta con este correo. Inicia sesión.",
+      "Database error saving new user": "No pudimos crear la cuenta. Si te registras por invitación, es posible que el enlace ya se haya usado o vencido.",
       "Failed to fetch": "No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo."
     };
     for (const [original, traducido] of Object.entries(traducciones)) {
@@ -194,7 +195,7 @@ const SL = (() => {
         }
       } else {
         const coordinador = datos(await sb.from("coordinador").select("*, empresa(*)").eq("id", uid).maybeSingle());
-        if (!coordinador) {
+        if (!coordinador || !coordinador.activo) {
           await sb.auth.signOut();
           return redirigir(LOGIN.EMPRESA);
         }
@@ -220,7 +221,9 @@ const SL = (() => {
       const [nombre, detalle] = identidad.children;
       if (modo === "EMPRESA") {
         nombre.textContent = contexto.empresa.razon_social;
-        detalle.textContent = contexto.coordinador.cargo;
+        // Con varios coordinadores importa saber quién tiene la sesión abierta
+        detalle.textContent = [nombreCompleto(contexto.perfil), contexto.coordinador.rol === "TITULAR" ? "Titular" : contexto.coordinador.cargo]
+          .filter(Boolean).join(" · ");
       } else {
         nombre.textContent = nombreCompleto(contexto.perfil);
         detalle.textContent = contexto.trabajador.cargo;

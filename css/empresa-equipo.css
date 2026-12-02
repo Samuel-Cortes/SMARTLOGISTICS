@@ -1,0 +1,287 @@
+/* =========================================================
+   Smart Logistics — Empresa · Equipo de coordinadores
+   ========================================================= */
+
+.team-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 34px;
+}
+
+.team-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.team-header h1 {
+  color: #0f172b;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.team-header p {
+  max-width: 640px;
+  margin-top: 4px;
+  color: #62748e;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.team-role {
+  padding: 6px 12px;
+  border: 1px solid #a4f4cf;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #007a55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid #e1e7ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 43, 0.08);
+}
+
+.team-card[hidden] {
+  display: none;
+}
+
+.team-card__heading h2 {
+  color: #17233b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.team-card__heading p {
+  color: #62748e;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---------- Formulario de invitación ---------- */
+.team-invite-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.team-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.team-field label {
+  color: #314158;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.team-field .req {
+  color: #fb2c36;
+}
+
+.team-field .optional {
+  color: #90a1b9;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.team-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172b;
+  font: inherit;
+  font-size: 14px;
+}
+
+.team-field input:focus-visible {
+  outline: 2px solid #155dfc;
+  outline-offset: 1px;
+}
+
+.team-field input[readonly] {
+  background: #f8fafc;
+  color: #314158;
+}
+
+.team-error {
+  color: #c10007;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Listas ---------- */
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.team-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+}
+
+.team-item--off {
+  background: #f8fafc;
+}
+
+.team-item--off .team-item__body strong {
+  color: #62748e;
+}
+
+.team-avatar {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.team-avatar--pending {
+  background: #f1f5f9;
+  font-size: 18px;
+}
+
+.team-item__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team-item__body strong {
+  color: #17233b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.team-item__body span {
+  overflow: hidden;
+  color: #62748e;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.team-you {
+  color: #62748e;
+  font-weight: 400;
+}
+
+.team-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1447e6;
+  font-size: 11px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.team-tag--owner {
+  background: #fef3c6;
+  color: #973c00;
+}
+
+.team-tag--off {
+  background: #e2e8f0;
+  color: #45556c;
+}
+
+.team-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.team-action {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #cad5e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #314158;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.team-action:hover {
+  background: #f1f5f9;
+}
+
+.team-action--danger {
+  border-color: #ffc9c9;
+  color: #c10007;
+}
+
+.team-action--danger:hover {
+  background: #fff1f2;
+}
+
+/* ---------- Diálogo de invitación ---------- */
+.team-dialog {
+  width: min(480px, calc(100% - 32px));
+}
+
+.team-copy-status {
+  min-height: 20px;
+  color: #007a55;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .team-main {
+    padding: 24px 16px;
+  }
+
+  .team-invite-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .team-item__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
