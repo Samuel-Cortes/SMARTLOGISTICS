@@ -23,7 +23,7 @@ function showNotice(title, text) {
 
 // Una convocatoria se califica cuando ya se prestó el servicio y tiene seleccionados
 const canRate = (posting) => posting.estado !== "CANCELADA"
-  && posting.fecha <= SL.hoyISO() && posting.plazas_totales - posting.plazas_disponibles > 0;
+  && SL.convocatoriaTerminada(posting) && posting.plazas_totales - posting.plazas_disponibles > 0;
 
 function renderRows() {
   body.innerHTML = postings.map((posting) => {
@@ -32,7 +32,8 @@ function renderRows() {
     const covered = posting.plazas_totales - posting.plazas_disponibles;
     const percent = Math.min(100, (covered / posting.plazas_totales) * 100);
     const actions = [`<a href="candidatos.html?id=${posting.id}" class="action-btn action-btn--primary">Candidatos</a>`];
-    if (state.clave !== "finished" && state.clave !== "revoked") {
+    // Solo se edita antes de que empiece el servicio
+    if (state.clave === "active" || state.clave === "closed") {
       actions.push(`<a href="editar-convocatoria.html?id=${posting.id}" class="action-btn action-btn--edit">Editar</a>`);
     }
     if (canRate(posting)) {

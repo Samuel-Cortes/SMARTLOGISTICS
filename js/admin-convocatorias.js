@@ -20,7 +20,7 @@
 
   function grupo(convocatoria) {
     if (convocatoria.estado === "CANCELADA") return "REVOCADAS";
-    if (convocatoria.fecha < SL.hoyISO()) return "FINALIZADAS";
+    if (convocatoria.estado === "FINALIZADA" || SL.convocatoriaTerminada(convocatoria)) return "FINALIZADAS";
     return "VIGENTES";
   }
 
@@ -36,6 +36,7 @@
     const cubiertas = convocatoria.plazas_totales - convocatoria.plazas_disponibles;
     const etiqueta = {
       active: '<span class="admin-tag admin-tag--ok">Activa</span>',
+      ongoing: '<span class="admin-tag admin-tag--warn">En curso</span>',
       closed: '<span class="admin-tag admin-tag--muted">Completa</span>',
       finished: '<span class="admin-tag admin-tag--muted">Finalizada</span>',
       revoked: '<span class="admin-tag admin-tag--danger">Revocada</span>'

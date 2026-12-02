@@ -82,7 +82,7 @@ function createApplicationCard(application) {
     .forEach((value) => meta.append(textElement("span", "", value)));
   body.append(meta, textElement("strong", "application-card__pay", `${SL.dinero(offer.remuneracion)} COP`));
 
-  if (status.key === "review" && application.origen === "POSTULACION" && offer.fecha >= SL.hoyISO()) {
+  if (status.key === "review" && application.origen === "POSTULACION" && !SL.convocatoriaIniciada(offer)) {
     const cancelButton = textElement("button", "application-cancel-button", "Cancelar postulación");
     cancelButton.type = "button";
     cancelButton.addEventListener("click", () => {

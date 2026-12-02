@@ -214,7 +214,8 @@ window.addEventListener("hashchange", updateView);
         .then(SL.datos),
       sb.from("postulacion").select("id_convocatoria").eq("id_trabajador", ctx.uid).then(SL.datos)
     ]);
-    offers = loadedOffers;
+    // Las de hoy cuyo servicio ya empezó no reciben postulaciones
+    offers = loadedOffers.filter((offer) => !SL.convocatoriaIniciada(offer));
     appliedIds = new Set(mine.map((application) => application.id_convocatoria));
     renderCards();
     updateOffers();
