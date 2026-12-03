@@ -269,10 +269,6 @@ html {
   line-height: 1.15;
 }
 
-.band-night .demo-tag {
-  color: var(--night-text-3);
-}
-
 .meta-list {
   display: grid;
   gap: 6px;
