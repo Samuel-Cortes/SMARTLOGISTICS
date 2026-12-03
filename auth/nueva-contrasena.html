@@ -2,51 +2,180 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nueva contraseña · Smart Logistics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nueva contraseña | Smart Logistics</title>
+  <meta name="theme-color" content="#0e1a2b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/base.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ds/tokens.css">
+  <link rel="stylesheet" href="../css/ds/base.css">
+  <link rel="stylesheet" href="../css/ds/components.css">
+  <link rel="stylesheet" href="../css/ds/glass.css">
+  <link rel="stylesheet" href="../css/ds/rmap.css">
+  <link rel="stylesheet" href="../css/ds/widgets.css">
   <link rel="stylesheet" href="../css/auth.css">
   <script src="../js/accesibilidad.js" defer></script>
   <script src="../js/cookies.js" defer></script>
+  <script src="../js/ds/motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
-  <main class="auth-center" id="contenido" tabindex="-1">
-    <div class="auth-box">
-      <a href="../index.html" class="logo">
-          <span class="logo__mark">SL</span>
-          <span class="logo__text">
-            <span class="logo__title">SMART</span>
-            <span class="logo__subtitle">LOGISTICS</span>
+  <div class="auth">
+  <aside class="auth__stage band-night" aria-label="Smart Logistics">
+      <div class="auth__stage-top">
+        <a class="brand" href="../index.html" aria-label="Smart Logistics, ir al inicio">
+          <span class="brand__mark" data-logo-slot aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
           </span>
+          <span class="brand__name">Smart Logistics</span>
         </a>
+        <button class="auth__pause" type="button" aria-pressed="false" data-motion-toggle>
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg>
+          <span class="visually-hidden" data-motion-label>Pausar animación</span>
+        </button>
+      </div>
+
+      <div class="auth__map rmap rmap--faint" data-rmap aria-hidden="true">
+<svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="a-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="a-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="a-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="a-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="a-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="a-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="a-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="a-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="a-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="a-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="a-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="a-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="a-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="a-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="a-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#a-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#a-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#a-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#a-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#a-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#a-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#a-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#a-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#a-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#a-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#a-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+      </div>
+
+      <div class="auth__pitch glass" data-refract>
+        <p class="auth__claim">Tu historial sigue intacto mientras cambias la contraseña.</p>
+        <p class="auth__lead">Jornadas, certificaciones y calificaciones quedan guardadas en tu cuenta.</p>
+        <div class="cycle" data-cycle='[{"paso": "La empresa publica la jornada con fecha, lugar, cupos y tarifa.", "value": 0}, {"paso": "Te postulas desde el celular y la empresa ve tu historial.", "value": 0.25}, {"paso": "El coordinador compara a los postulados y elige a quién convoca.", "value": 0.5}, {"paso": "Cumples la jornada y queda registrada en tu cuenta.", "value": 0.75}, {"paso": "La empresa califica tu servicio y tu historial crece.", "value": 1}]' data-cycle-ms="2800">
+          <ol class="cycle__track" data-cycle-value aria-hidden="true"><li class="cycle__stop" style="--n:0">Publicada</li><li class="cycle__stop" style="--n:1">Postulación</li><li class="cycle__stop" style="--n:2">Selección</li><li class="cycle__stop" style="--n:3">Jornada</li><li class="cycle__stop" style="--n:4">Calificación</li></ol>
+          <p class="cycle__text" data-cycle-text="paso">La empresa publica la jornada con fecha, lugar, cupos y tarifa.</p>
+        </div>
+      </div>
+
+      <p class="auth__legal">© 2026 Smart Logistics</p>
+    </aside>
+
+    <main class="auth__main" id="contenido" tabindex="-1">
+    <div class="auth-box">
+      <ol class="route auth-steps" aria-label="Pasos para recuperar la contraseña">
+        <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Tu correo</span></li>
+        <li class="route__stop route__stop--done"><span class="route__node"></span><span class="route__label">Enlace</span></li>
+        <li class="route__stop route__stop--current" aria-current="step"><span class="route__node"></span><span class="route__label">Contraseña nueva</span></li>
+      </ol>
       <div class="auth-head">
-        <h1 class="auth-title">Crea una nueva contraseña</h1>
-        <p class="auth-head__text">Escribe tu nueva contraseña. El enlace del correo solo puede usarse una vez.</p>
+        <h1 class="auth-title">Crea una contraseña nueva</h1>
+        <p class="auth-head__text">Escríbela dos veces. El enlace del correo solo puede usarse una vez.</p>
       </div>
       <form class="form form--recover" method="post" novalidate data-auth-form="new-password">
           <div class="field">
-            <label class="field__label" for="password">Nueva contraseña <span class="req">*</span></label>
+            <label class="field__label" for="password">Contraseña nueva <span class="req" aria-hidden="true">*</span></label>
             <div class="input-group">
               <input class="input" id="password" name="password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
               <button class="input-group__btn" type="button" aria-label="Mostrar contraseña">👁</button>
             </div>
           </div>
           <div class="field">
-            <label class="field__label" for="password2">Confirmar contraseña <span class="req">*</span></label>
+            <label class="field__label" for="password2">Confirmar contraseña <span class="req" aria-hidden="true">*</span></label>
             <div class="input-group">
               <input class="input" id="password2" name="password2" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" required>
               <button class="input-group__btn" type="button" aria-label="Mostrar contraseña">👁</button>
             </div>
           </div>
-        <button type="submit" class="btn btn--primary btn--lg btn--block">Guardar contraseña</button>
-        <p class="back-link back-link--lg"><a href="login-trabajador.html">← Volver al inicio de sesión</a></p>
+          <button type="submit" class="btn btn--primary btn--block">Guardar contraseña</button>
+          <p class="back-link"><a href="login-trabajador.html">Volver al inicio de sesión</a></p>
       </form>
     </div>
-  </main>
+    </main>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="../js/supabase.js"></script>
   <script src="../js/app.js"></script>
