@@ -6,14 +6,16 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tlnptbnaowykaanhvitq.supabase.co wss://tlnptbnaowykaanhvitq.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <title>Panel de administración · Smart Logistics</title>
+  <title>Panel de administración | Smart Logistics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
   <link rel="stylesheet" href="../css/empresa-inicio.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
   <script src="../js/menu.js" defer></script>
 </head>
@@ -21,12 +23,11 @@
   <a class="skip-link" href="#inicio">Saltar al contenido principal</a>
   <div class="dashboard">
     <aside class="sidebar">
-      <a href="inicio.html" class="logo sidebar__logo" aria-label="Smart Logistics, ir al inicio del panel">
-        <span class="logo__mark" aria-hidden="true">SL</span>
-        <span class="logo__text" aria-hidden="true">
-          <span class="logo__title">SMART</span>
-          <span class="logo__subtitle">LOGISTICS</span>
+      <a href="inicio.html" class="brand sidebar__logo" aria-label="Smart Logistics, ir al inicio del panel">
+        <span class="brand__mark" data-logo-slot aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
         </span>
+        <span class="brand__name" aria-hidden="true">Smart Logistics</span>
       </a>
 
       <button class="menu-toggle sidebar__toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
@@ -37,7 +38,7 @@
 
       <div class="sidebar__menu" id="sidebar-menu" data-menu>
         <div class="sidebar__profile">
-          <span class="sidebar__avatar" aria-hidden="true">🛡️</span>
+          <span class="sidebar__avatar" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-check"/></svg></span>
           <span class="sidebar__identity">
             <strong>…</strong>
             <span></span>
@@ -45,15 +46,15 @@
         </div>
 
         <nav class="sidebar__nav" aria-label="Navegación de administración">
-          <a class="sidebar__link sidebar__link--active" href="inicio.html" aria-current="page"><span aria-hidden="true">🏠</span>Inicio</a>
-          <a class="sidebar__link" href="empresas.html"><span aria-hidden="true">🏢</span>Empresas</a>
-          <a class="sidebar__link" href="convocatorias.html"><span aria-hidden="true">📣</span>Convocatorias</a>
-          <a class="sidebar__link" href="verificaciones.html"><span aria-hidden="true">📑</span>Verificaciones</a>
+          <a class="sidebar__link sidebar__link--active" href="inicio.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg>Inicio</a>
+          <a class="sidebar__link" href="empresas.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg>Empresas</a>
+          <a class="sidebar__link" href="convocatorias.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg>Convocatorias</a>
+          <a class="sidebar__link" href="verificaciones.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-file-text"/></svg>Verificaciones</a>
         </nav>
 
         <div class="sidebar__footer">
-          <span class="session-pill session-pill--admin"><span aria-hidden="true">•</span> Sesión de superadmin</span>
-          <a class="sidebar__link sidebar__logout" href="login.html"><span aria-hidden="true">🚪</span>Cerrar sesión</a>
+          <span class="session-pill session-pill--admin">Sesión de superadmin</span>
+          <a class="sidebar__link sidebar__logout" href="login.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-log-out"/></svg>Cerrar sesión</a>
         </div>
       </div>
     </aside>
