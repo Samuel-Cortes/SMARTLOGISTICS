@@ -12,9 +12,15 @@
 (function () {
   "use strict";
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var root = document.documentElement;
+  var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // movimiento reducido del sistema o «Detener animaciones» del widget de accesibilidad
+  var reduce = {
+    get matches() {
+      return reduceQuery.matches || root.classList.contains("a11y-motion");
+    }
+  };
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   var paused = false;
   var timers = [];
 
@@ -204,11 +210,23 @@
     });
   });
 
+  // si activan «Detener animaciones» con la página abierta, todo se pausa
+  function watchA11y() {
+    if (!("MutationObserver" in window)) return;
+    var was = root.classList.contains("a11y-motion");
+    new MutationObserver(function () {
+      var now = root.classList.contains("a11y-motion");
+      if (now !== was) setPaused(now);
+      was = now;
+    }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
+
   function init() {
     initCycles();
     initMaps();
     initToggle();
     initGlass();
+    watchA11y();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
