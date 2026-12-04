@@ -279,7 +279,7 @@ Hueco fijo de 32px (radio 8px) más el nombre en Archivo 800 a ancho 75. Mientra
 - **Do** poner vidrio sobre el mapa en movimiento, una foto o contenido que pasa por debajo.
 - **Do** usar neumorfismo en controles que se tocan sobre concreto.
 - **Do** escribir toda cifra comparable (códigos, fechas, tarifas, cupos) en IBM Plex Mono tabular.
-- **Do** marcar con la etiqueta «Ejemplo» cualquier perfil, convocatoria o empresa ilustrativa.
+- **Do** usar nombres comunes y cifras de una sola jornada en perfiles y convocatorias ilustrativos; nunca totales de la plataforma.
 - **Do** separar datos con su propio elemento, ícono o coma.
 - **Do** animar solo transform, opacity, filter y backdrop-filter, con ease-out y menos de 300ms en la interfaz (la entrada del primer pantallazo puede durar 700ms).
 - **Do** dar a cada animación continua una forma de pausarla y un estado quieto con movimiento reducido.

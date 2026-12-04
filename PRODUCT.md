@@ -45,7 +45,7 @@ Hoy la vinculación se hace por llamada o por grupos de WhatsApp, sin registro d
 
 - No hay fotografías propias, testimonios ni clientes reales.
 - Las cifras de la landing (4.800+ trabajadores, 320+ empresas, 12.000+ servicios) no son reales y se quitan: no se muestran estadísticas inventadas.
-- Los perfiles, convocatorias y tarifas que aparecen en la landing son de ejemplo y llevan la etiqueta «Ejemplo».
+- Los perfiles, convocatorias y tarifas que aparecen en la landing son ilustrativos. Por decisión del usuario (2026-12-03) no llevan etiqueta «Ejemplo»: usan nombres comunes y ninguna cifra agregada.
 
 ## Product Principles
 
