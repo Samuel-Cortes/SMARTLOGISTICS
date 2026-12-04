@@ -2,251 +2,650 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Logistics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Smart Logistics: personal logístico por jornada en Colombia</title>
+  <meta name="description" content="Empresas verificadas publican jornadas de eventos, almacén, montajes y reparto. Los trabajadores se postulan y cada jornada cumplida queda calificada en su historial.">
+  <meta name="theme-color" content="#0e1a2b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ds/tokens.css">
+  <link rel="stylesheet" href="css/ds/base.css">
+  <link rel="stylesheet" href="css/ds/components.css">
+  <link rel="stylesheet" href="css/ds/glass.css">
+  <link rel="stylesheet" href="css/ds/rmap.css">
+  <link rel="stylesheet" href="css/ds/widgets.css">
   <link rel="stylesheet" href="css/landing.css">
   <script src="js/accesibilidad.js" defer></script>
   <script src="js/cookies.js" defer></script>
   <script src="js/menu.js" defer></script>
+  <script src="js/ds/motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
-  <div class="landing">
 
-    <!-- ========== HEADER ========== -->
-    <header class="header">
-      <a href="index.html" class="logo" aria-label="Smart Logistics, ir al inicio">
-        <span class="logo__mark" aria-hidden="true">SL</span>
-        <span class="logo__text" aria-hidden="true">
-          <span class="logo__title">SMART</span>
-          <span class="logo__subtitle">LOGISTICS</span>
+  <!-- ========== BARRA SUPERIOR ========== -->
+  <header class="site-header">
+    <div class="site-header__bar glass">
+      <a class="brand" href="index.html" aria-label="Smart Logistics, ir al inicio">
+        <span class="brand__mark" data-logo-slot aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
         </span>
+        <span class="brand__name">Smart Logistics</span>
       </a>
 
-      <button class="menu-toggle header__toggle" type="button" aria-expanded="false" aria-controls="landing-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="landing-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
 
-      <div class="header__menu" id="landing-menu" data-menu>
-        <nav class="nav" aria-label="Navegación principal">
-          <a href="#como-funciona" class="nav__link">¿Cómo funciona?</a>
-          <a href="#por-que" class="nav__link">Por qué elegir Smart Logistics</a>
-          <a href="#empezar" class="nav__link">¿Listo para empezar?</a>
+      <div class="site-header__menu" id="landing-menu" data-menu>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#trabajadores">Para trabajadores</a>
+          <a href="#empresas">Para empresas</a>
         </nav>
-
-        <div class="header__actions">
-          <a href="auth/login-trabajador.html" class="btn btn--ghost">Iniciar sesión</a>
-          <a href="auth/registro-trabajador.html" class="btn btn--primary">Registrarme</a>
+        <div class="site-header__actions">
+          <a class="site-header__login" href="auth/login-trabajador.html">Iniciar sesión</a>
+          <a class="btn btn--primary btn--sm" href="#empezar">Crear una cuenta</a>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="landing__main" id="contenido" tabindex="-1">
+  <main id="contenido" tabindex="-1">
 
-    <!-- ========== HERO ========== -->
-    <section class="hero">
-      <div class="hero__grid">
-        <div class="hero__content">
-          <span class="badge">Plataforma logística líder en Colombia</span>
+    <!-- ========== HERO: mapa de rutas con vidrio ========== -->
+    <section class="screen hero band-night" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" data-enter style="--d: 0">Personal logístico por jornada, con reputación verificada.</h1>
+          <p class="hero__lead" data-enter style="--d: 120">Empresas verificadas publican jornadas de eventos, almacén, montajes y reparto. Cada jornada cumplida queda en el historial del trabajador, con la calificación de quien lo contrató.</p>
+          <div class="hero__actions" data-enter style="--d: 220">
+            <a class="btn btn--primary" href="auth/registro-trabajador.html">Buscar jornadas cerca de mí</a>
+            <a class="btn btn--glass" href="auth/registro-empresa.html">Publicar una convocatoria</a>
+          </div>
+        </div>
 
-          <h1 class="hero__title">
-            Conectamos talento<br>
-            <span class="text-accent">logístico</span> con<br>
-            oportunidades reales
-          </h1>
+        <div class="hero__map rmap" data-rmap data-rmap-ticker="#ticker-hero">
+          <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="r-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="r-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="r-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="r-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="r-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="r-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="r-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="r-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="r-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="r-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="r-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="r-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="r-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="r-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="r-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#r-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#r-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#r-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#r-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#r-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#r-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
 
-          <p class="hero__text">
-            Smart Logistics une a trabajadores logísticos certificados con empresas que necesitan
-            personal para eventos, almacenes, montajes y reparto. Profesionalismo, confianza y resultados.
+          <article class="pane pane--notice glass" data-refract data-enter style="--d: 1500">
+            <div class="notice">
+              <span class="notice__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-badge-check"/></svg></span>
+              <p>Te seleccionaron para el cargue nocturno en Barranquilla.<time datetime="PT2M">hace 2 minutos</time></p>
+            </div>
+          </article>
+
+          <article class="pane pane--profile glass" data-refract data-enter style="--d: 1250">
+            <div class="person">
+              <span class="avatar" aria-hidden="true">CR</span>
+              <div>
+                <p class="pane__title">Carlos Rodríguez</p>
+                <p class="person__role">Auxiliar logístico en Bogotá</p>
+              </div>
+            </div>
+            <div class="tags">
+              <span class="chip chip--ok">Montacargas</span>
+              <span class="chip chip--ok">Trabajo en alturas</span>
+              <span class="demo-tag">Ejemplo</span>
+            </div>
+            <ul class="history" aria-label="Últimas jornadas">
+              <li><span>Feria Navideña en Bogotá</span><time class="t-data" datetime="2026-11-28">28 nov</time></li>
+              <li><span>Cargue de bodega en Bogotá</span><time class="t-data" datetime="2026-11-21">21 nov</time></li>
+            </ul>
+          </article>
+
+          <article class="pane pane--job glass" data-refract data-enter style="--d: 1000"
+            data-cycle='[{"estado":"Abierta","tone":"info","cupos":"2 de 10 cupos","value":0.2},{"estado":"Seleccionando","tone":"route","cupos":"6 de 10 cupos","value":0.6},{"estado":"Completa","tone":"ok","cupos":"10 de 10 cupos","value":1}]'>
+            <div class="pane__head">
+              <p class="pane__title">Personal para evento corporativo</p>
+              <span class="demo-tag">Ejemplo</span>
+            </div>
+            <ul class="meta-list">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#i-map-pin"/></svg>Bogotá</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#i-building-2"/></svg>Eventos Nova</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#i-banknote"/></svg><span class="t-data">$90.000 por jornada</span></li>
+            </ul>
+            <div class="pane__cupos">
+              <div class="pane__cupos-row">
+                <span class="t-data" data-cycle-text="cupos">2 de 10 cupos</span>
+                <span class="chip chip--info" data-cycle-tone data-cycle-text="estado">Abierta</span>
+              </div>
+              <div class="meter"><div class="meter__bar" data-cycle-value></div></div>
+            </div>
+          </article>
+
+          <p class="ticker glass" data-enter style="--d: 1700">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#i-route"/></svg>
+            Siguiendo el corredor <strong id="ticker-hero">Bogotá – Medellín</strong>
           </p>
-
-          <div class="hero__stats">
-            <div class="stat">
-              <span class="stat__value">4.800+</span>
-              <span class="stat__label">Trabajadores activos</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">320+</span>
-              <span class="stat__label">Empresas verificadas</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">12.000+</span>
-              <span class="stat__label">Servicios completados</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Visual: tarjeta de perfil + tarjeta flotante (apiladas con Grid) -->
-        <div class="hero__visual">
-          <div class="panel">
-            <div class="profile">
-              <span class="avatar">CR</span>
-              <div class="profile__info">
-                <span class="profile__name">Carlos Rodríguez</span>
-                <span class="profile__role">Auxiliar Logístico · Bogotá</span>
-              </div>
-              <span class="profile__rating">★ 4.8</span>
-            </div>
-
-            <div class="selected">
-              <div class="selected__top">
-                <span class="selected__status">✓ Seleccionado</span>
-                <span class="selected__time">Hace 2 min</span>
-              </div>
-              <p class="selected__title">Personal para Evento Corporativo</p>
-              <p class="selected__meta">Corporate Events &amp; Co. · $90.000 COP</p>
-            </div>
-
-            <div class="metrics">
-              <div class="metric">
-                <span class="metric__value">96%</span>
-                <span class="metric__label">Puntualidad</span>
-              </div>
-              <div class="metric">
-                <span class="metric__value">47</span>
-                <span class="metric__label">Trabajos</span>
-              </div>
-              <div class="metric">
-                <span class="metric__value">12</span>
-                <span class="metric__label">Empresas</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="float-card">
-            <span class="float-card__eyebrow">Nueva convocatoria</span>
-            <span class="float-card__title">Feria Tecnológica</span>
-            <span class="float-card__meta">Eventos Nova · 15 Sep 2026</span>
-            <div class="float-card__bottom">
-              <span class="float-card__price">$80.000</span>
-              <span class="tag">Montaje</span>
-            </div>
-          </div>
         </div>
       </div>
+
+      <button class="btn btn--ghost btn--sm hero__pause" type="button" data-motion-toggle aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pause"/></svg>
+        <span data-motion-label>Pausar la animación</span>
+      </button>
     </section>
 
-    <!-- ========== CÓMO FUNCIONA ========== -->
-    <section class="section" id="como-funciona">
-      <div class="section__head">
-        <h2 class="section__title">¿Cómo funciona?</h2>
-        <p class="section__subtitle">Un proceso simple, transparente y verificado.</p>
-      </div>
+    <!-- ========== CÓMO FUNCIONA: la ruta de una convocatoria ========== -->
+    <section class="screen band-concrete" id="como-funciona" aria-labelledby="flujo-title">
+      <div class="wrap flow">
+        <div class="screen__head">
+          <h2 id="flujo-title">Cómo avanza una convocatoria</h2>
+          <p>Una convocatoria recorre cinco paradas, del anuncio a la calificación. Cada una queda registrada para la empresa y para el trabajador.</p>
+        </div>
 
-      <div class="steps">
-        <article class="step">
-          <span class="icon-box">📝</span>
-          <span class="step__label">PASO 01</span>
-          <h3 class="step__title">Regístrate</h3>
-          <p class="step__text">Crea tu perfil profesional como trabajador o empresa. Verifica tu experiencia y construye tu reputación.</p>
-        </article>
-        <article class="step">
-          <span class="icon-box">🔍</span>
-          <span class="step__label">PASO 02</span>
-          <h3 class="step__title">Encuentra o publica</h3>
-          <p class="step__text">Los trabajadores exploran convocatorias activas. Las empresas publican sus necesidades de personal.</p>
-        </article>
-        <article class="step">
-          <span class="icon-box">⭐</span>
-          <span class="step__label">PASO 03</span>
-          <h3 class="step__title">Trabaja y crece</h3>
-          <p class="step__text">Completa servicios, recibe calificaciones verificadas y construye una reputación profesional sólida.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========== POR QUÉ ELEGIR ========== -->
-    <section class="section" id="por-que">
-      <div class="section__head">
-        <h2 class="section__title section__title--sm">Por qué elegir Smart Logistics</h2>
-      </div>
-
-      <div class="features">
-        <article class="feature">
-          <span class="feature__icon">🏆</span>
-          <div class="feature__body">
-            <h3 class="feature__title">Reputación verificada</h3>
-            <p class="feature__text">Cada calificación proviene de un servicio real. Construye un historial laboral confiable y verificable.</p>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature__icon">🔒</span>
-          <div class="feature__body">
-            <h3 class="feature__title">Empresas verificadas</h3>
-            <p class="feature__text">Solo empresas verificadas pueden publicar convocatorias. Trabaja con total confianza y seguridad.</p>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature__icon">⚡</span>
-          <div class="feature__body">
-            <h3 class="feature__title">Asignación rápida</h3>
-            <p class="feature__text">Las empresas pueden asignar directamente trabajadores de confianza para urgencias o proyectos recurrentes.</p>
-          </div>
-        </article>
-        <article class="feature">
-          <span class="feature__icon">📊</span>
-          <div class="feature__body">
-            <h3 class="feature__title">Transparencia total</h3>
-            <p class="feature__text">Seguimiento en tiempo real del estado de cada postulación. Sin incertidumbre, sin demoras en la información.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========== LISTO PARA EMPEZAR ========== -->
-    <section class="section" id="empezar">
-      <div class="section__head">
-        <h2 class="section__title">¿Listo para empezar?</h2>
-        <p class="section__subtitle">Selecciona tu tipo de acceso y únete a la red logística más confiable de Colombia.</p>
-      </div>
-
-      <div class="access">
-        <article class="access-card">
-          <span class="icon-box icon-box--sm icon-box--blue">👤</span>
-          <div class="access-card__text">
-            <h3 class="access-card__title">Soy Trabajador</h3>
-            <p class="access-card__desc">Encuentra empleos logísticos verificados</p>
-          </div>
-          <div class="access-card__actions">
-            <a href="auth/login-trabajador.html" class="btn btn--primary btn--block">Iniciar sesión</a>
-            <a href="auth/registro-trabajador.html" class="btn btn--muted btn--block">Registrarme</a>
-          </div>
-        </article>
-
-        <article class="access-card">
-          <span class="icon-box icon-box--sm icon-box--green">🏢</span>
-          <div class="access-card__text">
-            <h3 class="access-card__title">Soy Empresa</h3>
-            <p class="access-card__desc">Publica convocatorias y gestiona personal</p>
-          </div>
-          <div class="access-card__actions">
-            <a href="auth/login-empresa.html" class="btn btn--success btn--block">Iniciar sesión</a>
-            <a href="auth/registro-empresa.html" class="btn btn--muted btn--block">Registrar empresa</a>
-          </div>
-        </article>
+        <div class="flow__track">
+          <ol class="flow__route">
+            <li class="flow__stop">
+              <span class="flow__node" aria-hidden="true"></span>
+              <div class="flow__well" aria-hidden="true">
+                <span class="chip chip--info">Abierta</span>
+                <strong>Montaje de feria</strong>
+                <span class="t-data">10 cupos, $80.000</span>
+              </div>
+              <h3>Publicada</h3>
+              <p>Una empresa verificada publica la jornada con lugar, fecha, tarifa y cupos.</p>
+            </li>
+            <li class="flow__stop">
+              <span class="flow__node" aria-hidden="true"></span>
+              <div class="flow__well" aria-hidden="true">
+                <div class="mini-avatars"><span>MG</span><span>LP</span><span>AD</span><span>DS</span></div>
+                <span class="t-data">24 postulaciones</span>
+              </div>
+              <h3>Postulaciones</h3>
+              <p>Los trabajadores se postulan desde el celular, con su historial a la vista.</p>
+            </li>
+            <li class="flow__stop">
+              <span class="flow__node" aria-hidden="true"></span>
+              <div class="flow__well" aria-hidden="true">
+                <span class="t-data">6 de 10 cupos</span>
+                <div class="meter"><div class="meter__bar" style="--value: 0.6"></div></div>
+              </div>
+              <h3>Selección</h3>
+              <p>La empresa compara calificaciones y certificaciones, y elige a quién convocar.</p>
+            </li>
+            <li class="flow__stop">
+              <span class="flow__node" aria-hidden="true"></span>
+              <div class="flow__well" aria-hidden="true">
+                <span class="chip chip--route">Hoy</span>
+                <span class="t-data">12 dic, 06:00</span>
+              </div>
+              <h3>Jornada</h3>
+              <p>El trabajador confirma y asiste. Al terminar, la jornada queda cumplida.</p>
+            </li>
+            <li class="flow__stop">
+              <span class="flow__node" aria-hidden="true"></span>
+              <div class="flow__well" aria-hidden="true">
+                <div class="stars">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
+                </div>
+                <span class="t-data">Calificación 5 de 5</span>
+              </div>
+              <h3>Calificación</h3>
+              <p>La empresa califica el servicio y la nota se suma al historial del trabajador.</p>
+            </li>
+          </ol>
+          <span class="flow__runner" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
-    </main>
+    <!-- ========== PARA TRABAJADORES: vidrio sobre el mapa ========== -->
+    <section class="screen band-night" id="trabajadores" aria-labelledby="trabajadores-title">
+      <div class="rmap rmap--faint" data-rmap aria-hidden="true">
+        <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="w-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="w-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="w-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="w-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="w-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="w-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="w-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="w-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="w-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="w-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="w-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="w-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="w-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="w-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="w-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#w-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#w-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#w-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#w-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#w-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#w-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+      </div>
+      <div class="wrap split">
+        <div class="split__copy">
+          <div class="screen__head">
+            <h2 id="trabajadores-title">Jornadas y reputación para trabajadores</h2>
+            <p>Busca convocatorias en tu ciudad y postúlate desde el celular. Cada jornada cumplida suma a un perfil que cualquier empresa puede revisar.</p>
+          </div>
+          <ul class="points">
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield-check"/></svg></span>
+              <div><strong>Solo publican empresas verificadas</strong><p>El equipo revisa los documentos de cada empresa antes de que pueda convocar.</p></div>
+            </li>
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-graduation-cap"/></svg></span>
+              <div><strong>Tus certificaciones te destacan</strong><p>Aparecen en tu perfil y cuentan cuando una convocatoria las exige.</p></div>
+            </li>
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg></span>
+              <div><strong>Cada calificación viene de una jornada</strong><p>Tu reputación sale de servicios cumplidos, no de recomendaciones de palabra.</p></div>
+            </li>
+          </ul>
+          <div><a class="btn btn--primary" href="auth/registro-trabajador.html">Crear mi perfil de trabajador</a></div>
+        </div>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-      <a href="index.html" class="logo logo--sm">
-        <span class="logo__mark">SL</span>
-        <span class="logo__text">
-          <span class="logo__title">SMART</span>
-          <span class="logo__subtitle">LOGISTICS</span>
-        </span>
-      </a>
-      <p class="footer__copy">© 2026 Smart Logistics. Todos los derechos reservados.</p>
-    </footer>
+        <article class="mock-profile glass" data-refract aria-label="Perfil de trabajador de ejemplo">
+          <div class="pane__head">
+            <div class="person">
+              <span class="avatar" aria-hidden="true">CR</span>
+              <div>
+                <p class="pane__title">Carlos Rodríguez</p>
+                <p class="person__role">Auxiliar logístico en Bogotá</p>
+              </div>
+            </div>
+            <span class="demo-tag">Ejemplo</span>
+          </div>
+          <div class="tags">
+            <span class="chip chip--ok">Montacargas</span>
+            <span class="chip chip--ok">Trabajo en alturas</span>
+            <span class="chip">Primeros auxilios</span>
+          </div>
+          <ul class="history" aria-label="Historial de jornadas">
+            <li><span>Feria Navideña, Eventos Nova</span><span class="rate"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg><span class="t-data">5,0</span></span><time class="t-data" datetime="2026-11-28">28 nov</time></li>
+            <li><span>Cargue de bodega, Logimax</span><span class="rate"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg><span class="t-data">4,5</span></span><time class="t-data" datetime="2026-11-21">21 nov</time></li>
+            <li><span>Reparto de última milla, Deliverco</span><span class="rate"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg><span class="t-data">4,8</span></span><time class="t-data" datetime="2026-11-14">14 nov</time></li>
+            <li><span>Montaje de evento, Corporate Events</span><span class="rate"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg><span class="t-data">5,0</span></span><time class="t-data" datetime="2026-11-07">07 nov</time></li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-  </div>
+    <!-- ========== PARA EMPRESAS: relieve sobre concreto ========== -->
+    <section class="screen band-concrete" id="empresas" aria-labelledby="empresas-title">
+      <div class="wrap split split--flip">
+        <div class="split__copy">
+          <div class="screen__head">
+            <h2 id="empresas-title">Personal con historial para empresas</h2>
+            <p>Publica la jornada, compara a quienes se postulan y elige con datos de servicios anteriores, no con el contacto de siempre.</p>
+          </div>
+          <ul class="points">
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg></span>
+              <div><strong>Compara antes de convocar</strong><p>Calificación, jornadas cumplidas y certificaciones de cada postulante en una sola lista.</p></div>
+            </li>
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-handshake"/></svg></span>
+              <div><strong>Asigna directo a tu equipo de confianza</strong><p>Para urgencias o jornadas recurrentes, sin publicar una convocatoria nueva.</p></div>
+            </li>
+            <li>
+              <span class="points__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-clipboard-list"/></svg></span>
+              <div><strong>Sigue cada convocatoria por su ruta</strong><p>Postulaciones, selección, jornada y calificación, siempre en el mismo panel.</p></div>
+            </li>
+          </ul>
+          <div><a class="btn btn--primary" href="auth/registro-empresa.html">Registrar mi empresa</a></div>
+        </div>
+
+        <article class="card mock-candidates" aria-label="Lista de candidatos de ejemplo">
+          <div class="mock-candidates__head">
+            <div>
+              <h3>Candidatos para la Feria Navideña</h3>
+              <p>Eventos Nova, Bogotá, 6 de 10 cupos</p>
+            </div>
+            <span class="demo-tag">Ejemplo</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Filtrar candidatos">
+            <button type="button" aria-pressed="true">Todos</button>
+            <button type="button" aria-pressed="false">Con certificación</button>
+          </div>
+          <div class="candidate">
+            <span class="avatar" aria-hidden="true">MG</span>
+            <div>
+              <strong>María Gómez</strong>
+              <div class="candidate__data"><span><span class="t-data">4,9</span> de calificación</span><span><span class="t-data">52</span> jornadas</span><span class="chip chip--ok">Montacargas</span></div>
+            </div>
+            <span class="chip chip--route">Seleccionada</span>
+          </div>
+          <div class="candidate">
+            <span class="avatar" aria-hidden="true">AD</span>
+            <div>
+              <strong>Andrés Díaz</strong>
+              <div class="candidate__data"><span><span class="t-data">4,7</span> de calificación</span><span><span class="t-data">31</span> jornadas</span></div>
+            </div>
+            <button class="btn btn--secondary btn--sm" type="button">Seleccionar</button>
+          </div>
+          <div class="candidate">
+            <span class="avatar" aria-hidden="true">LP</span>
+            <div>
+              <strong>Luisa Pérez</strong>
+              <div class="candidate__data"><span><span class="t-data">4,6</span> de calificación</span><span><span class="t-data">18</span> jornadas</span><span class="chip chip--ok">Alturas</span></div>
+            </div>
+            <button class="btn btn--secondary btn--sm" type="button">Seleccionar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CIERRE Y PIE: una sola pantalla ========== -->
+  <footer class="screen closing band-night" id="empezar" aria-labelledby="empezar-title">
+    <div class="rmap rmap--faint" data-rmap aria-hidden="true">
+      <svg class="rmap__svg" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="rmap__grid">
+<line x1="62.8" y1="0" x2="62.8" y2="1000"/>
+<line x1="167.4" y1="0" x2="167.4" y2="1000"/>
+<line x1="272.1" y1="0" x2="272.1" y2="1000"/>
+<line x1="376.7" y1="0" x2="376.7" y2="1000"/>
+<line x1="481.4" y1="0" x2="481.4" y2="1000"/>
+<line x1="586.0" y1="0" x2="586.0" y2="1000"/>
+<line x1="690.7" y1="0" x2="690.7" y2="1000"/>
+<line x1="795.3" y1="0" x2="795.3" y2="1000"/>
+<line x1="900.0" y1="0" x2="900.0" y2="1000"/>
+<line x1="0" y1="966.1" x2="900" y2="966.1"/>
+<text x="8" y="960.1">1°N</text>
+<line x1="0" y1="881.4" x2="900" y2="881.4"/>
+<text x="8" y="875.4">2°N</text>
+<line x1="0" y1="796.6" x2="900" y2="796.6"/>
+<text x="8" y="790.6">3°N</text>
+<line x1="0" y1="711.9" x2="900" y2="711.9"/>
+<text x="8" y="705.9">4°N</text>
+<line x1="0" y1="627.1" x2="900" y2="627.1"/>
+<text x="8" y="621.1">5°N</text>
+<line x1="0" y1="542.4" x2="900" y2="542.4"/>
+<text x="8" y="536.4">6°N</text>
+<line x1="0" y1="457.6" x2="900" y2="457.6"/>
+<text x="8" y="451.6">7°N</text>
+<line x1="0" y1="372.9" x2="900" y2="372.9"/>
+<text x="8" y="366.9">8°N</text>
+<line x1="0" y1="288.1" x2="900" y2="288.1"/>
+<text x="8" y="282.1">9°N</text>
+<line x1="0" y1="203.4" x2="900" y2="203.4"/>
+<text x="8" y="197.4">10°N</text>
+<line x1="0" y1="118.6" x2="900" y2="118.6"/>
+<text x="8" y="112.6">11°N</text>
+<line x1="0" y1="33.9" x2="900" y2="33.9"/>
+<text x="8" y="27.9">12°N</text>
+</g>
+<g class="rmap__routes">
+<path id="c-bog-mde" class="rmap__route" style="--i:0" pathLength="1" data-name="Bogotá – Medellín" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"/>
+<path id="c-bog-clo" class="rmap__route" style="--i:1" pathLength="1" data-name="Bogotá – Cali" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"/>
+<path id="c-bog-bga" class="rmap__route" style="--i:2" pathLength="1" data-name="Bogotá – Bucaramanga" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"/>
+<path id="c-bga-cuc" class="rmap__route" style="--i:3" pathLength="1" data-name="Bucaramanga – Cúcuta" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"/>
+<path id="c-bga-baq" class="rmap__route" style="--i:4" pathLength="1" data-name="Bucaramanga – Barranquilla" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"/>
+<path id="c-mde-mtr" class="rmap__route" style="--i:5" pathLength="1" data-name="Medellín – Montería" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"/>
+<path id="c-mtr-ctg" class="rmap__route" style="--i:6" pathLength="1" data-name="Montería – Cartagena" d="M389.3 309.3 Q428.1 245.3 428.0 170.3"/>
+<path id="c-ctg-baq" class="rmap__route" style="--i:7" pathLength="1" data-name="Cartagena – Barranquilla" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"/>
+<path id="c-baq-smr" class="rmap__route" style="--i:8" pathLength="1" data-name="Barranquilla – Santa Marta" d="M502.3 122.0 Q537.0 119.0 565.1 98.3"/>
+<path id="c-mde-pei" class="rmap__route" style="--i:9" pathLength="1" data-name="Medellín – Pereira" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"/>
+<path id="c-pei-clo" class="rmap__route" style="--i:10" pathLength="1" data-name="Pereira – Cali" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"/>
+<path id="c-pei-bog" class="rmap__route" style="--i:11" pathLength="1" data-name="Pereira – Bogotá" d="M409.2 643.2 Q495.0 627.1 578.7 651.7"/>
+<path id="c-clo-pso" class="rmap__route" style="--i:12" pathLength="1" data-name="Cali – Pasto" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"/>
+<path id="c-bog-vvc" class="rmap__route" style="--i:13" pathLength="1" data-name="Bogotá – Villavicencio" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"/>
+<path id="c-mde-bga" class="rmap__route" style="--i:14" pathLength="1" data-name="Medellín – Bucaramanga" d="M421.7 521.2 Q560.3 520.2 678.1 447.5"/>
+</g>
+<g class="rmap__trails">
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q518.5 564.5 421.7 521.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="5.5s" begin="0s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q462.8 736.0 321.3 758.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6.5s" begin="1.2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q635.8 260.1 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="8s" begin="0.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q380.1 419.1 389.3 309.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5s" begin="2s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M428.0 170.3 Q459.4 137.3 502.3 122.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q657.0 563.5 678.1 447.5"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="6s" begin="2.6s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M409.2 643.2 Q349.1 688.5 321.3 758.5"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="4.4s" begin="1.8s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M321.3 758.5 Q255.5 842.4 242.8 948.3"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M578.7 651.7 Q607.5 670.3 624.8 700.0"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M421.7 521.2 Q430.1 583.7 409.2 643.2"><animate attributeName="stroke-dashoffset" values="-1.00;0" dur="4.2s" begin="3s" repeatCount="indefinite"/></path>
+<path class="rmap__trail" pathLength="1" stroke-dasharray="0.12 0.88" d="M678.1 447.5 Q702.2 407.2 742.0 382.2"><animate attributeName="stroke-dashoffset" values="0.12;-0.88" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></path>
+</g>
+<g class="rmap__pulses">
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite"><mpath href="#c-bog-mde"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6.5s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#c-bog-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="8s" begin="0.6s" repeatCount="indefinite"><mpath href="#c-bga-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#c-mde-mtr"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#c-ctg-baq"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#c-bog-bga"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#c-pei-clo"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#c-clo-pso"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#c-bog-vvc"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#c-mde-pei"/></animateMotion></circle>
+<circle class="rmap__pulse" r="4"><animateMotion dur="3.8s" begin="2.2s" repeatCount="indefinite"><mpath href="#c-bga-cuc"/></animateMotion></circle>
+</g>
+<g class="rmap__nodes">
+<g class="rmap__node rmap__node--hub"><circle cx="502.3" cy="122.0" r="7"/><text x="516.3" y="127.0" text-anchor="start">BAQ</text></g>
+<g class="rmap__node"><circle cx="428.0" cy="170.3" r="4.5"/><text x="414.0" y="175.3" text-anchor="end">CTG</text></g>
+<g class="rmap__node"><circle cx="565.1" cy="98.3" r="4.5"/><text x="579.1" y="103.3" text-anchor="start">SMR</text></g>
+<g class="rmap__node"><circle cx="389.3" cy="309.3" r="4.5"/><text x="375.3" y="314.3" text-anchor="end">MTR</text></g>
+<g class="rmap__node"><circle cx="742.0" cy="382.2" r="4.5"/><text x="756.0" y="387.2" text-anchor="start">CUC</text></g>
+<g class="rmap__node"><circle cx="678.1" cy="447.5" r="4.5"/><text x="692.1" y="452.5" text-anchor="start">BGA</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="421.7" cy="521.2" r="7"/><text x="435.7" y="526.2" text-anchor="start">MDE</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="578.7" cy="651.7" r="7"/><text x="592.7" y="656.7" text-anchor="start">BOG</text></g>
+<g class="rmap__node"><circle cx="409.2" cy="643.2" r="4.5"/><text x="395.2" y="648.2" text-anchor="end">PEI</text></g>
+<g class="rmap__node"><circle cx="624.8" cy="700.0" r="4.5"/><text x="638.8" y="705.0" text-anchor="start">VVC</text></g>
+<g class="rmap__node rmap__node--hub"><circle cx="321.3" cy="758.5" r="7"/><text x="307.3" y="763.5" text-anchor="end">CLO</text></g>
+<g class="rmap__node"><circle cx="242.8" cy="948.3" r="4.5"/><text x="228.8" y="953.3" text-anchor="end">PSO</text></g>
+</g></svg>
+    </div>
+    <div class="wrap closing__main">
+      <div class="screen__head">
+        <h2 id="empezar-title">Cuentas para trabajadores y empresas</h2>
+        <p>Elige cómo vas a usar Smart Logistics. Con la misma cuenta puedes pasar de modo trabajador a modo empresa.</p>
+      </div>
+      <div class="accounts">
+        <section class="account glass" data-refract aria-labelledby="cuenta-trabajador">
+          <h3 id="cuenta-trabajador">Cuenta de trabajador</h3>
+          <p>Busca jornadas en tu ciudad, postúlate y guarda cada calificación en tu historial.</p>
+          <div class="account__actions">
+            <a class="btn btn--primary" href="auth/registro-trabajador.html">Crear cuenta de trabajador</a>
+            <a class="btn btn--glass" href="auth/login-trabajador.html">Iniciar sesión</a>
+          </div>
+        </section>
+        <section class="account glass" data-refract aria-labelledby="cuenta-empresa">
+          <h3 id="cuenta-empresa">Cuenta de empresa</h3>
+          <p>Publica convocatorias, compara postulantes y califica cada jornada. Revisamos tus documentos antes de la primera publicación.</p>
+          <div class="account__actions">
+            <a class="btn btn--primary" href="auth/registro-empresa.html">Registrar mi empresa</a>
+            <a class="btn btn--glass" href="auth/login-empresa.html">Iniciar sesión</a>
+          </div>
+          <p class="account__extra">Si tu empresa ya está registrada, <a href="auth/registro-coordinador.html">únete como coordinador</a>.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="site-footer">
+        <a class="brand" href="index.html" aria-label="Smart Logistics, ir al inicio">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg></span>
+          <span class="brand__name">Smart Logistics</span>
+        </a>
+        <nav aria-label="Enlaces del pie">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#trabajadores">Para trabajadores</a>
+          <a href="#empresas">Para empresas</a>
+        </nav>
+        <p>© 2026 Smart Logistics</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Distorsión del vidrio líquido (la usa .glass--refract) -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="52" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
 </body>
 </html>
