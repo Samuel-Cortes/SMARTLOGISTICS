@@ -375,8 +375,8 @@ SMARTLOGISTICS/
   - Botones de solo ícono con `aria-label`; íconos decorativos ocultos con `aria-hidden`.
   - **Widget de accesibilidad** (botón ♿ en la esquina inferior derecha de todas las páginas): tamaño del texto, alto contraste, escala de grises, resaltar enlaces, más espaciado y detener animaciones. Las preferencias se recuerdan al cambiar de página.
 - **Validaciones del documento:** registro (RF-02: correo válido, contraseña de 8 caracteres y confirmación), fotografía (RF-03: JPG/PNG, máximo 5 MB, mínimo 400×400 px), convocatoria (RF-13: campos obligatorios y fecha no anterior a hoy), plazas disponibles al seleccionar (RF-20) y calificación única por trabajador (RF-23).
-- **Variables de diseño:** los colores, radios y sombras de Figma están definidos como propiedades personalizadas de CSS en `css/base.css`.
-- **Sin frameworks:** HTML, CSS y JavaScript puros. Las únicas fuentes externas son la tipografía Inter de Google Fonts y la librería `supabase-js` (versión fija 2.45.4, desde jsDelivr).
+- **Sistema de diseño «Tablero de despacho»:** los colores, tipografías, espacios, radios, sombras y curvas de movimiento son propiedades personalizadas de CSS en `css/ds/tokens.css`. `css/ds/` reúne la base, los componentes, el vidrio líquido, el mapa de rutas y los widgets; `css/panel.css` es la hoja común de los paneles. Las reglas de diseño están en `DESIGN.md`.
+- **Sin frameworks:** HTML, CSS y JavaScript puros. Las únicas fuentes externas son las tipografías Archivo e IBM Plex Mono de Google Fonts y la librería `supabase-js` (versión fija 2.45.4, desde jsDelivr).
 - **Seguridad:** la clave publicable de Supabase está en `js/supabase.js` porque está pensada para el navegador. Los datos los protegen las políticas RLS: sin sesión no se lee nada; cada trabajador ve solo sus postulaciones; cada empresa, solo las de sus convocatorias; los comentarios de las calificaciones no son públicos (RNF-12).
 
 ### Tecnologías
@@ -404,7 +404,7 @@ SMARTLOGISTICS/
 ### Requisitos
 
 - Un navegador moderno (Chrome, Edge, Firefox o Safari).
-- Conexión a internet para cargar la tipografía Inter.
+- Conexión a internet para cargar las tipografías Archivo e IBM Plex Mono.
 - *Opcional:* Node.js o Python para levantar un servidor local.
 
 ### Ejecutar en local

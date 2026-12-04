@@ -285,7 +285,7 @@ const SL = (() => {
         nombre.textContent = contexto.empresa.razon_social;
         // Con varios coordinadores importa saber quién tiene la sesión abierta
         detalle.textContent = [nombreCompleto(contexto.perfil), contexto.coordinador.rol === "TITULAR" ? "Titular" : contexto.coordinador.cargo]
-          .filter(Boolean).join(" · ");
+          .filter(Boolean).join(", ");
       } else {
         nombre.textContent = nombreCompleto(contexto.perfil);
         detalle.textContent = contexto.trabajador.cargo;
