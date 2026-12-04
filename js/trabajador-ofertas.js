@@ -26,7 +26,7 @@ let misCertificaciones = [];
 const byId = (id) => offers.find((offer) => String(offer.id) === String(id));
 
 // ---------- Certificaciones exigidas ----------
-const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "🎓", orden: 0 };
+const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "", orden: 0 };
 const certsExigidas = (offer) => (offer.convocatoria_certificacion || []).map((item) => item.tipo)
   .sort((a, b) => tipoCert(a).orden - tipoCert(b).orden);
 
@@ -44,7 +44,7 @@ function renderCards() {
     const exigidas = certsExigidas(offer);
     const faltan = certsFaltantes(offer).length > 0;
     const certPill = exigidas.length
-      ? `<span class="cert-required-pill${faltan ? " cert-required-pill--missing" : ""}" title="${SL.escapeHTML(exigidas.map((codigo) => tipoCert(codigo).nombre).join(", "))}">🎓 ${faltan ? "Exige certificación que no tienes" : "Exige certificación · la tienes"}</span>`
+      ? `<span class="cert-required-pill${faltan ? " cert-required-pill--missing" : ""}" title="${SL.escapeHTML(exigidas.map((codigo) => tipoCert(codigo).nombre).join(", "))}">${faltan ? "Exige una certificación que no tienes" : "Exige certificación y la tienes"}</span>`
       : "";
     return `
       <article class="offer-card listing-card" data-id="${offer.id}" data-category="${cat.filtro}" data-date="${offer.fecha}" data-pay="${offer.remuneracion}">
@@ -54,14 +54,14 @@ function renderCards() {
             <h2>${SL.escapeHTML(offer.titulo)}</h2>
             <span class="offer-tag offer-tag--${cat.color}">${cat.label}</span>
           </div>
-          <p class="offer-card__company">${SL.escapeHTML(company.razon_social)}${company.verificada ? ' <span class="verified">✓ Verificada</span>' : ""} <span class="offer-rating">★ ${SL.calificacion(company.valoracion)}</span></p>
+          <p class="offer-card__company">${SL.escapeHTML(company.razon_social)}${company.verificada ? ' <span class="verified">Verificada</span>' : ""} <span class="offer-rating">${SL.calificacion(company.valoracion)}</span></p>
           <div class="offer-card__meta">
-            <span>📍 ${SL.escapeHTML(offer.ubicacion)}</span><span>🗓️ ${SL.fecha(offer.fecha)}</span><span>◷ ${SL.horario(offer)}</span>
+            <span class="meta-item meta-item--lugar">${SL.escapeHTML(offer.ubicacion)}</span><span class="meta-item meta-item--fecha">${SL.fecha(offer.fecha)}</span><span class="meta-item meta-item--hora">${SL.horario(offer)}</span>
           </div>
           <div class="listing-card__pay-row">
             <strong class="offer-card__pay">${SL.dinero(offer.remuneracion)} COP</strong><span class="places-pill">${offer.plazas_disponibles}/${offer.plazas_totales} plazas</span>${certPill}
           </div>
-          <a class="offer-detail-link" href="#oferta-${offer.id}">${appliedIds.has(offer.id) ? "Ya postulaste · Ver detalle" : "Ver detalle"} <span aria-hidden="true">→</span></a>
+          <a class="offer-detail-link" href="#oferta-${offer.id}">${appliedIds.has(offer.id) ? "Ver detalle (ya postulaste)" : "Ver detalle"}</a>
         </div>
       </article>`;
   }).join("");
@@ -99,7 +99,7 @@ function fillDetail(offer) {
   const rating = SL.calificacion(company.valoracion);
   const text = (id, value) => { document.querySelector(id).textContent = value; };
 
-  text("#detail-icon", cat.icon);
+  document.querySelector("#detail-icon").innerHTML = cat.icon;
   text("#job-title", offer.titulo);
   const tag = document.querySelector("#detail-tag");
   tag.textContent = cat.label;
@@ -109,12 +109,12 @@ function fillDetail(offer) {
   document.querySelector("#detail-rating-row").setAttribute("aria-label", `Calificación de empresa: ${rating} de 5`);
   text("#detail-rating", rating);
 
-  text("#fact-pay", `💰 ${SL.dinero(offer.remuneracion)} COP`);
-  text("#fact-location", `📍 ${offer.ubicacion}`);
-  text("#fact-date", `🗓️ ${SL.fecha(offer.fecha)}`);
-  text("#fact-hours", `⏱️ ${SL.horario(offer)}`);
-  text("#fact-total", `👥 ${offer.plazas_totales} trabajadores`);
-  text("#fact-available", `✅ ${offer.plazas_disponibles} disponibles`);
+  text("#fact-pay", `${SL.dinero(offer.remuneracion)} COP`);
+  text("#fact-location", offer.ubicacion);
+  text("#fact-date", SL.fecha(offer.fecha));
+  text("#fact-hours", SL.horario(offer));
+  text("#fact-total", `${offer.plazas_totales} trabajadores`);
+  text("#fact-available", `${offer.plazas_disponibles} disponibles`);
 
   text("#detail-description", offer.descripcion);
   const requirements = SL.ordenar(offer.requisito);
@@ -129,17 +129,17 @@ function fillDetail(offer) {
   document.querySelector("#detail-certs-list").innerHTML = exigidas.map((codigo) => {
     const tipo = tipoCert(codigo);
     const falta = faltantes.includes(codigo);
-    return `<li><span aria-hidden="true">${tipo.icono}</span> ${SL.escapeHTML(tipo.nombre)}
-      <span class="required-certs__status required-certs__status--${falta ? "missing" : "ok"}">${falta ? "Te falta" : "✓ La tienes"}</span></li>`;
+    return `<li>${SL.icono("award")} ${SL.escapeHTML(tipo.nombre)}
+      <span class="required-certs__status required-certs__status--${falta ? "missing" : "ok"}">${falta ? "Te falta" : "La tienes"}</span></li>`;
   }).join("");
 
   text("#panel-company", company.razon_social);
   text("#panel-rating", rating);
   document.querySelector("#panel-verified").hidden = !company.verificada;
-  text("#panel-candidates", `${offer.candidatos} ${offer.candidatos === 1 ? "candidato postulado" : "candidatos postulados"} · ${offer.plazas_disponibles} plazas disponibles`);
+  text("#panel-candidates", `${offer.candidatos} ${offer.candidatos === 1 ? "candidato postulado" : "candidatos postulados"} para ${offer.plazas_disponibles} ${offer.plazas_disponibles === 1 ? "plaza disponible" : "plazas disponibles"}`);
 
   text("#bar-pay", `${SL.dinero(offer.remuneracion)} COP`);
-  text("#bar-when", `${SL.fecha(offer.fecha)} · ${SL.horario(offer)}`);
+  text("#bar-when", `${SL.fecha(offer.fecha)}, ${SL.horario(offer)}`);
   updateApplyButton(offer);
 }
 

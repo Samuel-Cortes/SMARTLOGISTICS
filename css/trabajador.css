@@ -1,0 +1,1093 @@
+/* =========================================================
+   Smart Logistics — Contenido de los paneles del trabajador
+   (sistema «Tablero de despacho»)
+   A. Piezas compartidas: encabezados, listas de ofertas, etiquetas,
+      datos con ícono, botones y diálogos.
+   B. Inicio: tablero navy con el mapa de rutas y lectura de indicadores.
+   Las páginas de ofertas, postulaciones, historial y perfil suman su
+   propia hoja (css/trabajador-*.css).
+   Layout: únicamente Flexbox y CSS Grid.
+   ========================================================= */
+
+.worker-dashboard {
+  --m-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  --m-cal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
+  --m-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+  --m-cash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='12' x='2' y='6' rx='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M6 12h.01M18 12h.01'/%3E%3C/svg%3E");
+  --m-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+  --m-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  --m-shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  --m-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/%3E%3Cpath d='M22 10v6'/%3E%3Cpath d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/%3E%3C/svg%3E");
+  --m-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  --m-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --m-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E");
+  --m-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  --m-award: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526'/%3E%3Ccircle cx='12' cy='8' r='6'/%3E%3C/svg%3E");
+  --m-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+  --m-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+  --m-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='20' x='5' y='2' rx='2' ry='2'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E");
+  --m-brief: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3Crect width='20' height='14' x='2' y='6' rx='2'/%3E%3C/svg%3E");
+  --m-camera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z'/%3E%3Ccircle cx='12' cy='13' r='3'/%3E%3C/svg%3E");
+}
+
+.worker-dashboard [hidden] {
+  display: none !important;
+}
+
+/* ícono dibujado con máscara: el color lo pone currentColor */
+.worker-dashboard .mask-icon,
+.meta-item::before,
+.verified::before,
+.offer-rating::before,
+.cert-required-pill::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--m, var(--m-pin)) center / contain no-repeat;
+  mask: var(--m, var(--m-pin)) center / contain no-repeat;
+}
+
+/* =========================================================
+   A. Piezas compartidas
+   ========================================================= */
+
+/* ---------- Encabezado de página ---------- */
+.offers-header,
+.applications-header,
+.history-header,
+.profile-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+  padding-bottom: var(--sp-5);
+  border-bottom: 2px solid var(--text);
+}
+
+.offers-header h1,
+.applications-header h1,
+.history-header h1,
+.profile-page-header h1,
+.job-detail__heading h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.25rem, 1.55rem + 2.4vw, 3.5rem);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.offers-header p,
+.applications-header p,
+.history-header p,
+.profile-page-header p {
+  margin: 0;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title,
+.history-panel h2,
+.job-panel h2,
+.profile-panel h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-heading);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.section-heading,
+.profile-panel__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+/* enlace de texto: subrayado naranja, sin flechas */
+.section-heading a,
+.profile-panel__heading a,
+.job-detail__back,
+.required-certs__note a,
+.worker-dashboard .sl-empty a {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .section-heading a:hover,
+  .profile-panel__heading a:hover,
+  .job-detail__back:hover,
+  .required-certs__note a:hover,
+  .worker-dashboard .sl-empty a:hover {
+    text-decoration-color: var(--text);
+  }
+}
+
+/* ---------- Lista de ofertas: un solo panel con filas ---------- */
+.offer-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+.offer-list > .sl-empty {
+  margin: 0;
+  padding: var(--sp-8) var(--sp-6);
+  box-shadow: none;
+}
+
+.offer-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--sp-2) var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.offer-card + .offer-card {
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .offer-card:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+}
+
+a.offer-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* placa de la categoría */
+.offer-card__icon,
+.job-detail__icon,
+.company-panel__icon,
+.recent-job__icon,
+.history-job__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-2);
+  background: var(--night);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-1);
+}
+
+.offer-card__icon .icon,
+.job-detail__icon .icon,
+.company-panel__icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.offer-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.offer-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.offer-card__title-row h2,
+.offer-card__title-row h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 750;
+  font-variation-settings: "wdth" 90;
+  line-height: 1.2;
+}
+
+.offer-card__company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.offer-card__meta,
+.application-card__meta,
+.assignment-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-card__pay {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-card__availability,
+.places-pill {
+  align-self: center;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--neu-inset);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Dato con ícono (lugar, fecha, hora, pago) ---------- */
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-item::before {
+  color: var(--text-3);
+}
+
+.meta-item--lugar { --m: var(--m-pin); }
+.meta-item--fecha { --m: var(--m-cal); }
+.meta-item--hora { --m: var(--m-clock); }
+.meta-item--pago { --m: var(--m-cash); }
+
+/* ---------- Etiqueta de categoría ---------- */
+.offer-tag,
+.history-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--r-1);
+  background: var(--ink-100);
+  color: var(--ink-700);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.offer-tag--blue,
+.history-category--blue { background: var(--info-bg); color: var(--info); }
+.offer-tag--green,
+.history-category--green { background: var(--ok-bg); color: var(--ok); }
+.offer-tag--orange,
+.history-category--orange { background: #fbe0cc; color: var(--accent-text); }
+.offer-tag--purple,
+.history-category--purple { background: var(--ink-100); color: var(--ink-700); }
+
+/* ---------- Empresa verificada y calificación ---------- */
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ok);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.verified::before {
+  --m: var(--m-shield);
+}
+
+.offer-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  font-weight: 600;
+}
+
+.offer-rating::before {
+  --m: var(--m-star);
+  color: var(--accent);
+}
+
+.star-icon {
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+  fill: currentColor !important;
+  stroke: currentColor;
+}
+
+/* ---------- Botones ---------- */
+.apply-bar__button,
+.application-dialog__button,
+.cancel-application-dialog__button,
+.assignment-button,
+.assignment-details-dialog__done,
+.profile-editor__button,
+.skills-editor__button,
+.skills-editor__add-button,
+.profile-edit-button,
+.profile-inline-edit,
+.reputation-details-button,
+.application-details-button,
+.application-cancel-button,
+.cert-item__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--neu-raised-sm);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.apply-bar__button:active,
+.application-dialog__button:active,
+.cancel-application-dialog__button:active,
+.assignment-button:active,
+.assignment-details-dialog__done:active,
+.profile-editor__button:active,
+.skills-editor__button:active,
+.skills-editor__add-button:active,
+.profile-edit-button:active,
+.profile-inline-edit:active,
+.reputation-details-button:active,
+.application-details-button:active,
+.application-cancel-button:active,
+.cert-item__actions button:active {
+  transform: scale(0.97);
+  box-shadow: var(--neu-pressed);
+}
+
+.apply-bar__button:disabled,
+.application-dialog__button:disabled,
+.cancel-application-dialog__button:disabled,
+.assignment-button:disabled,
+.profile-editor__button:disabled,
+.skills-editor__button:disabled,
+.skills-editor__add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* principal: naranja con texto tinta */
+.apply-bar__button,
+.application-dialog__button--primary,
+.assignment-button--accept,
+.profile-editor__button--save,
+.skills-editor__button--save,
+.skills-editor__add-button {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, var(--shadow-2);
+}
+
+/* peligro */
+.cancel-application-dialog__button--danger,
+.assignment-button--reject {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: var(--shadow-1);
+}
+
+/* secundario: contorno */
+.application-dialog__button--secondary,
+.cancel-application-dialog__button--secondary,
+.profile-editor__button--cancel,
+.skills-editor__button--cancel,
+.assignment-details-dialog__done {
+  border-color: var(--line-strong);
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apply-bar__button:not(:disabled):hover,
+  .application-dialog__button--primary:hover,
+  .assignment-button--accept:not(:disabled):hover,
+  .profile-editor__button--save:hover,
+  .skills-editor__button--save:hover,
+  .skills-editor__add-button:hover {
+    background: var(--accent-hover);
+  }
+
+  .cancel-application-dialog__button--danger:not(:disabled):hover,
+  .assignment-button--reject:not(:disabled):hover {
+    background: #8f1c13;
+  }
+
+  .application-dialog__button--secondary:hover,
+  .cancel-application-dialog__button--secondary:hover,
+  .profile-editor__button--cancel:hover,
+  .skills-editor__button--cancel:hover,
+  .assignment-details-dialog__done:hover {
+    border-color: var(--text);
+  }
+
+  .profile-edit-button:hover,
+  .profile-inline-edit:hover,
+  .reputation-details-button:hover,
+  .application-details-button:hover,
+  .cert-item__actions button:hover {
+    background: var(--surface-bright);
+  }
+}
+
+.apply-bar__button:focus-visible,
+.application-dialog__button:focus-visible,
+.cancel-application-dialog__button:focus-visible,
+.assignment-button:focus-visible,
+.assignment-details-dialog__done:focus-visible,
+.profile-editor__button:focus-visible,
+.skills-editor__button:focus-visible,
+.skills-editor__add-button:focus-visible,
+.profile-edit-button:focus-visible,
+.profile-inline-edit:focus-visible,
+.reputation-details-button:focus-visible,
+.application-details-button:focus-visible,
+.application-cancel-button:focus-visible,
+.cert-item__actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Diálogos ---------- */
+.application-dialog,
+.cancel-application-dialog,
+.assignment-details-dialog,
+.application-summary-dialog,
+.profile-editor-dialog,
+.skills-editor-dialog,
+.reputation-details-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--r-3);
+  background: var(--surface-bright);
+  color: var(--text);
+  box-shadow: var(--shadow-3);
+  overscroll-behavior: contain;
+}
+
+.application-dialog::backdrop,
+.cancel-application-dialog::backdrop,
+.assignment-details-dialog::backdrop,
+.application-summary-dialog::backdrop,
+.profile-editor-dialog::backdrop,
+.skills-editor-dialog::backdrop,
+.reputation-details-dialog::backdrop {
+  background: rgba(14, 26, 43, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.application-dialog[open],
+.cancel-application-dialog[open],
+.assignment-details-dialog[open],
+.application-summary-dialog[open],
+.profile-editor-dialog[open],
+.skills-editor-dialog[open],
+.reputation-details-dialog[open] {
+  animation: sl-dialog-in var(--dur-base) var(--ease-out);
+}
+
+.application-dialog h2,
+.cancel-application-dialog h2,
+.assignment-details-dialog h2,
+.application-summary-dialog h2,
+.profile-editor-dialog h2,
+.skills-editor-dialog h2,
+.reputation-details-dialog h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-heading);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* el × del marcado se oculta y se dibuja el ícono */
+.assignment-details-dialog__close,
+.profile-editor__close,
+.skills-editor__close,
+.reputation-details__close,
+.skills-editor__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-2);
+  background: none;
+  color: var(--text-2);
+  font-size: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.assignment-details-dialog__close::before,
+.profile-editor__close::before,
+.skills-editor__close::before,
+.reputation-details__close::before,
+.skills-editor__remove::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--m-x) center / contain no-repeat;
+  mask: var(--m-x) center / contain no-repeat;
+}
+
+.assignment-details-dialog__close:active,
+.profile-editor__close:active,
+.skills-editor__close:active,
+.reputation-details__close:active,
+.skills-editor__remove:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .assignment-details-dialog__close:hover,
+  .profile-editor__close:hover,
+  .skills-editor__close:hover,
+  .reputation-details__close:hover {
+    background: var(--concrete-100);
+    color: var(--text);
+  }
+}
+
+/* placa redonda del encabezado de un diálogo */
+.application-dialog__icon,
+.cancel-application-dialog__icon,
+.assignment-details-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.application-dialog__icon .icon,
+.cancel-application-dialog__icon .icon,
+.assignment-details-dialog__icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* lista de datos en un diálogo: etiqueta a la izquierda, valor a la derecha */
+.application-dialog__details,
+.assignment-details-dialog__facts,
+.application-summary-dialog__facts {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-2);
+  background: var(--bg);
+  box-shadow: var(--neu-inset);
+}
+
+.application-dialog__details p,
+.assignment-details-dialog__facts p,
+.application-summary-dialog__facts p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: var(--sp-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.application-dialog__details p + p,
+.assignment-details-dialog__facts p + p,
+.application-summary-dialog__facts p + p {
+  border-top: 1px solid var(--line);
+}
+
+.application-dialog__details strong,
+.assignment-details-dialog__facts strong,
+.application-summary-dialog__facts strong {
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* ---------- Campos (perfil y rechazo de asignación) ---------- */
+.profile-editor input,
+.profile-editor select,
+.skills-editor input,
+.reject-reason {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  border-radius: var(--r-2);
+  background: var(--bg);
+  box-shadow: var(--neu-inset);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.reject-reason {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.profile-editor input:focus-visible,
+.profile-editor select:focus-visible,
+.skills-editor input:focus-visible,
+.reject-reason:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.profile-editor input::placeholder,
+.skills-editor input::placeholder,
+.reject-reason::placeholder {
+  color: var(--text-3);
+}
+
+/* =========================================================
+   B. Inicio
+   ========================================================= */
+
+/* tablero navy: saludo, nombre y calificación sobre el mapa */
+.board {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  overflow: hidden;
+  padding: clamp(24px, 3.6vw, 48px);
+  border-radius: var(--r-3);
+  background: var(--night);
+  color: var(--night-text);
+  box-shadow: var(--shadow-2);
+}
+
+.board__map {
+  position: absolute;
+  top: -18%;
+  right: -8%;
+  z-index: -1;
+  width: min(760px, 78%);
+  pointer-events: none;
+}
+
+.board__map .rmap__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.board__pause {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--night-line);
+  border-radius: 50%;
+  background: rgba(14, 26, 43, 0.55);
+  color: var(--night-text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.board__pause .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.board__pause:active {
+  transform: scale(0.94);
+}
+
+.board__pause:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .board__pause:hover {
+    background: var(--night-3);
+    color: #fff;
+  }
+}
+
+.welcome-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-6);
+}
+
+.welcome-card__eyebrow {
+  margin: 0 0 var(--sp-2);
+  color: var(--night-text-2);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+
+.welcome-card h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.welcome-card h1 .sl-valor {
+  font-weight: inherit;
+}
+
+.welcome-card__meta {
+  margin: var(--sp-3) 0 0;
+  color: var(--night-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+}
+
+.welcome-card__meta:empty {
+  display: none;
+}
+
+/* la calificación global, en vidrio sobre las rutas */
+.welcome-card__rating {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 200px;
+  padding: var(--sp-5) var(--sp-6);
+}
+
+.welcome-card__rating strong {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome-card__rating .star-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.welcome-card__rating span:not([aria-hidden]) {
+  color: var(--night-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+}
+
+/* años y empresas, como lectura del tablero; el resto ya está arriba o abajo */
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-8);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--night-line);
+}
+
+.profile-stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.profile-stats > div:nth-child(n + 3) {
+  display: none;
+}
+
+.profile-stats strong {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-stats span {
+  color: var(--night-text-2);
+  font-size: var(--fs-small);
+}
+
+/* lectura de indicadores: un solo panel dividido, cifras grandes */
+.metric-grid,
+.history-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+.metric-card,
+.history-metric {
+  display: flex;
+  padding: var(--sp-6);
+}
+
+.metric-card + .metric-card,
+.history-metric + .history-metric {
+  border-left: 1px solid var(--line);
+}
+
+.metric-card > div,
+.history-metric > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-2);
+}
+
+.metric-card p,
+.history-metric p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.metric-card strong,
+.history-metric strong {
+  color: var(--text);
+  font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-metric strong .sl-valor {
+  font-weight: inherit;
+}
+
+.metric-card__icon,
+.history-metric__icon,
+.history-metric strong > span[aria-hidden] {
+  display: none;
+}
+
+/* accesos: una fila de botones en relieve */
+.quick-access,
+.recommended {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.quick-access__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.quick-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-5) var(--sp-2) var(--sp-4);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  box-shadow: var(--neu-raised-sm);
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition:
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.quick-card .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-text);
+}
+
+.quick-card strong {
+  font-weight: 700;
+  font-variation-settings: "wdth" 90;
+}
+
+.quick-card:active {
+  transform: scale(0.97);
+  box-shadow: var(--neu-pressed);
+}
+
+.quick-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick-card:hover {
+    background: var(--surface-bright);
+  }
+}
+
+/* ---------- Respuesta en pantallas pequeñas ---------- */
+@media (max-width: 1100px) {
+  .metric-grid,
+  .history-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-card:nth-child(3),
+  .history-metric:nth-child(3) {
+    border-left: 0;
+  }
+
+  .metric-card:nth-child(n + 3),
+  .history-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 720px) {
+  .welcome-card {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-card__rating {
+    justify-self: start;
+  }
+
+  .board__map {
+    top: -6%;
+    width: 120%;
+    opacity: 0.7;
+  }
+
+  .offer-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+
+  .offer-card__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .offer-card__availability {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .metric-card,
+  .history-metric {
+    padding: var(--sp-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-card,
+  .quick-card,
+  .board__pause {
+    transition: none;
+  }
+
+  .application-dialog[open],
+  .cancel-application-dialog[open],
+  .assignment-details-dialog[open],
+  .application-summary-dialog[open],
+  .profile-editor-dialog[open],
+  .skills-editor-dialog[open],
+  .reputation-details-dialog[open] {
+    animation: none;
+  }
+}

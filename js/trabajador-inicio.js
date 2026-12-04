@@ -14,7 +14,7 @@
   SL.llenarCampos({
     ...valores,
     nombre: perfil.nombres,
-    meta: [trabajador.cargo, trabajador.ubicacion].filter(Boolean).join(" · ")
+    meta: [trabajador.cargo, trabajador.ubicacion].filter(Boolean).join(", ")
   });
 
   const lista = document.querySelector("#recommended-list");
@@ -50,13 +50,13 @@
               <h3>${SL.escapeHTML(oferta.titulo)}</h3>
               <span class="offer-tag offer-tag--${cat.color}">${cat.label}</span>
             </div>
-            <p class="offer-card__company">${SL.escapeHTML(oferta.empresa.razon_social)}${oferta.empresa.verificada ? ' <span class="verified">✓ Verificada</span>' : ""}</p>
+            <p class="offer-card__company">${SL.escapeHTML(oferta.empresa.razon_social)}${oferta.empresa.verificada ? ' <span class="verified">Verificada</span>' : ""}</p>
             <div class="offer-card__meta">
-              <span>📍 ${SL.escapeHTML(oferta.ubicacion)}</span><span>🗓️ ${SL.fecha(oferta.fecha)}</span><span>◷ ${SL.horario(oferta)}</span>
+              <span class="meta-item meta-item--lugar">${SL.escapeHTML(oferta.ubicacion)}</span><span class="meta-item meta-item--fecha">${SL.fecha(oferta.fecha)}</span><span class="meta-item meta-item--hora">${SL.horario(oferta)}</span>
             </div>
             <strong class="offer-card__pay">${SL.dinero(oferta.remuneracion)} COP</strong>
           </div>
-          <span class="offer-card__availability">${oferta.plazas_disponibles} plazas disp.</span>
+          <span class="offer-card__availability">${oferta.plazas_disponibles} ${oferta.plazas_disponibles === 1 ? "plaza" : "plazas"}</span>
         </a>`;
     }).join("");
   } catch (error) {

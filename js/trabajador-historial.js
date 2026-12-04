@@ -27,7 +27,7 @@
           <td>${SL.fecha(job.fecha)}</td>
           <td><span class="history-category history-category--${cat.color}">${cat.label}</span></td>
           <td class="history-pay">${job.remuneracion ? SL.dinero(job.remuneracion) : "—"}</td>
-          <td><span class="history-rating" aria-label="${rating} de 5 estrellas">★★★★★ <span>${rating}</span></span></td>
+          <td><span class="history-rating" aria-label="${rating} de 5 estrellas">${SL.icono("star", "star-icon")} <span>${rating}</span></span></td>
         </tr>`;
     }).join("");
   } catch (error) {

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/trabajador.css">
   <link rel="stylesheet" href="../css/trabajador-ofertas.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -103,9 +104,9 @@
               <h1 id="job-title" tabindex="-1"></h1>
               <span class="offer-tag" id="detail-tag"></span>
             </div>
-            <p class="job-detail__company"><span id="detail-company"></span> <span class="verified" id="detail-verified">✓ Empresa verificada</span></p>
+            <p class="job-detail__company"><span id="detail-company"></span> <span class="verified" id="detail-verified">Empresa verificada</span></p>
             <p class="job-detail__rating" id="detail-rating-row">
-              <span aria-hidden="true">★★★★★</span> <span id="detail-rating"></span> <span class="job-detail__rating-label">calificación empresa</span>
+              <svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <span id="detail-rating"></span> <span class="job-detail__rating-label">calificación empresa</span>
             </p>
           </div>
         </header>
@@ -128,7 +129,7 @@
           <h2 id="requirements-title">Requisitos</h2>
           <ul class="requirements-list" id="detail-requirements"></ul>
           <div class="required-certs" id="detail-certs" hidden>
-            <h3>🎓 Certificaciones exigidas</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-graduation-cap"/></svg>Certificaciones exigidas</h3>
             <ul class="required-certs__list" id="detail-certs-list"></ul>
             <p class="required-certs__note" id="detail-certs-note" hidden>Te falta al menos una certificación vigente para la fecha del servicio. <a href="perfil.html">Agrégala en Mi perfil</a> para poder postularte.</p>
           </div>
@@ -137,11 +138,11 @@
         <section class="job-panel company-panel" aria-labelledby="company-title">
           <h2 id="company-title">Sobre la empresa</h2>
           <div class="company-panel__identity">
-            <span class="company-panel__icon" aria-hidden="true">🏢</span>
+            <span class="company-panel__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></span>
             <div>
               <p id="panel-company"></p>
-              <span class="company-panel__rating"><span aria-hidden="true">★★★★★</span> <span id="panel-rating"></span></span>
-              <span class="verified" id="panel-verified">✓ Verificada</span>
+              <span class="company-panel__rating"><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <span id="panel-rating"></span></span>
+              <span class="verified" id="panel-verified">Verificada</span>
             </div>
           </div>
           <p class="company-panel__candidates" id="panel-candidates"></p>
@@ -154,14 +155,14 @@
           </div>
           <button class="btn btn--primary apply-bar__button" type="button" id="apply-button">Postularme</button>
         </footer>
-        <a class="job-detail__back" href="#listado-ofertas">← Volver a ofertas</a>
+        <a class="job-detail__back" href="#listado-ofertas">Volver a todas las ofertas</a>
       </section>
     </main>
   </div>
 
   <dialog class="application-dialog" id="application-dialog" aria-labelledby="application-dialog-title">
     <div class="application-dialog__content" id="application-confirmation">
-      <span class="application-dialog__icon" aria-hidden="true">📋</span>
+      <span class="application-dialog__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clipboard-list"/></svg></span>
       <p class="application-dialog__eyebrow">Confirmación de postulación</p>
       <h2 id="application-dialog-title">¿Quieres postularte a esta oferta?</h2>
       <p class="application-dialog__offer-title" id="application-offer-title"></p>
@@ -174,9 +175,9 @@
       </div>
     </div>
     <div class="application-dialog__content" id="application-success" hidden>
-      <span class="application-dialog__icon application-dialog__icon--success" aria-hidden="true">✓</span>
+      <span class="application-dialog__icon application-dialog__icon--success" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg></span>
       <p class="application-dialog__eyebrow">Postulación enviada</p>
-      <h2>¡Listo! Tu postulación está en revisión</h2>
+      <h2>Tu postulación está en revisión</h2>
       <p class="application-dialog__success-copy">La empresa revisará tu perfil. Puedes consultar el estado desde Mis postulaciones.</p>
       <a class="application-dialog__button application-dialog__button--primary" href="postulaciones.html">Ver mis postulaciones</a>
       <button class="application-dialog__text-button" type="button" data-close-dialog>Seguir explorando ofertas</button>

@@ -28,28 +28,28 @@ function viewStatus(application) {
   const direct = application.origen === "ASIGNACION_DIRECTA";
   if (application.estado === "SELECCIONADO") {
     return {
-      key: "selected", icon: "🎉", label: "● Seleccionado",
+      key: "selected", icon: "circle-check", label: "Seleccionado",
       note: direct ? "¡Aceptaste esta asignación directa! Ya estás confirmado." : "¡Felicitaciones! Has sido seleccionado para este trabajo."
     };
   }
   if (application.estado === "REVOCADA") {
     const offer = application.convocatoria;
     return {
-      key: "rejected", icon: "⛔", label: "● Revocada",
+      key: "rejected", icon: "ban", label: "Revocada",
       note: SL.textoRevocacion(offer, offer.empresa && offer.empresa.razon_social)
     };
   }
   if (application.estado === "NO_SELECCIONADO") {
     const rejectedByMe = application.respuesta_trabajador === "RECHAZADA";
     return {
-      key: "rejected", icon: "✖",
-      label: rejectedByMe ? "● Rechazado" : "● No seleccionado",
+      key: "rejected", icon: "circle-x",
+      label: rejectedByMe ? "Rechazado" : "No seleccionado",
       note: rejectedByMe
         ? `Rechazaste esta asignación directa${application.motivo_rechazo ? `: ${application.motivo_rechazo}` : "."}`
         : "No fuiste seleccionado en esta oportunidad. ¡Sigue intentando!"
     };
   }
-  return { key: "review", icon: "⌛", label: "En revisión", note: "Tu candidatura está siendo evaluada por la empresa." };
+  return { key: "review", icon: "clock", label: "En revisión", note: "Tu candidatura está siendo evaluada por la empresa." };
 }
 
 function textElement(tagName, className, text) {
@@ -67,7 +67,8 @@ function createApplicationCard(application) {
   card.dataset.status = status.key;
   card.dataset.id = application.id;
 
-  const icon = textElement("span", `application-card__icon application-card__icon--${status.key}`, status.icon);
+  const icon = textElement("span", `application-card__icon application-card__icon--${status.key}`, "");
+  icon.innerHTML = SL.icono(status.icon);
   icon.setAttribute("aria-hidden", "true");
 
   const body = document.createElement("div");
@@ -78,8 +79,8 @@ function createApplicationCard(application) {
   );
   const meta = document.createElement("div");
   meta.className = "application-card__meta";
-  [`🗓️ ${SL.fecha(offer.fecha)}`, `📍 ${offer.ubicacion}`, `◷ ${SL.horario(offer)}`]
-    .forEach((value) => meta.append(textElement("span", "", value)));
+  [["fecha", SL.fecha(offer.fecha)], ["lugar", offer.ubicacion], ["hora", SL.horario(offer)]]
+    .forEach(([tipo, value]) => meta.append(textElement("span", `meta-item meta-item--${tipo}`, value)));
   body.append(meta, textElement("strong", "application-card__pay", `${SL.dinero(offer.remuneracion)} COP`));
 
   if (status.key === "review" && application.origen === "POSTULACION" && !SL.convocatoriaIniciada(offer)) {
@@ -143,15 +144,15 @@ function renderAssignment() {
   document.querySelector("#assignment-job").textContent = offer.titulo;
   const meta = document.querySelector("#assignment-meta");
   meta.replaceChildren(
-    textElement("span", "", `🗓️ ${SL.fecha(offer.fecha)}`),
-    textElement("span", "", `◷ ${SL.horario(offer)}`),
-    textElement("span", "", `💰 ${SL.dinero(offer.remuneracion)} COP`)
+    textElement("span", "meta-item meta-item--fecha", SL.fecha(offer.fecha)),
+    textElement("span", "meta-item meta-item--hora", SL.horario(offer)),
+    textElement("span", "meta-item meta-item--pago", `${SL.dinero(offer.remuneracion)} COP`)
   );
   document.querySelectorAll("#assignment-actions button").forEach((button) => { button.disabled = false; });
 
   const cat = SL.categoria(offer.categoria);
-  document.querySelector("#assignment-details-icon").textContent = cat.icon;
-  document.querySelector("#assignment-details-eyebrow").textContent = `${offer.empresa.razon_social} · ${cat.label}`;
+  document.querySelector("#assignment-details-icon").innerHTML = cat.icon;
+  document.querySelector("#assignment-details-eyebrow").textContent = `${offer.empresa.razon_social}, ${cat.label.toLocaleLowerCase("es")}`;
   document.querySelector("#assignment-details-title").textContent = offer.titulo;
   const facts = document.querySelector("#assignment-details-facts");
   facts.replaceChildren();

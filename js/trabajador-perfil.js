@@ -98,8 +98,8 @@ function renderRecentJobs(jobs) {
     return `
       <li>
         <span class="recent-job__icon" aria-hidden="true">${cat.icon}</span>
-        <div><strong>${SL.escapeHTML(job.evento)}</strong><span>${SL.escapeHTML(job.empresa)} · ${SL.fecha(job.fecha)}</span></div>
-        <span class="recent-job__rating" aria-label="Calificación ${rating} de 5"><span aria-hidden="true">★★★★★</span> <span class="recent-job__rating-value">${rating}</span></span>
+        <div><strong>${SL.escapeHTML(job.evento)}</strong><span>${SL.escapeHTML(job.empresa)}, ${SL.fecha(job.fecha)}</span></div>
+        <span class="recent-job__rating" aria-label="Calificación ${rating} de 5">${SL.icono("star", "star-icon")} <span class="recent-job__rating-value">${rating}</span></span>
       </li>`;
   }).join("");
 }
@@ -198,17 +198,16 @@ function renderCertificaciones() {
     certList.innerHTML = '<li class="sl-empty">Aún no agregas certificaciones. Súbelas para destacar ante las empresas.</li>';
     return;
   }
-  const iconos = Object.fromEntries(catalogo.map((tipo) => [tipo.codigo, tipo.icono]));
   certList.innerHTML = certificaciones.map((cert) => {
     const estado = estadoCert(cert);
     const vence = cert.fecha_vencimiento ? `Vence: ${SL.fecha(cert.fecha_vencimiento)}` : "Sin vencimiento";
     return `
       <li class="cert-item cert-item--${estado.clave}">
-        <span class="cert-item__icon" aria-hidden="true">${iconos[cert.tipo] || "🎓"}</span>
+        <span class="cert-item__icon" aria-hidden="true">${SL.icono("award")}</span>
         <div class="cert-item__body">
           <strong>${SL.escapeHTML(cert.nombre)}</strong>
           <span>${SL.escapeHTML(cert.entidad)}</span>
-          <span>Expedida: ${SL.fecha(cert.fecha_expedicion)} · ${vence}</span>
+          <span>Expedida: ${SL.fecha(cert.fecha_expedicion)}. ${vence}</span>
           <span class="cert-tag cert-tag--${estado.clave}">${estado.label}</span>
           <div class="cert-item__actions">
             <button type="button" data-ver-cert="${cert.id}">Ver archivo</button>

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/trabajador.css">
   <link rel="stylesheet" href="../css/trabajador-perfil.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -64,17 +65,17 @@
           <h1>Mi perfil</h1>
           <p>Información profesional y reputación</p>
         </div>
-        <button class="profile-edit-button" id="open-profile-editor" type="button">✏️ Editar perfil</button>
+        <button class="profile-edit-button" id="open-profile-editor" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg>Editar perfil</button>
       </header>
 
       <section class="profile-hero" aria-label="Resumen del perfil">
         <a class="profile-avatar" id="profile-avatar" href="../auth/foto-trabajador.html" aria-label="Cambiar fotografía de perfil" title="Cambiar fotografía"></a>
         <div class="profile-hero__body">
           <h2 id="profile-full-name"></h2>
-          <p class="profile-hero__role"><span data-campo="cargo"></span> <span class="cert-badge" id="profile-cert-badge" hidden>🎓 Certificado</span></p>
-          <p class="profile-hero__location"><span aria-hidden="true">📍</span> <b class="sl-valor" data-campo="ubicacion"></b></p>
+          <p class="profile-hero__role"><span data-campo="cargo"></span> <span class="cert-badge" id="profile-cert-badge" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-graduation-cap"/></svg>Certificado</span></p>
+          <p class="profile-hero__location"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg> <b class="sl-valor" data-campo="ubicacion"></b></p>
           <div class="profile-hero__stats">
-            <div><span>Calificación</span><strong><span class="profile-star" aria-hidden="true">★</span> <b class="sl-valor" data-campo="global">—</b></strong></div>
+            <div><span>Calificación</span><strong><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <b class="sl-valor" data-campo="global">—</b></strong></div>
             <div><span>Puntualidad</span><strong data-campo="puntualidad">—</strong></div>
             <div><span>Trabajos</span><strong data-campo="trabajos">0</strong></div>
             <div><span>Empresas</span><strong data-campo="empresas">0</strong></div>
@@ -87,19 +88,19 @@
           <h2 id="contact-title">Información de contacto</h2>
           <dl class="contact-list">
             <div>
-              <dt><span aria-hidden="true">✉️</span>Correo electrónico</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mail"/></svg>Correo electrónico</dt>
               <dd><b class="sl-valor" data-campo="email"></b> <span>(no editable)</span></dd>
             </div>
             <div>
-              <dt><span aria-hidden="true">📱</span>Celular</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-smartphone"/></svg>Celular</dt>
               <dd data-campo="celular"></dd>
             </div>
             <div>
-              <dt><span aria-hidden="true">📍</span>Ubicación</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Ubicación</dt>
               <dd data-campo="ubicacion"></dd>
             </div>
             <div>
-              <dt><span aria-hidden="true">💼</span>Cargo</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-briefcase"/></svg>Cargo</dt>
               <dd data-campo="cargo"></dd>
             </div>
           </dl>
@@ -110,15 +111,15 @@
           <div class="reputation-list">
             <div>
               <span>Calificación global</span>
-              <strong><span class="rating-stars" aria-hidden="true">★★★★★</span> <b class="sl-valor" data-campo="global">—</b></strong>
+              <strong><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <b class="sl-valor" data-campo="global">—</b></strong>
             </div>
             <div>
               <span>Calificación logística</span>
-              <strong><span class="rating-stars" aria-hidden="true">★★★★★</span> <b class="sl-valor" data-campo="logistica">—</b></strong>
+              <strong><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <b class="sl-valor" data-campo="logistica">—</b></strong>
             </div>
             <div>
               <span>Calificación coordinador</span>
-              <strong><span class="rating-stars" aria-hidden="true">★★★★★</span> <b class="sl-valor" data-campo="coordinador">—</b></strong>
+              <strong><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <b class="sl-valor" data-campo="coordinador">—</b></strong>
             </div>
           </div>
           <div class="experience-years"><span>Años de experiencia</span><strong><b class="sl-valor" data-campo="anios">0</b> años</strong></div>
@@ -129,7 +130,7 @@
       <section class="profile-panel skills-panel" aria-labelledby="skills-title">
         <div class="profile-panel__heading">
           <h2 id="skills-title">Habilidades</h2>
-          <button class="profile-inline-edit" id="open-skills-editor" type="button">✏️ Editar</button>
+          <button class="profile-inline-edit" id="open-skills-editor" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg>Editar</button>
         </div>
         <ul class="skill-list" id="profile-skill-list"></ul>
       </section>
@@ -137,11 +138,11 @@
       <section class="profile-panel certs-panel" aria-labelledby="certs-title">
         <div class="profile-panel__heading">
           <h2 id="certs-title">Certificaciones</h2>
-          <button class="profile-inline-edit" id="open-cert-editor" type="button">＋ Agregar</button>
+          <button class="profile-inline-edit" id="open-cert-editor" type="button"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Agregar</button>
         </div>
         <p class="certs-panel__intro">Las empresas ven tus certificaciones vigentes: te destacan en la lista de candidatos y algunas convocatorias las exigen para postularte.</p>
         <div class="notice-banner certs-notice" id="certs-notice" role="status" hidden>
-          <span class="notice-banner__icon" aria-hidden="true">✓</span>
+          <span class="notice-banner__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span>
           <div><strong id="certs-notice-title"></strong><p id="certs-notice-text"></p></div>
         </div>
         <p class="sl-inline-error" id="certs-error" role="alert" hidden></p>
@@ -151,7 +152,7 @@
       <section class="profile-panel recent-experience" aria-labelledby="recent-experience-title">
         <div class="profile-panel__heading">
           <h2 id="recent-experience-title">Experiencia reciente</h2>
-          <a href="historial.html">Ver historial <span aria-hidden="true">→</span></a>
+          <a href="historial.html">Ver historial completo</a>
         </div>
         <ul class="recent-job-list" id="recent-job-list"></ul>
       </section>
@@ -186,7 +187,7 @@
           <input id="edit-phone" name="phone" type="tel" autocomplete="tel" required maxlength="25">
         </label>
       </div>
-      <p class="profile-editor__security-note">✉️ El correo electrónico no es editable por seguridad.</p>
+      <p class="profile-editor__security-note"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mail"/></svg>El correo electrónico no es editable por seguridad.</p>
       <p class="profile-editor__error" id="profile-editor-error" role="alert" hidden></p>
       <footer class="profile-editor__actions">
         <button class="profile-editor__button profile-editor__button--cancel" id="cancel-profile-edit" type="button">Cancelar</button>
@@ -243,11 +244,11 @@
           <input id="cert-expires" type="date">
         </label>
         <label class="profile-editor__field--full">
-          <span>Archivo del certificado <small>(PDF, JPG o PNG · máx. 5 MB)</small></span>
+          <span>Archivo del certificado <small>(PDF, JPG o PNG, máx. 5 MB)</small></span>
           <input id="cert-file" type="file" accept="application/pdf,image/jpeg,image/png" required>
         </label>
       </div>
-      <p class="profile-editor__security-note">🔒 El archivo solo lo ven las empresas a cuyas convocatorias te postules o te asignen.</p>
+      <p class="profile-editor__security-note"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg>El archivo solo lo ven las empresas a cuyas convocatorias te postules o te asignen.</p>
       <p class="profile-editor__error" id="cert-editor-error" role="alert" hidden></p>
       <footer class="profile-editor__actions">
         <button class="profile-editor__button profile-editor__button--cancel" type="button" data-close-cert>Cancelar</button>
@@ -271,7 +272,7 @@
           <span class="reputation-details__eyebrow">Calificación global</span>
           <div class="reputation-global-card__score">
             <strong data-campo="global">—</strong>
-            <span class="reputation-details__stars" aria-hidden="true">★★★★★</span>
+            
           </div>
           <p>Basada en <b class="sl-valor" data-campo="trabajos">0</b> trabajos completados</p>
         </div>
@@ -284,14 +285,14 @@
       <div class="reputation-category-grid">
         <section class="reputation-category-card">
           <h3>Calificación logística</h3>
-          <strong class="reputation-category-card__score"><b class="sl-valor" data-campo="logistica">—</b> <span aria-hidden="true">★</span></strong>
-          <span class="reputation-details__stars" aria-hidden="true">★★★★★</span>
+          <strong class="reputation-category-card__score"><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg><b class="sl-valor" data-campo="logistica">—</b></strong>
+          
           <p>Operaciones de almacén, montaje y reparto</p>
         </section>
         <section class="reputation-category-card">
           <h3>Calificación coordinador</h3>
-          <strong class="reputation-category-card__score"><b class="sl-valor" data-campo="coordinador">—</b> <span aria-hidden="true">★</span></strong>
-          <span class="reputation-details__stars" aria-hidden="true">★★★★★</span>
+          <strong class="reputation-category-card__score"><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg><b class="sl-valor" data-campo="coordinador">—</b></strong>
+          
           <p>Coordinación y liderazgo de equipos</p>
         </section>
       </div>
