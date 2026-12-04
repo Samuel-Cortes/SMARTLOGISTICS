@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/panel.css">
   <link rel="stylesheet" href="../css/empresa-perfil.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -65,11 +66,11 @@
           <h1>Perfil de empresa</h1>
           <p>Información pública de tu empresa</p>
         </div>
-        <button type="button" class="profile-edit-toggle" id="profile-edit-toggle" aria-expanded="false" aria-controls="company-edit" hidden>✏️ Editar perfil</button>
+        <button type="button" class="profile-edit-toggle" id="profile-edit-toggle" aria-expanded="false" aria-controls="company-edit" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pencil"/></svg>Editar perfil</button>
       </header>
 
       <div class="notice-banner" id="profile-notice" role="status" hidden>
-        <span class="notice-banner__icon" aria-hidden="true">✓</span>
+        <span class="notice-banner__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span>
         <div>
           <strong id="profile-notice-title"></strong>
           <p id="profile-notice-text"></p>
@@ -112,7 +113,7 @@
             <input id="edit-sitio_web" name="sitio_web" type="url" maxlength="150" placeholder="https://miempresa.com">
           </div>
           <div class="profile-field profile-field--wide">
-            <label for="edit-descripcion">Descripción <span class="optional">(opcional · <span id="edit-descripcion-count">0</span>/1000)</span></label>
+            <label for="edit-descripcion">Descripción <span class="optional">(opcional, <span id="edit-descripcion-count">0</span>/1000)</span></label>
             <textarea id="edit-descripcion" name="descripcion" maxlength="1000" rows="4" placeholder="Cuéntales a los auxiliares logísticos qué hace tu empresa."></textarea>
           </div>
           <p class="profile-form__hint profile-field--wide" id="edit-locked-hint" hidden>Tu empresa está verificada: la razón social y el NIT ya no se pueden cambiar.</p>
@@ -126,18 +127,18 @@
 
       <section class="company-hero" id="empresa" aria-labelledby="company-name">
         <div class="company-logo-wrap">
-          <div class="company-logo" id="company-logo" aria-hidden="true">🏢</div>
+          <div class="company-logo" id="company-logo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></div>
           <button type="button" class="company-logo-change" id="company-logo-change" hidden>Cambiar logo</button>
           <input type="file" id="company-logo-input" accept="image/png,image/jpeg,image/webp" hidden>
         </div>
         <div class="company-hero__body">
           <h2 id="company-name" data-campo="razon_social">…</h2>
           <p class="company-hero__type" data-campo="sector"></p>
-          <p class="company-hero__location"><span class="company-verified" id="company-verified" hidden>✓ Empresa verificada</span><span><span aria-hidden="true">📍</span> <b class="sl-valor" data-campo="ubicacion"></b></span></p>
+          <p class="company-hero__location"><span class="company-verified" id="company-verified" hidden>Empresa verificada</span><span><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg> <b class="sl-valor" data-campo="ubicacion"></b></span></p>
           <p class="company-hero__description" data-campo="descripcion"></p>
         </div>
         <div class="company-rating" id="company-rating">
-          <strong><span aria-hidden="true">★</span> <b class="sl-valor" data-campo="valoracion">—</b></strong>
+          <strong><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <b class="sl-valor" data-campo="valoracion">—</b></strong>
           <span>Valoración</span>
         </div>
       </section>
@@ -145,19 +146,15 @@
       <section class="company-metrics" aria-label="Estadísticas de la empresa">
         <article class="company-metric company-metric--blue">
           <div><p>Convocatorias publicadas</p><strong data-campo="publicadas">0</strong></div>
-          <span aria-hidden="true">📣</span>
         </article>
         <article class="company-metric company-metric--green">
           <div><p>Trabajadores contratados</p><strong data-campo="contratados">0</strong></div>
-          <span aria-hidden="true">👥</span>
         </article>
         <article class="company-metric company-metric--orange">
           <div><p>Valoración</p><strong data-campo="valoracion" data-sufijo="★">—</strong></div>
-          <span aria-hidden="true">⭐</span>
         </article>
         <article class="company-metric company-metric--purple">
           <div><p>Activas ahora</p><strong data-campo="activas">0</strong></div>
-          <span aria-hidden="true">🟢</span>
         </article>
       </section>
 
@@ -165,31 +162,31 @@
         <h2 id="contact-heading">Información de contacto</h2>
         <dl class="company-contact__list">
           <div>
-            <dt><span aria-hidden="true">✉️</span>Correo</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mail"/></svg>Correo</dt>
             <dd data-campo="correo"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">📱</span>Teléfono</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-smartphone"/></svg>Teléfono</dt>
             <dd data-campo="telefono"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">📍</span>Ubicación</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg>Ubicación</dt>
             <dd data-campo="ubicacion"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">💼</span>Sector</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-briefcase"/></svg>Sector</dt>
             <dd data-campo="sector"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">🏠</span>Dirección</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg>Dirección</dt>
             <dd data-campo="direccion"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">🌐</span>Sitio web</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-globe"/></svg>Sitio web</dt>
             <dd id="company-website"></dd>
           </div>
           <div>
-            <dt><span aria-hidden="true">🧾</span>NIT</dt>
+            <dt><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-receipt"/></svg>NIT</dt>
             <dd data-campo="nit"></dd>
           </div>
         </dl>
@@ -199,7 +196,7 @@
         <div class="company-docs__heading">
           <div>
             <h2 id="docs-heading">Verificación de la empresa</h2>
-            <p>Carga tus documentos legales. Cuando los tres estén aprobados por Smart Logistics, tu empresa recibirá el sello <strong>✓ Verificada</strong>.</p>
+            <p>Carga tus documentos legales. Cuando los tres estén aprobados por Smart Logistics, tu empresa recibirá el sello <strong>Verificada</strong>.</p>
           </div>
           <span class="company-docs__progress" id="docs-progress">0 de 3 aprobados</span>
         </div>
@@ -214,7 +211,7 @@
       <section class="company-panel company-opportunities" id="convocatorias" aria-labelledby="opportunities-heading">
         <div class="company-panel__heading">
           <h2 id="opportunities-heading">Convocatorias publicadas</h2>
-          <a href="convocatorias.html">Ver todas <span aria-hidden="true">→</span></a>
+          <a href="convocatorias.html">Ver todas las convocatorias</a>
         </div>
         <ul class="company-opportunity-list" id="company-postings">
           <li class="sl-empty">Cargando convocatorias…</li>
@@ -222,8 +219,8 @@
       </section>
 
       <aside class="company-verification" id="company-verification" aria-label="Estado de verificación" hidden>
-        <strong><span aria-hidden="true">✓</span> Empresa verificada</strong>
-        <p>Tu empresa ha superado el proceso de verificación de Smart Logistics. Este distintivo indica a los trabajadores que eres una empresa confiable y con operaciones reales.</p>
+        <strong><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield-check"/></svg>Empresa verificada</strong>
+        <p>Tu empresa ha superado el proceso de verificación de Smart Logistics. Este distintivo indica a los trabajadores que eres una empresa confiable y con operaciones comprobadas.</p>
       </aside>
     </main>
   </div>

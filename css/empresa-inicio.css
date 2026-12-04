@@ -1,567 +1,298 @@
-.company-dashboard {
-  gap: 20px;
-  padding: 34px;
+/* =========================================================
+   Smart Logistics — Empresa · Inicio (sistema «Tablero de despacho»)
+   Tablero navy con el mapa de rutas, lectura de indicadores y dos
+   listas: convocatorias y candidatos recientes.
+   Requiere css/panel.css. Layout: Flexbox y CSS Grid.
+   ========================================================= */
+
+/* ---------- Tablero ---------- */
+.business-welcome.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-6);
 }
 
-.business-welcome {
+.business-welcome__main {
   display: flex;
-  min-height: 194px;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 28px 26px;
-  border: 1px solid #283650;
-  border-radius: 16px;
-  background: linear-gradient(110deg, #1a263b, #111b30);
-  box-shadow: 0 5px 10px rgba(13, 36, 76, 0.2);
-  color: #fff;
+  gap: var(--sp-3);
+  min-width: 0;
 }
 
-.business-welcome__eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: #51a2ff;
-  font-size: 14px;
-  line-height: 20px;
+.business-welcome__eyebrow:not(:has(:not([hidden]))) {
+  display: none;
 }
 
 .business-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px;
-  border: 1px solid rgba(81, 162, 255, 0.18);
-  border-radius: 118px;
-  background: rgba(21, 93, 252, 0.22);
-  color: #8ec5ff;
-  font-size: 10px;
-  line-height: 15px;
+  border-radius: var(--r-pill);
+  background: rgba(26, 107, 67, 0.25);
+  color: #bfe6cf;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+}
+
+.business-verified::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--m-shield) center / contain no-repeat;
+  mask: var(--m-shield) center / contain no-repeat;
 }
 
 .business-welcome h1 {
-  margin-top: 6px;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem);
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .business-welcome__meta {
-  color: #9aa8bb;
-  font-size: 14px;
-  line-height: 20px;
+  margin: 0;
+  color: var(--night-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+}
+
+.business-welcome__meta:empty {
+  display: none;
 }
 
 .business-welcome__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.business-primary-action {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: #155dfc;
-  color: #fff;
-  font-size: 12px;
-  transition: background-color 0.15s;
-}
-
-.business-primary-action:hover {
-  background: #1447e6;
-}
-
-.business-primary-action span {
-  font-size: 16px;
-  line-height: 14px;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
 }
 
 .business-secondary-action {
-  color: #aab6c8;
-  font-size: 12px;
+  border-color: var(--night-line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--night-text);
 }
 
-.business-secondary-action:hover {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .business-secondary-action:hover {
+    border-color: var(--night-text-2);
+  }
 }
 
+/* valoración en vidrio sobre las rutas */
 .business-rating {
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  padding-top: 20px;
+  gap: var(--sp-1);
+  min-width: 200px;
+  padding: var(--sp-5) var(--sp-6);
 }
 
 .business-rating strong {
-  font-size: 16px;
-  line-height: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 850;
+  font-variation-settings: "wdth" var(--wdth-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.business-rating strong span {
-  color: #ffd21c;
+.business-rating .star-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.business-rating strong .sl-valor {
+  font-weight: inherit;
 }
 
 .business-rating > span {
-  color: #7d899e;
-  font-size: 12px;
+  color: var(--night-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
 }
 
-.business-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.business-metric {
-  display: flex;
-  min-height: 124px;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 22px;
-  border-radius: 14px;
-  box-shadow: 0 5px 10px rgba(15, 23, 43, 0.2);
-  color: #fff;
-}
-
-.business-metric--blue {
-  background: linear-gradient(115deg, #2b7fff, #155dfc);
-}
-
-.business-metric--purple {
-  background: linear-gradient(115deg, #ad32f5, #9814e9);
-}
-
-.business-metric--green {
-  background: linear-gradient(115deg, #00bc7d, #009966);
-}
-
-.business-metric--orange {
-  background: linear-gradient(115deg, #ff9900, #eb7900);
-}
-
-.business-metric p {
-  margin-bottom: 6px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.business-metric strong {
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 36px;
-}
-
-.business-metric > span {
-  display: grid;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  font-size: 20px;
-}
-
+/* ---------- Listas recientes ---------- */
 .business-content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(336px, 1fr);
-  align-items: start;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6);
 }
 
 .business-section {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--sp-4);
+  min-width: 0;
 }
 
 .business-section__heading {
   display: flex;
-  min-height: 24px;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--sp-2) var(--sp-4);
 }
 
 .business-section__heading h2 {
-  color: #40516a;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-heading);
+  line-height: 1.15;
 }
 
 .business-section__heading a {
-  flex: 0 0 auto;
-  color: #155dfc;
-  font-size: 14px;
-}
-
-.business-section__heading a:hover {
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 700;
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .business-job-list,
 .business-candidate-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
   list-style: none;
 }
 
-.business-job-card {
+.business-job-card,
+.business-candidate {
   display: grid;
-  min-height: 98px;
-  grid-template-columns: 46px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  border: 1px solid #e1e7ef;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 43, 0.1);
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.business-job-card {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+
+.business-candidate {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+}
+
+.business-job-card + .business-job-card,
+.business-candidate + .business-candidate {
+  border-top: 1px solid var(--line);
 }
 
 .business-job-card__icon {
   display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
-  place-items: center;
-  border-radius: 14px;
-  background: #eff6ff;
-  font-size: 20px;
+  border-radius: var(--r-2);
+  background: var(--night);
+  color: var(--accent);
 }
 
-.business-job-card__details {
+.business-job-card__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.business-job-card__details,
+.business-candidate__identity {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
-.business-job-card__details strong {
+.business-job-card__details strong,
+.business-candidate__identity strong {
   overflow: hidden;
-  color: #17233b;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+  font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.business-job-card__details > span,
-.business-job-card__availability > span:last-child {
-  color: #91a1b9;
-  font-size: 12px;
-  line-height: 16px;
+.business-job-card__details > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
 }
 
 .business-job-card__availability {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
-}
-
-.business-job-status {
-  padding: 4px 10px;
-  border-radius: 118px;
-  background: #dbeafe;
-  color: #155dfc;
-  font-size: 11px;
-  line-height: 14px;
-  white-space: nowrap;
-}
-
-.business-job-status span {
-  font-size: 13px;
-}
-
-.business-candidate-list {
-  gap: 12px;
-}
-
-.business-candidate {
-  display: grid;
-  min-height: 86px;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border: 1px solid #e1e7ef;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 43, 0.1);
-}
-
-.business-candidate__avatar {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.business-candidate__avatar--purple {
-  background: #a238f4;
-}
-
-.business-candidate__avatar--pink {
-  background: #ff285a;
-}
-
-.business-candidate__avatar--indigo,
-.business-candidate__avatar--blue {
-  background: #635bff;
-}
-
-.business-candidate__identity {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.business-candidate__identity strong {
-  overflow: hidden;
-  color: #17233b;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  text-overflow: ellipsis;
+  gap: 6px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
   white-space: nowrap;
 }
 
 .business-candidate__rating {
-  color: #52647d;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
   font-weight: 600;
-  line-height: 16px;
 }
 
-.business-candidate__rating span {
-  margin-right: 5px;
-  color: #ffb900;
-  font-size: 16px;
-  letter-spacing: 1.2px;
-}
-
-.business-candidate__status {
-  padding: 5px 10px;
-  border-radius: 118px;
-  font-size: 11px;
-  line-height: 14px;
-  white-space: nowrap;
-}
-
-.business-candidate__status span {
-  font-size: 13px;
-}
-
-.business-candidate__status--selected {
-  border: 1px solid #a7f3d0;
-  background: #d1fae5;
-  color: #008b72;
-}
-
-.business-candidate__status--review {
-  border: 1px solid #fde68a;
-  background: #fef3c7;
-  color: #d97706;
-}
-
-@media (max-width: 1260px) {
-  .company-dashboard {
-    padding: 26px;
-  }
-
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 1100px) {
   .business-content-grid {
-    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
-    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .business-welcome.board {
+    grid-template-columns: 1fr;
   }
 
-  .business-metrics {
-    gap: 12px;
-  }
-
-  .business-metric {
-    padding: 16px;
-  }
-
-  .business-metric p {
-    font-size: 12px;
-  }
-
-  .business-job-card {
-    grid-template-columns: 40px minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 14px;
-  }
-
-  .business-candidate {
-    grid-template-columns: 36px minmax(0, 1fr);
-  }
-
-  .business-candidate__status {
-    grid-column: 2;
+  .business-rating {
     justify-self: start;
   }
 }
 
-@media (max-width: 960px) {
-  .business-content-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .business-candidate {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-  }
-
-  .business-candidate__status {
-    grid-column: auto;
-    justify-self: auto;
-  }
-}
-
-@media (max-width: 768px) {
-  .company-dashboard {
-    gap: 16px;
-    margin-left: 0;
-    padding: 16px;
-  }
-
-  .business-welcome {
-    flex-direction: column;
-    min-height: 174px;
-    padding: 20px;
-  }
-
-  .business-welcome h1 {
-    font-size: 22px;
-  }
-
-  .business-welcome__meta {
-    font-size: 12px;
-  }
-
-  .business-rating {
-    align-items: flex-start;
-    padding-top: 0;
-  }
-
-  .business-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .business-metric {
-    min-height: 100px;
-    padding: 14px;
-  }
-
-  .business-metric p {
-    font-size: 11px;
-    line-height: 14px;
-  }
-
-  .business-metric strong {
-    font-size: 28px;
-    line-height: 32px;
-  }
-
-  .business-metric > span {
-    flex-basis: 34px;
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
-  }
-
-  .business-section__heading h2 {
-    font-size: 14px;
-  }
-
+@media (max-width: 480px) {
   .business-job-card {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 10px;
-    padding: 14px;
-  }
-
-  .business-job-card__icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  .business-job-card__details strong {
-    white-space: normal;
+    grid-template-columns: 40px minmax(0, 1fr);
   }
 
   .business-job-card__availability {
     grid-column: 2;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
   }
 
   .business-candidate {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 10px;
-    padding: 14px;
+    grid-template-columns: 40px minmax(0, 1fr);
   }
 
   .business-candidate__status {
     grid-column: 2;
-  }
-}
-
-@media (max-width: 504px) {
-  .business-welcome {
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .business-welcome__eyebrow {
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  .business-verified {
-    padding: 2px 8px;
-    font-size: 10px;
-  }
-
-  .business-welcome__actions {
-    gap: 12px;
-    margin-top: 12px;
-  }
-
-  .business-secondary-action {
-    font-size: 11px;
-  }
-
-  .business-rating strong {
-    font-size: 18px;
-  }
-
-  .business-rating > span {
-    max-width: 78px;
-    font-size: 10px;
-    text-align: left;
-  }
-
-  .business-job-card__availability {
-    flex-direction: column;
-    align-items: flex-start;
+    justify-self: start;
   }
 }

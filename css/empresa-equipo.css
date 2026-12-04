@@ -1,287 +1,252 @@
 /* =========================================================
-   Smart Logistics — Empresa · Equipo de coordinadores
+   Smart Logistics — Empresa · Equipo (sistema «Tablero de despacho»)
+   Invitación de coordinadores, lista del equipo e invitaciones.
+   Requiere css/panel.css. Layout: Flexbox y CSS Grid.
    ========================================================= */
-
-.team-main {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 34px;
-}
-
-.team-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.team-header h1 {
-  color: #0f172b;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
-}
-
-.team-header p {
-  max-width: 640px;
-  margin-top: 4px;
-  color: #62748e;
-  font-size: 14px;
-  line-height: 20px;
-}
 
 .team-role {
   padding: 6px 12px;
-  border: 1px solid #a4f4cf;
-  border-radius: 999px;
-  background: #ecfdf5;
-  color: #007a55;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--r-pill);
+  background: var(--night);
+  color: #fff;
+  font-size: var(--fs-micro);
+  font-weight: 800;
+}
+
+.team-role:empty {
+  display: none;
 }
 
 .team-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 22px 24px;
-  border: 1px solid #e1e7ef;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 43, 0.08);
+  gap: var(--sp-4);
 }
 
-.team-card[hidden] {
-  display: none;
+.team-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
 }
 
 .team-card__heading h2 {
-  color: #17233b;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-heading);
 }
 
 .team-card__heading p {
-  color: #62748e;
-  font-size: 13px;
-  line-height: 18px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
 }
 
-/* ---------- Formulario de invitación ---------- */
+/* invitación: el único bloque en relieve, porque es donde se actúa */
+#team-invite {
+  padding: var(--sp-6);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
 .team-invite-form {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
   align-items: end;
-  gap: 12px;
+  gap: var(--sp-4);
 }
 
-.team-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 6px;
+.team-invite-form .sl-btn {
+  min-height: 48px;
 }
 
-.team-field label {
-  color: #314158;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.team-field .req {
-  color: #fb2c36;
-}
-
-.team-field .optional {
-  color: #90a1b9;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.team-field input {
-  width: 100%;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
-  color: #0f172b;
-  font: inherit;
-  font-size: 14px;
-}
-
-.team-field input:focus-visible {
-  outline: 2px solid #155dfc;
-  outline-offset: 1px;
-}
-
-.team-field input[readonly] {
-  background: #f8fafc;
-  color: #314158;
-}
-
-.team-error {
-  color: #c10007;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-/* ---------- Listas ---------- */
 .team-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--neu-raised-sm);
   list-style: none;
 }
 
 .team-item {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border: 1px solid #edf2f7;
-  border-radius: 12px;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.team-item + .team-item {
+  border-top: 1px solid var(--line);
 }
 
 .team-item--off {
-  background: #f8fafc;
-}
-
-.team-item--off .team-item__body strong {
-  color: #62748e;
+  opacity: 0.6;
 }
 
 .team-avatar {
-  display: flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 999px;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
+  width: 44px;
+  height: 44px;
 }
 
 .team-avatar--pending {
-  background: #f1f5f9;
-  font-size: 18px;
+  background: var(--bg);
+  box-shadow: var(--neu-inset);
+  color: var(--text-2);
+}
+
+.team-avatar--pending .icon {
+  width: 20px;
+  height: 20px;
 }
 
 .team-item__body {
   display: flex;
-  min-width: 0;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .team-item__body strong {
-  color: #17233b;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 750;
 }
 
-.team-item__body span {
-  overflow: hidden;
-  color: #62748e;
-  font-size: 12px;
-  line-height: 16px;
-  text-overflow: ellipsis;
+.team-item__body > span {
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.team-item__body > span:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
 }
 
 .team-you {
-  color: #62748e;
-  font-weight: 400;
+  color: var(--text-3);
+  font-weight: 500;
 }
 
 .team-tag {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: #dbeafe;
-  color: #1447e6;
-  font-size: 11px;
-  font-weight: 500;
-  vertical-align: 1px;
+  padding: 2px 8px;
+  border-radius: var(--r-1);
+  background: var(--ink-100);
+  color: var(--ink-700);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .team-tag--owner {
-  background: #fef3c6;
-  color: #973c00;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .team-tag--off {
-  background: #e2e8f0;
-  color: #45556c;
+  background: var(--concrete-300);
+  color: var(--text-2);
 }
 
 .team-item__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 
 .team-action {
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid #cad5e2;
-  border-radius: 8px;
-  background: #fff;
-  color: #314158;
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: transparent;
+  color: var(--text);
   font: inherit;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-micro);
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
 }
 
-.team-action:hover {
-  background: #f1f5f9;
+.team-action:active {
+  transform: scale(0.96);
+}
+
+.team-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .team-action--danger {
-  border-color: #ffc9c9;
-  color: #c10007;
+  color: var(--danger);
 }
 
-.team-action--danger:hover {
-  background: #fff1f2;
+@media (hover: hover) and (pointer: fine) {
+  .team-action:hover {
+    border-color: var(--text);
+  }
+
+  .team-action--danger:hover {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
 }
 
-/* ---------- Diálogo de invitación ---------- */
+/* ---------- Diálogo del enlace ---------- */
 .team-dialog {
-  width: min(480px, calc(100% - 32px));
+  width: min(520px, calc(100% - 32px));
+}
+
+#invite-link {
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
 }
 
 .team-copy-status {
-  min-height: 20px;
-  color: #007a55;
-  font-size: 13px;
+  margin: 0;
+  color: var(--ok);
+  font-size: var(--fs-small);
+  font-weight: 600;
 }
 
-@media (max-width: 768px) {
-  .team-main {
-    padding: 24px 16px;
-  }
+.team-copy-status:empty {
+  display: none;
+}
 
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 860px) {
   .team-invite-form {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 560px) {
   .team-item {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
   }
 
   .team-item__actions {
     grid-column: 1 / -1;
     justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-action {
+    transition: none;
   }
 }

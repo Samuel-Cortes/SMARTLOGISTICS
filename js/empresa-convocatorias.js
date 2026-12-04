@@ -51,7 +51,7 @@ function renderRows() {
           <span class="company-icon${posting.categoria === "EVENTO" ? " company-icon--event" : ""}" aria-hidden="true">${cat.icon}</span>
           <div>
             <strong>${SL.escapeHTML(posting.titulo)}</strong>
-            <small>${SL.escapeHTML(posting.ubicacion)}${posting.creador ? ` · Creada por ${SL.escapeHTML(SL.nombreCompleto(posting.creador))}` : ""}</small>
+            <small>${SL.escapeHTML(posting.ubicacion)}${posting.creador ? `. Creada por ${SL.escapeHTML(SL.nombreCompleto(posting.creador))}` : ""}</small>
             ${revokedReason}
           </div>
         </td>
@@ -61,8 +61,8 @@ function renderRows() {
           <div class="company-vacancies"><strong>${covered}</strong><span>/${posting.plazas_totales}</span></div>
           <div class="scale" aria-label="${covered} de ${posting.plazas_totales} plazas cubiertas"><span style="width: ${percent}%;"></span></div>
         </td>
-        <td><a class="company-count" href="candidatos.html?id=${posting.id}"><span aria-hidden="true">👥</span>${posting.candidatos}</a></td>
-        <td><span class="status-pill status-pill--${state.clave}"><span aria-hidden="true">•</span> ${state.label}</span></td>
+        <td><a class="company-count" href="candidatos.html?id=${posting.id}">${SL.icono("users")}${posting.candidatos}</a></td>
+        <td><span class="status-pill status-pill--${state.clave}">${state.label}</span></td>
         <td class="company-actions">${actions.join("")}</td>
       </tr>`;
   }).join("");
@@ -79,7 +79,7 @@ document.querySelectorAll(".star-input").forEach((group) => {
     const id = `${criterion}-${value}`;
     options.insertAdjacentHTML("beforeend",
       `<input type="radio" id="${id}" name="${criterion}" value="${value}">
-       <label for="${id}" title="${value} de 5"><span aria-hidden="true">★</span><span class="visually-hidden">${value} de 5</span></label>`);
+       <label for="${id}" title="${value} de 5">${SL.icono("star", "star-icon")}<span class="visually-hidden">${value} de 5</span></label>`);
   }
 });
 
@@ -117,7 +117,7 @@ body.addEventListener("click", async (event) => {
     }
     ratingForm.reset();
     ratingError.hidden = true;
-    ratingSubtitle.textContent = `${ratingPosting.titulo} · ${SL.fecha(ratingPosting.fecha)}`;
+    ratingSubtitle.textContent = `${ratingPosting.titulo}, ${SL.fecha(ratingPosting.fecha)}`;
     ratingDialog.showModal();
   } catch (error) {
     showNotice("No se pudo abrir la calificación", SL.mensajeError(error));
@@ -199,7 +199,7 @@ body.addEventListener("click", async (event) => {
   if (!revokePosting) return;
   revokeForm.reset();
   revokeError.hidden = true;
-  document.querySelector("#revoke-name").textContent = `${revokePosting.titulo} · ${SL.fecha(revokePosting.fecha)}`;
+  document.querySelector("#revoke-name").textContent = `${revokePosting.titulo}, ${SL.fecha(revokePosting.fecha)}`;
   revokeImpact.textContent = "Calculando a quiénes afecta…";
   revokeDialog.showModal();
   revokeReason.focus();

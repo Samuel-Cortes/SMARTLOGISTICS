@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/panel.css">
   <link rel="stylesheet" href="../css/empresa-candidatos.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -64,13 +65,13 @@
         <header class="candidates-header">
           <div>
             <h1>Candidatos</h1>
-            <p><span id="posting-name">Cargando…</span> · <span id="covered-places">0/0</span> plazas cubiertas</p>
+            <p><span id="posting-name">Cargando…</span> <span class="candidates-header__covered">(<span id="covered-places">0/0</span> plazas cubiertas)</span></p>
           </div>
-          <p class="candidates-header__places"><span id="available-places"></span> <span class="candidates-header__dot" aria-hidden="true"></span></p>
+          <p class="candidates-header__places"><span id="available-places"></span></p>
         </header>
 
         <div class="notice-banner" id="candidates-notice" role="status" hidden>
-          <span class="notice-banner__icon" aria-hidden="true">✓</span>
+          <span class="notice-banner__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span>
           <div>
             <strong id="candidates-notice-title"></strong>
             <p id="candidates-notice-text"></p>
@@ -83,12 +84,12 @@
               <span>Convocatoria:</span>
               <select id="posting-select"></select>
             </label>
-            <button class="candidate-action candidate-action--outline candidates-assign" type="button" id="open-assign">＋ Asignar trabajador</button>
+            <button class="candidate-action candidate-action--outline candidates-assign" type="button" id="open-assign"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Asignar trabajador</button>
           </div>
           <div class="candidates-toolbar__row">
             <label class="search-box">
               <span class="visually-hidden">Buscar candidato</span>
-              <span class="search-box__icon" aria-hidden="true">🔍</span>
+              <span class="search-box__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg></span>
               <input type="search" id="candidate-search" placeholder="Buscar candidato..." autocomplete="off">
             </label>
             <label class="rating-filter">
@@ -102,7 +103,7 @@
             </label>
             <label class="cert-filter">
               <input type="checkbox" id="candidate-only-certified">
-              <span>🎓 Solo con certificaciones</span>
+              <span>Solo con certificaciones</span>
             </label>
           </div>
           <p class="candidates-required" id="candidates-required" hidden></p>
@@ -136,13 +137,13 @@
       </div>
 
       <article class="candidate-profile" id="candidate-profile" aria-labelledby="profile-name" hidden>
-        <a class="candidate-profile__back" href="#">← Volver a candidatos</a>
+        <a class="candidate-profile__back" href="#">Volver a la lista de candidatos</a>
         <section class="profile-card profile-card--hero">
           <span class="profile-card__avatar" id="profile-avatar" aria-hidden="true"></span>
           <div class="profile-card__body">
             <h1 id="profile-name" tabindex="-1"></h1>
             <p class="profile-card__role" id="profile-role"></p>
-            <p class="profile-card__location"><span aria-hidden="true">📍</span> <span id="profile-location"></span></p>
+            <p class="profile-card__location"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-map-pin"/></svg> <span id="profile-location"></span></p>
             <dl class="profile-ratings" id="profile-ratings"></dl>
             <dl class="profile-stats" id="profile-stats"></dl>
           </div>
@@ -163,7 +164,7 @@
           <ul class="profile-history" id="profile-history"></ul>
         </section>
         <div class="profile-outcome" id="profile-outcome" hidden>
-          <span class="profile-outcome__icon" aria-hidden="true">✓</span>
+          <span class="profile-outcome__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span>
           <div>
             <strong id="profile-outcome-title"></strong>
             <p id="profile-outcome-text"></p>
@@ -185,7 +186,7 @@
           <div>
             <strong id="dialog-name"></strong>
             <span id="dialog-role"></span>
-            <span class="rating"><span class="rating__stars" aria-hidden="true">★★★★★</span> <strong id="dialog-rating"></strong></span>
+            <span class="rating"><svg class="icon star-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-star"/></svg> <strong id="dialog-rating"></strong></span>
           </div>
         </div>
         <div class="dialog-job" id="dialog-job" hidden></div>

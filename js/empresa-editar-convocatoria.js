@@ -2,7 +2,6 @@
 // la base de datos. Se abre como editar-convocatoria.html?id=<convocatoria>.
 
 const CATEGORIES = ["EVENTO", "ALMACEN", "MONTAJE", "REPARTO"];
-const ICONS = { location: "📍 ", workers: "👥 ", date: "📅 ", hours: "⏱️ " };
 
 const params = new URLSearchParams(window.location.search);
 const postingId = Number(params.get("id"));
@@ -36,20 +35,20 @@ function renderValue(row) {
   } else if (key === "certifications") {
     target.innerHTML = value.length
       ? `<div class="cert-chips">${value.map((codigo) => {
-        const tipo = catalogo.find((item) => item.codigo === codigo) || { icono: "🎓", nombre: codigo };
-        return `<span>${tipo.icono} ${SL.escapeHTML(tipo.nombre)}</span>`;
+        const tipo = catalogo.find((item) => item.codigo === codigo) || { nombre: codigo };
+        return `<span>${SL.escapeHTML(tipo.nombre)}</span>`;
       }).join("")}</div>`
       : "Ninguna: cualquier auxiliar puede postularse";
   } else if (key === "workers") {
-    target.textContent = `${ICONS.workers}${value} trabajadores`;
+    target.textContent = `${value} trabajadores`;
   } else if (key === "date") {
-    target.textContent = `${ICONS.date}${SL.fecha(value)}`;
+    target.textContent = SL.fecha(value);
   } else if (key === "hours") {
-    target.textContent = `${ICONS.hours}${value.start} – ${value.end}`;
+    target.textContent = `${value.start} – ${value.end}`;
   } else if (key === "pay") {
     target.textContent = `${SL.dinero(value)} COP`;
   } else {
-    target.textContent = `${ICONS[key] || ""}${value}`;
+    target.textContent = value;
   }
   target.classList.toggle("detail-row__value--pay", key === "pay");
 }
@@ -96,7 +95,7 @@ function openEditor(row) {
       `<div class="posting-field"><label class="visually-hidden" for="${id}">${label}</label>${control}</div>`;
   }
   const button = row.querySelector(".detail-row__edit");
-  button.textContent = "✓ Listo";
+  button.textContent = "Listo";
   button.dataset.editing = "true";
   if (kind !== "certs") row.querySelector(`#${id}`).focus();
 }
@@ -126,7 +125,7 @@ function closeEditor(row) {
   }
   renderValue(row);
   const button = row.querySelector(".detail-row__edit");
-  button.textContent = "✏️ Editar";
+  button.textContent = "Editar";
   delete button.dataset.editing;
 }
 
@@ -173,10 +172,11 @@ form.addEventListener("submit", async (event) => {
   const title = document.createElement("strong");
   title.textContent = posting.title;
   summary.append(title);
-  [`🏷️ ${SL.categoria(posting.category).label}`, `📍 ${posting.location}`,
-    `📅 ${SL.fecha(posting.date)} · ${posting.hours.start} – ${posting.hours.end}`,
-    `👥 ${posting.workers} trabajadores · ${SL.dinero(posting.pay)} COP`].forEach((text) => {
+  [["etiqueta", SL.categoria(posting.category).label], ["lugar", posting.location],
+    ["fecha", `${SL.fecha(posting.date)}, ${posting.hours.start} – ${posting.hours.end}`],
+    ["gente", `${posting.workers} trabajadores, ${SL.dinero(posting.pay)} COP`]].forEach(([tipo, text]) => {
     const line = document.createElement("span");
+    line.className = `meta-item meta-item--${tipo}`;
     line.textContent = text;
     summary.append(line);
   });
@@ -221,7 +221,7 @@ form.addEventListener("submit", async (event) => {
     const state = SL.estadoConvocatoria(data);
     const pill = document.querySelector("#posting-status");
     pill.className = `status-pill status-pill--${state.clave}`;
-    pill.innerHTML = `<span aria-hidden="true">●</span> ${state.label}`;
+    pill.textContent = state.label;
     rows.forEach(renderValue);
     const bloqueo = {
       revoked: `${SL.textoRevocacion(data, ctx.empresa.razon_social)} Una convocatoria revocada no se puede editar.`,

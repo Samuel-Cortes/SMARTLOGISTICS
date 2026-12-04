@@ -9,7 +9,7 @@
   document.querySelector("#business-rating").setAttribute("aria-label", `Valoración de empresa: ${SL.calificacion(empresa.valoracion)} de 5`);
   SL.llenarCampos({
     razon_social: empresa.razon_social,
-    meta: [empresa.sector, [empresa.ciudad, empresa.pais].filter(Boolean).join(", ")].filter(Boolean).join(" · "),
+    meta: [empresa.sector, [empresa.ciudad, empresa.pais].filter(Boolean).join(", ")].filter(Boolean).join(", "),
     valoracion: empresa.valoracion > 0 ? SL.calificacion(empresa.valoracion) : "—"
   });
 
@@ -46,11 +46,11 @@
             <span class="business-job-card__icon" aria-hidden="true">${cat.icon}</span>
             <div class="business-job-card__details">
               <strong><a href="candidatos.html?id=${posting.id}">${SL.escapeHTML(posting.titulo)}</a></strong>
-              <span>${SL.fecha(posting.fecha)} <span aria-hidden="true">·</span> ${posting.candidatos} candidatos</span>
+              <span class="meta-item meta-item--fecha">${SL.fecha(posting.fecha)}</span><span class="meta-item meta-item--gente">${posting.candidatos} ${posting.candidatos === 1 ? "candidato" : "candidatos"}</span>
             </div>
             <div class="business-job-card__availability">
-              <span class="business-job-status"><span aria-hidden="true">•</span> ${state.label}</span>
-              <span>${posting.plazas_disponibles} plazas</span>
+              <span class="status-pill status-pill--${state.clave} business-job-status">${state.label}</span>
+              <span>${posting.plazas_disponibles} ${posting.plazas_disponibles === 1 ? "plaza libre" : "plazas libres"}</span>
             </div>
           </li>`;
       }).join("")
@@ -67,9 +67,9 @@
             <span class="business-candidate__avatar business-candidate__avatar--${SL.colorAvatar(application.id_trabajador)}" aria-hidden="true">${SL.escapeHTML(SL.iniciales(person))}</span>
             <div class="business-candidate__identity">
               <strong><a href="candidatos.html?id=${application.convocatoria.id}#candidato-${application.id_trabajador}">${SL.escapeHTML(SL.nombreCompleto(person))}</a></strong>
-              <span class="business-candidate__rating" aria-label="Calificación ${rating} de 5"><span aria-hidden="true">★★★★★</span> ${rating}</span>
+              <span class="business-candidate__rating" aria-label="Calificación ${rating} de 5">${SL.icono("star", "star-icon")} ${rating}</span>
             </div>
-            <span class="business-candidate__status business-candidate__status--${state.clave === "selected" ? "selected" : "review"}"><span aria-hidden="true">•</span> ${state.label}</span>
+            <span class="status-pill status-pill--${state.clave} business-candidate__status business-candidate__status--${state.clave === "selected" ? "selected" : "review"}">${state.label}</span>
           </li>`;
       }).join("")
       : '<li class="sl-empty">Todavía no tienes candidatos.</li>';

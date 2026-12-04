@@ -200,7 +200,7 @@ const TIPOS_ARCHIVO = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/pn
   function pintarDocumentos() {
     const aprobados = documentos.filter((doc) => doc.estado === "APROBADO").length;
     document.querySelector("#docs-progress").textContent = empresa.verificada
-      ? "✓ Empresa verificada"
+      ? "Empresa verificada"
       : `${aprobados} de 3 aprobados`;
     document.querySelector("#docs-progress").classList.toggle("company-docs__progress--done", empresa.verificada);
     document.querySelector("#docs-bar").style.width = `${(aprobados / 3) * 100}%`;
@@ -210,7 +210,7 @@ const TIPOS_ARCHIVO = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/pn
       const doc = documentos.find((item) => item.tipo === definicion.tipo);
       const estado = ESTADOS_DOC[doc ? doc.estado : "FALTA"];
       const detalle = doc
-        ? `${SL.escapeHTML(doc.nombre_archivo)} · cargado el ${SL.fecha(doc.subido_en)}${doc.fecha_expedicion ? ` · expedido el ${SL.fecha(doc.fecha_expedicion)}` : ""}`
+        ? `${SL.escapeHTML(doc.nombre_archivo)}, cargado el ${SL.fecha(doc.subido_en)}${doc.fecha_expedicion ? `, expedido el ${SL.fecha(doc.fecha_expedicion)}` : ""}`
         : SL.escapeHTML(definicion.ayuda);
       const motivo = doc && doc.estado === "RECHAZADO" && doc.motivo_rechazo
         ? `<p class="doc-item__reason"><strong>Motivo del rechazo:</strong> ${SL.escapeHTML(doc.motivo_rechazo)}</p>`
@@ -226,7 +226,7 @@ const TIPOS_ARCHIVO = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/pn
       }
       return `
         <li class="doc-item doc-item--${estado.clave}">
-          <span class="doc-item__icon" aria-hidden="true">${{ missing: "📄", review: "⏳", approved: "✅", rejected: "⚠️" }[estado.clave]}</span>
+          <span class="doc-item__icon" aria-hidden="true">${SL.icono({ missing: "file", review: "clock", approved: "circle-check", rejected: "triangle-alert" }[estado.clave])}</span>
           <div class="doc-item__body">
             <strong>${definicion.nombre} <span class="doc-tag doc-tag--${estado.clave}">${estado.label}</span></strong>
             <span>${detalle}</span>
@@ -348,8 +348,8 @@ const TIPOS_ARCHIVO = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/pn
         const state = SL.estadoConvocatoria(posting);
         return `
           <li>
-            <div><strong>${SL.escapeHTML(posting.titulo)}</strong><span>${SL.fecha(posting.fecha)} · ${SL.escapeHTML(posting.ubicacion)}</span></div>
-            <span class="company-status company-status--${state.clave}"><span aria-hidden="true">•</span> ${state.label}</span>
+            <div><strong>${SL.escapeHTML(posting.titulo)}</strong><span>${SL.fecha(posting.fecha)}, ${SL.escapeHTML(posting.ubicacion)}</span></div>
+            <span class="status-pill status-pill--${state.clave} company-status company-status--${state.clave}">${state.label}</span>
           </li>`;
       }).join("")
       : '<li class="sl-empty">Aún no publicas convocatorias.</li>';

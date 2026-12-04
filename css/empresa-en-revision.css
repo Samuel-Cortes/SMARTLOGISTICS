@@ -1,62 +1,109 @@
 /* =========================================================
-   Smart Logistics — Empresa en revisión / rechazada / suspendida
+   Smart Logistics — Empresa en revisión, rechazada o suspendida
+   (sistema «Tablero de despacho»). Se apoya en css/auth.css.
+   Layout: Flexbox y CSS Grid.
    ========================================================= */
 
+/* mientras llega el estado no se muestra un texto que luego cambia */
 .review-box[aria-busy="true"] .auth-head,
 .review-box[aria-busy="true"] .review-data,
 .review-box[aria-busy="true"] .info-box {
   visibility: hidden;
 }
 
+.review-box .auth-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.icon-circle {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--sp-2);
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+
+.icon-circle .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.auth-head__text--relaxed {
+  line-height: var(--lh-body);
+}
+
 .review-reason {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 14px 16px;
-  border: 1px solid rgba(255, 100, 103, 0.35);
-  border-radius: var(--radius-md);
-  background: rgba(255, 100, 103, 0.12);
-  color: #ffb3b4;
-  font-size: 14px;
-  line-height: 20px;
+  gap: var(--sp-1);
+  margin-top: var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-2);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
 .review-reason strong {
-  color: var(--white);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 700;
 }
 
 .review-reason p {
+  margin: 0;
   white-space: pre-line;
 }
 
+/* datos registrados: una ficha hundida, etiqueta a la izquierda */
 .review-data {
-  display: grid;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 16px;
-  border: 1px solid var(--white-10);
-  border-radius: var(--radius-md);
-  background: var(--white-05);
+  display: flex;
+  flex-direction: column;
+  margin: var(--sp-6) 0 0;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-3);
+  background: var(--bg);
+  box-shadow: var(--neu-inset);
 }
 
 .review-data div {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 14px;
-  line-height: 20px;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  font-size: var(--fs-small);
+}
+
+.review-data div + div {
+  border-top: 1px solid var(--line);
 }
 
 .review-data dt {
-  color: var(--white-50);
+  color: var(--text-2);
+  font-weight: 600;
 }
 
 .review-data dd {
   min-width: 0;
-  color: var(--white);
-  font-weight: 500;
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
   text-align: right;
   overflow-wrap: anywhere;
+}
+
+.review-box .info-box {
+  margin-top: var(--sp-6);
+}
+
+.review-box .actions .btn .icon {
+  width: 18px;
+  height: 18px;
 }
