@@ -809,6 +809,10 @@
 }
 
 @media (max-width: 560px) {
+  .candidates-header__places {
+    text-align: left;
+  }
+
   .rating-filter,
   .cert-filter,
   .candidates-assign {

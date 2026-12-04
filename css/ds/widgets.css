@@ -314,15 +314,50 @@ html .cookie-banner__details strong {
   color: var(--night-text);
 }
 
+/* botones completos aquí: los paneles no cargan css/ds/components.css */
 html .cookie-banner .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 104px;
   min-height: 44px;
+  padding: 0 var(--sp-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-2);
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+html .cookie-banner .btn:active {
+  transform: scale(0.97);
 }
 
 html .cookie-banner .btn--outline {
-  --btn-bg: rgba(238, 242, 246, 0.08);
-  --btn-fg: var(--night-text);
-  --btn-border: rgba(238, 242, 246, 0.24);
+  border-color: rgba(238, 242, 246, 0.24);
+  background: rgba(238, 242, 246, 0.08);
+  color: var(--night-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html .cookie-banner .btn--primary:hover {
+    background: var(--accent-hover);
+  }
+
+  html .cookie-banner .btn--outline:hover {
+    border-color: rgba(238, 242, 246, 0.5);
+  }
 }
 
 /* en el teléfono ocupa todo el ancho, encima del botón de accesibilidad */
