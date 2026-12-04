@@ -5,11 +5,16 @@
 const SL = (() => {
   const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
+  // Ícono del sprite (assets/icons/sprite.svg) como marcado SVG
+  function icono(nombre, clase = "") {
+    return `<svg class="icon${clase ? ` ${clase}` : ""}" aria-hidden="true" focusable="false"><use href="../assets/icons/sprite.svg#i-${nombre}"/></svg>`;
+  }
+
   const CATEGORIAS = {
-    EVENTO: { label: "Evento", icon: "🎪", color: "purple", filtro: "evento" },
-    ALMACEN: { label: "Almacén", icon: "📦", color: "green", filtro: "almacen" },
-    MONTAJE: { label: "Montaje", icon: "🔧", color: "blue", filtro: "montaje" },
-    REPARTO: { label: "Reparto", icon: "🚚", color: "orange", filtro: "reparto" }
+    EVENTO: { label: "Evento", icon: icono("tent"), color: "purple", filtro: "evento" },
+    ALMACEN: { label: "Almacén", icon: icono("package"), color: "green", filtro: "almacen" },
+    MONTAJE: { label: "Montaje", icon: icono("wrench"), color: "blue", filtro: "montaje" },
+    REPARTO: { label: "Reparto", icon: icono("truck"), color: "orange", filtro: "reparto" }
   };
 
   const COLORES_AVATAR = ["purple", "pink", "indigo", "violet", "green", "blue"];
@@ -64,7 +69,7 @@ const SL = (() => {
   }
 
   function categoria(valor) {
-    return CATEGORIAS[valor] || { label: valor, icon: "📣", color: "blue", filtro: "" };
+    return CATEGORIAS[valor] || { label: valor, icon: icono("megaphone"), color: "blue", filtro: "" };
   }
 
   function escapeHTML(texto) {
@@ -321,6 +326,6 @@ const SL = (() => {
     ahoraColombia, convocatoriaIniciada, convocatoriaTerminada, indicadores, llenarCampos,
     pintarAvatar, mensajeError, datos, iniciarPanel, mostrarErrorGlobal, CATEGORIAS,
     certificacionVigente, certificacionesVigentes, catalogoCertificaciones,
-    pintarSelectorCertificaciones, certificacionesElegidas
+    pintarSelectorCertificaciones, certificacionesElegidas, icono
   };
 })();

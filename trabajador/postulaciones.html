@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/trabajador.css">
   <link rel="stylesheet" href="../css/trabajador-postulaciones.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -65,7 +66,7 @@
       </header>
 
       <section class="assignment-card" id="assignment-card" aria-labelledby="assignment-title" hidden>
-        <span class="assignment-card__icon" aria-hidden="true">📌</span>
+        <span class="assignment-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pin"/></svg></span>
         <div class="assignment-card__body">
           <h2 id="assignment-title">Asignación directa pendiente</h2>
           <p class="assignment-card__message" id="assignment-message" aria-live="polite"></p>
@@ -93,7 +94,7 @@
 
   <dialog class="cancel-application-dialog" id="cancel-application-dialog" aria-labelledby="cancel-application-title">
     <div class="cancel-application-dialog__content">
-      <span class="cancel-application-dialog__icon" aria-hidden="true">!</span>
+      <span class="cancel-application-dialog__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-triangle-alert"/></svg></span>
       <h2 id="cancel-application-title">¿Estás seguro de cancelar tu postulación?</h2>
       <p id="cancel-application-name"></p>
       <div class="cancel-application-dialog__actions">
@@ -106,7 +107,7 @@
   <dialog class="assignment-details-dialog" id="assignment-details-dialog" aria-labelledby="assignment-details-title">
     <div class="assignment-details-dialog__content">
       <div class="dialog-head">
-        <span class="assignment-details-dialog__icon" id="assignment-details-icon" aria-hidden="true">🎪</span>
+        <span class="assignment-details-dialog__icon" id="assignment-details-icon" aria-hidden="true"></span>
         <button class="assignment-details-dialog__close" type="button" id="close-assignment-details" aria-label="Cerrar detalles">×</button>
       </div>
       <p class="assignment-details-dialog__eyebrow" id="assignment-details-eyebrow"></p>
@@ -126,7 +127,7 @@
 
   <dialog class="cancel-application-dialog" id="reject-assignment-dialog" aria-labelledby="reject-assignment-title">
     <form class="cancel-application-dialog__content" id="reject-assignment-form" novalidate>
-      <span class="cancel-application-dialog__icon" aria-hidden="true">!</span>
+      <span class="cancel-application-dialog__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-triangle-alert"/></svg></span>
       <h2 id="reject-assignment-title">¿Por qué rechazas la asignación?</h2>
       <p>La empresa recibirá tu respuesta junto con el motivo.</p>
       <label class="visually-hidden" for="reject-reason">Motivo del rechazo</label>
@@ -142,7 +143,7 @@
   <dialog class="application-summary-dialog" id="application-summary-dialog" aria-labelledby="application-summary-title">
     <div class="application-summary-dialog__content">
       <div class="dialog-head">
-        <span class="assignment-details-dialog__icon" aria-hidden="true">📋</span>
+        <span class="assignment-details-dialog__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clipboard-list"/></svg></span>
         <button class="assignment-details-dialog__close" type="button" id="close-application-summary" aria-label="Cerrar resumen">×</button>
       </div>
       <p class="application-summary-dialog__eyebrow">Resumen de postulación</p>
