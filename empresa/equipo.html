@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equipo · Smart Logistics</title>
+  <title>Equipo | Smart Logistics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
   <link rel="stylesheet" href="../css/empresa-equipo.css">
+  <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
   <script src="../js/cookies.js" defer></script>
   <script src="../js/menu.js" defer></script>
@@ -18,12 +20,11 @@
   <a class="skip-link" href="#equipo">Saltar al contenido principal</a>
   <div class="dashboard">
     <aside class="sidebar">
-      <a href="inicio.html" class="logo sidebar__logo" aria-label="Smart Logistics, ir al inicio">
-        <span class="logo__mark" aria-hidden="true">SL</span>
-        <span class="logo__text" aria-hidden="true">
-          <span class="logo__title">SMART</span>
-          <span class="logo__subtitle">LOGISTICS</span>
+      <a href="inicio.html" class="brand sidebar__logo" aria-label="Smart Logistics, ir al inicio">
+        <span class="brand__mark" data-logo-slot aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><path d="M7.8 16.2C10 9 14 15 16.2 7.8"/></svg>
         </span>
+        <span class="brand__name" aria-hidden="true">Smart Logistics</span>
       </a>
 
       <button class="menu-toggle sidebar__toggle" type="button" aria-expanded="false" aria-controls="sidebar-menu" aria-label="Abrir menú de navegación" data-menu-toggle>
@@ -35,7 +36,7 @@
       <div class="sidebar__menu" id="sidebar-menu" data-menu>
 
         <a href="perfil.html" class="sidebar__profile">
-          <span class="sidebar__avatar" aria-hidden="true">🏢</span>
+          <span class="sidebar__avatar" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg></span>
           <span class="sidebar__identity">
             <strong>…</strong>
             <span>Coordinador de empresa</span>
@@ -43,17 +44,17 @@
         </a>
 
         <nav class="sidebar__nav" aria-label="Navegación de la empresa">
-          <a class="sidebar__link" href="inicio.html"><span aria-hidden="true">🏠</span>Inicio</a>
-          <a class="sidebar__link" href="convocatorias.html"><span aria-hidden="true">📣</span>Convocatorias</a>
-          <a class="sidebar__link" href="crear-convocatoria.html"><span aria-hidden="true">➕</span>Crear</a>
-          <a class="sidebar__link" href="candidatos.html"><span aria-hidden="true">👥</span>Candidatos</a>
-          <a class="sidebar__link sidebar__link--active" href="equipo.html" aria-current="page"><span aria-hidden="true">🤝</span>Equipo</a>
-          <a class="sidebar__link" href="perfil.html"><span aria-hidden="true">🏢</span>Empresa</a>
+          <a class="sidebar__link" href="inicio.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-house"/></svg>Inicio</a>
+          <a class="sidebar__link" href="convocatorias.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-megaphone"/></svg>Convocatorias</a>
+          <a class="sidebar__link" href="crear-convocatoria.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Crear</a>
+          <a class="sidebar__link" href="candidatos.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>Candidatos</a>
+          <a class="sidebar__link sidebar__link--active" href="equipo.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-handshake"/></svg>Equipo</a>
+          <a class="sidebar__link" href="perfil.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-building-2"/></svg>Empresa</a>
         </nav>
 
         <div class="sidebar__footer">
-          <span class="session-pill session-pill--empresa"><span aria-hidden="true">•</span> Sesión de empresa</span>
-          <a class="sidebar__link sidebar__logout" href="../auth/login-empresa.html"><span aria-hidden="true">🚪</span>Cerrar sesión</a>
+          <span class="session-pill session-pill--empresa">Sesión de empresa</span>
+          <a class="sidebar__link sidebar__logout" href="../auth/login-empresa.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-log-out"/></svg>Cerrar sesión</a>
         </div>
       </div>
     </aside>
