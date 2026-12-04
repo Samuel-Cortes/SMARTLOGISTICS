@@ -1,0 +1,173 @@
+/* =========================================================
+   Smart Logistics — Sistema visual «Tablero de despacho»
+   Tokens: la única fuente de color, tipo, espacio, forma y
+   movimiento. Las hojas de cada página usan estas variables,
+   nunca valores sueltos.
+   Fuentes (cargar en el <head> de cada página):
+   https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap
+   ========================================================= */
+
+:root {
+  /* ---------- Primitivos ---------- */
+  /* Concreto frío: el piso de una bodega, no papel crema */
+  --concrete-50: #eef1f4;
+  --concrete-100: #e4e8ed;
+  --concrete-200: #dadfe5;
+  --concrete-300: #cbd2da;
+  --concrete-400: #a9b3bf;
+
+  --ink-900: #0e1a2b;
+  --ink-800: #16263c;
+  --ink-700: #20334d;
+  --ink-600: #2e4462;
+  --ink-500: #3f4a5a;
+  --ink-400: #556070;
+  --ink-300: #8fa0b6;
+  --ink-200: #a9b4c4;
+  --ink-100: #eef2f6;
+
+  --orange-300: #f79a5c;
+  --orange-400: #f26b1d;
+  --orange-500: #ea580c;
+  --orange-600: #c2410c;
+  --orange-800: #9a3412;
+
+  --green-700: #1a6b43;
+  --green-100: #d7ebdf;
+  --amber-700: #8a5a00;
+  --amber-100: #f5e6c4;
+  --red-700: #b42318;
+  --red-100: #f6dad6;
+  --blue-700: #1d5fb8;
+  --blue-100: #d9e5f5;
+
+  /* ---------- Semánticos: concreto (tema por defecto) ---------- */
+  --bg: var(--concrete-100);
+  --bg-sunken: var(--concrete-200);
+  --surface: var(--concrete-100);
+  --surface-bright: var(--concrete-50);
+  --line: var(--concrete-300);
+  --line-strong: var(--concrete-400);
+  --text: var(--ink-900);
+  --text-2: var(--ink-500);
+  --text-3: var(--ink-400);
+
+  --accent: var(--orange-500);
+  --accent-hover: var(--orange-400);
+  --accent-press: var(--orange-600);
+  --on-accent: var(--ink-900);
+  --accent-text: var(--orange-800);
+
+  --ok: var(--green-700);
+  --ok-bg: var(--green-100);
+  --warn: var(--amber-700);
+  --warn-bg: var(--amber-100);
+  --danger: var(--red-700);
+  --danger-bg: var(--red-100);
+  --info: var(--blue-700);
+  --info-bg: var(--blue-100);
+
+  /* ---------- Neumorfismo (solo sobre concreto) ----------
+     Luz arriba a la izquierda, sombra abajo a la derecha.
+     Para controles táctiles: interruptores, segmentos, botones
+     de ícono, campos hundidos y la tarjeta destacada. */
+  --neu-light: rgba(255, 255, 255, 0.9);
+  --neu-dark: rgba(150, 162, 178, 0.55);
+  --neu-raised: -6px -6px 14px var(--neu-light), 6px 6px 14px var(--neu-dark);
+  --neu-raised-sm: -3px -3px 7px var(--neu-light), 3px 3px 7px var(--neu-dark);
+  --neu-inset: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+  --neu-pressed: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+
+  /* ---------- Semánticos: banda navy (donde vive el movimiento) ---------- */
+  --night: var(--ink-900);
+  --night-2: var(--ink-800);
+  --night-3: var(--ink-700);
+  --night-line: rgba(238, 242, 246, 0.12);
+  --night-text: var(--ink-100);
+  --night-text-2: var(--ink-200);
+  --night-text-3: var(--ink-300);
+
+  /* ---------- Tipografía ---------- */
+  --font-sans: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --wdth-display: 72;   /* condensado: rótulo de bodega */
+  --wdth-heading: 82;
+  --wdth-body: 100;
+
+  --fs-display: clamp(2.75rem, 1.55rem + 4.8vw, 5.75rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --fs-h2: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+  --fs-h3: 1.375rem;
+  --fs-h4: 1.125rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.1875rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+  --fs-data: 0.8125rem;
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.08;
+  --lh-body: 1.55;
+
+  /* ---------- Espacio (base 4) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --wrap: 1240px;
+
+  /* ---------- Forma ---------- */
+  --r-1: 4px;   /* chips, inputs */
+  --r-2: 8px;   /* botones, tarjetas sólidas */
+  --r-3: 16px;  /* vidrio, modales, overlays */
+  --r-pill: 999px;
+  --hairline: 1px;
+
+  /* ---------- Profundidad (tinta, con desplazamiento) ---------- */
+  --shadow-1: 0 1px 2px rgba(14, 26, 43, 0.06), 0 1px 1px rgba(14, 26, 43, 0.04);
+  --shadow-2: 0 2px 4px rgba(14, 26, 43, 0.05), 0 10px 24px -10px rgba(14, 26, 43, 0.22);
+  --shadow-3: 0 4px 8px rgba(14, 26, 43, 0.08), 0 28px 56px -20px rgba(14, 26, 43, 0.38);
+
+  /* ---------- Movimiento (Emil Kowalski) ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-fast: 180ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+
+  /* ---------- Marca: hueco para el logotipo ---------- */
+  /* Cuando llegue el logo: --brand-logo: url("../../assets/brand/logo.svg"); */
+  --brand-logo: none;
+  --brand-mark-size: 32px;
+
+  color-scheme: light;
+}
+
+/* Métricas de respaldo para que Archivo no mueva el layout al cargar */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
