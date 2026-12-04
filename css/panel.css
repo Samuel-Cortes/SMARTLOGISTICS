@@ -36,6 +36,11 @@
   display: none !important;
 }
 
+/* la columna de contenido hace scroll: ningún bloque se encoge para caber */
+.dashboard__main > * {
+  flex-shrink: 0;
+}
+
 /* ícono dibujado con máscara: el color lo pone currentColor */
 .worker-dashboard .mask-icon,
 .meta-item::before,

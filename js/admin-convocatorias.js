@@ -53,13 +53,13 @@
         <div class="admin-company__head">
           <div>
             <h2>${SL.escapeHTML(convocatoria.titulo)}</h2>
-            <p>${SL.escapeHTML(empresa.razon_social || "Empresa")} · publicada el ${SL.escapeHTML(SL.fecha(convocatoria.created_at))}</p>
+            <p>${SL.escapeHTML(empresa.razon_social || "Empresa")}, publicada el ${SL.escapeHTML(SL.fecha(convocatoria.created_at))}</p>
           </div>
           <div class="admin-company__tags">${etiqueta}${Admin.etiquetaEstado(empresa.estado_validacion)}</div>
         </div>
         <dl class="admin-company__data">
           <div><dt>Categoría</dt><dd>${SL.escapeHTML(SL.categoria(convocatoria.categoria).label)}</dd></div>
-          <div><dt>Fecha y horario</dt><dd>${SL.escapeHTML(`${SL.fecha(convocatoria.fecha)} · ${SL.horario(convocatoria)}`)}</dd></div>
+          <div><dt>Fecha y horario</dt><dd>${SL.escapeHTML(`${SL.fecha(convocatoria.fecha)}, ${SL.horario(convocatoria)}`)}</dd></div>
           <div><dt>Ubicación</dt><dd>${SL.escapeHTML(convocatoria.ubicacion)}</dd></div>
           <div><dt>Remuneración</dt><dd>${SL.escapeHTML(`${SL.dinero(convocatoria.remuneracion)} COP`)}</dd></div>
           <div><dt>Plazas cubiertas</dt><dd>${cubiertas}/${convocatoria.plazas_totales}</dd></div>

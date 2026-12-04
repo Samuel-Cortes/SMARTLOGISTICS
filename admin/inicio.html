@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/panel.css">
   <link rel="stylesheet" href="../css/empresa-inicio.css">
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
@@ -61,49 +62,44 @@
 
     <main class="dashboard__main company-dashboard" id="inicio" tabindex="-1">
       <header class="admin-welcome">
-        <p class="admin-welcome__eyebrow">Panel de administración</p>
         <h1>Estado de la plataforma</h1>
         <p class="admin-welcome__meta">Resumen general de Smart Logistics. Los datos se actualizan cada vez que abres esta página.</p>
       </header>
 
       <p class="admin-alert" id="admin-pendientes" role="status" hidden>
         <span><strong data-campo="empresas_pendientes">0</strong> empresa(s) esperan tu validación.</span>
-        <a href="empresas.html?estado=PENDIENTE">Revisar ahora →</a>
+        <a href="empresas.html?estado=PENDIENTE">Revisar ahora</a>
       </p>
 
       <p class="admin-alert" id="admin-documentos" role="status" hidden>
         <span><strong data-campo="documentos_pendientes">0</strong> documento(s) legales esperan tu revisión.</span>
-        <a href="verificaciones.html">Revisar documentos →</a>
+        <a href="verificaciones.html">Revisar documentos</a>
       </p>
 
       <section class="business-metrics" aria-label="Indicadores de la plataforma">
         <article class="business-metric business-metric--blue">
           <div>
             <p>Empresas</p><strong data-campo="empresas">—</strong>
-            <small class="admin-metric__extra"><span data-campo="empresas_nuevas_7d">0</span> nuevas en 7 días · <span data-campo="empresas_verificadas">0</span> verificadas</small>
+            <small class="admin-metric__extra"><span data-campo="empresas_nuevas_7d">0</span> nuevas en 7 días, <span data-campo="empresas_verificadas">0</span> verificadas</small>
           </div>
-          <span aria-hidden="true">🏢</span>
         </article>
         <article class="business-metric business-metric--purple">
           <div>
             <p>Auxiliares logísticos</p><strong data-campo="trabajadores">—</strong>
             <small class="admin-metric__extra"><span data-campo="trabajadores_nuevos_7d">0</span> nuevos en 7 días</small>
           </div>
-          <span aria-hidden="true">👷</span>
         </article>
         <article class="business-metric business-metric--green">
           <div>
             <p>Convocatorias activas</p><strong data-campo="convocatorias_activas">—</strong>
             <small class="admin-metric__extra"><span data-campo="convocatorias">0</span> publicadas en total</small>
           </div>
-          <span aria-hidden="true">📣</span>
         </article>
         <article class="business-metric business-metric--orange">
           <div>
             <p>Postulaciones</p><strong data-campo="postulaciones">—</strong>
             <small class="admin-metric__extra"><span data-campo="seleccionados">0</span> seleccionados</small>
           </div>
-          <span aria-hidden="true">📝</span>
         </article>
       </section>
 
@@ -111,7 +107,7 @@
         <section class="business-section" aria-labelledby="empresas-heading">
           <div class="business-section__heading">
             <h2 id="empresas-heading">Empresas registradas recientemente</h2>
-            <a href="empresas.html?estado=TODAS">Ver todas <span aria-hidden="true">→</span></a>
+            <a href="empresas.html?estado=TODAS">Ver todas las empresas</a>
           </div>
           <ul class="admin-list" id="admin-empresas">
             <li class="sl-empty">Cargando empresas…</li>

@@ -62,7 +62,7 @@
       ? `<p class="admin-company__reason"><strong>Motivo:</strong> ${SL.escapeHTML(empresa.motivo_validacion)}</p>`
       : "";
     const decision = empresa.validada_en && empresa.estado_validacion !== "PENDIENTE"
-      ? ` · Última decisión: ${SL.escapeHTML(Admin.fechaHora(empresa.validada_en))}`
+      ? `. Última decisión: ${SL.escapeHTML(Admin.fechaHora(empresa.validada_en))}`
       : "";
 
     return `
@@ -74,7 +74,7 @@
           </div>
           <div class="admin-company__tags">
             <span class="admin-tag ${estado.clase}">${estado.label}</span>
-            ${empresa.verificada ? '<span class="admin-tag admin-tag--ok">✓ Verificada</span>' : ""}
+            ${empresa.verificada ? '<span class="admin-tag admin-tag--ok">Verificada</span>' : ""}
           </div>
         </div>
         <dl class="admin-company__data">
@@ -85,7 +85,7 @@
           ${dato("Correo de la empresa", empresa.correo)}
           ${dato("Responsable", empresa.responsable)}
           ${dato("Correo del responsable", empresa.correo_responsable)}
-          ${dato("Actividad", `${empresa.coordinadores} coordinador(es) · ${empresa.convocatorias} convocatoria(s)`)}
+          ${dato("Actividad", `${empresa.coordinadores} coordinador(es), ${empresa.convocatorias} convocatoria(s)`)}
         </dl>
         ${motivoHTML}
         ${acciones ? `<div class="admin-company__actions">${acciones}</div>` : ""}
@@ -103,7 +103,7 @@
     const visibles = filtro === "TODAS" ? empresas : empresas.filter((empresa) => empresa.estado_validacion === filtro);
     lista.innerHTML = visibles.length
       ? visibles.map(tarjeta).join("")
-      : `<li class="sl-empty">${filtro === "PENDIENTE" ? "No hay empresas pendientes de validación. 🎉" : "No hay empresas en este estado."}</li>`;
+      : `<li class="sl-empty">${filtro === "PENDIENTE" ? "No hay empresas pendientes de validación." : "No hay empresas en este estado."}</li>`;
   }
 
   async function cargar() {
