@@ -3,7 +3,7 @@
    A. Armazón: menú lateral navy + contenido sobre concreto.
    B. Componentes compartidos: diálogos, botones, avisos, estados,
       avatares y calificación.
-   El contenido de cada rol vive en su hoja (css/trabajador.css…).
+   El contenido de los paneles vive en css/panel.css y en la hoja de cada página.
    Requiere css/ds/tokens.css antes de css/base.css.
    Layout: únicamente Flexbox y CSS Grid.
    ========================================================= */

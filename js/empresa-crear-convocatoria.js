@@ -128,21 +128,22 @@ form.addEventListener("submit", async (event) => {
   title.textContent = posting.title;
   summary.append(title);
   [
-    `🏷️ ${posting.category}`,
-    `📍 ${posting.location}`,
-    `📅 ${posting.dateLabel} · ${posting.start} – ${posting.end}`,
-    `👥 ${posting.workers} trabajadores · ${posting.pay} COP`,
+    ["etiqueta", posting.category],
+    ["lugar", posting.location],
+    ["fecha", `${posting.dateLabel}, ${posting.start} – ${posting.end}`],
+    ["gente", `${posting.workers} trabajadores, ${posting.pay} COP`],
     ...(posting.certifications.length
-      ? [`🎓 Exige: ${posting.certifications.map((codigo) => catalogo.find((tipo) => tipo.codigo === codigo).nombre).join(", ")}`]
+      ? [["cap", `Exige: ${posting.certifications.map((codigo) => catalogo.find((tipo) => tipo.codigo === codigo).nombre).join(", ")}`]]
       : [])
-  ].forEach((text) => {
+  ].forEach(([tipo, text]) => {
     const line = document.createElement("span");
+    line.className = `meta-item meta-item--${tipo}`;
     line.textContent = text;
     summary.append(line);
   });
   const status = document.createElement("span");
   status.className = "status-pill status-pill--active";
-  status.innerHTML = '<span aria-hidden="true">●</span> Activa';
+  status.textContent = "Activa";
   status.style.alignSelf = "flex-start";
   summary.append(status);
 

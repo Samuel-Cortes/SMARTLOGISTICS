@@ -38,7 +38,7 @@ const isOpen = () => posting && SL.estadoConvocatoria(posting).clave === "active
 const findCandidate = (workerId) => candidates.find((candidate) => candidate.id_trabajador === workerId);
 
 // ---------- Certificaciones ----------
-const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "🎓", orden: 0 };
+const tipoCert = (codigo) => catalogo.find((tipo) => tipo.codigo === codigo) || { nombre: codigo, icono: "", orden: 0 };
 const certsVigentes = (worker) => SL.certificacionesVigentes(worker.certificacion);
 
 // Certificaciones exigidas que el trabajador no tiene vigentes el día del servicio
@@ -53,7 +53,7 @@ const nombresCerts = (codigos) => codigos.map((codigo) => tipoCert(codigo).nombr
 function showNotice(title, text, isError = false) {
   document.querySelector("#candidates-notice-title").textContent = title;
   document.querySelector("#candidates-notice-text").textContent = text;
-  document.querySelector("#candidates-notice .notice-banner__icon").textContent = isError ? "!" : "✓";
+  document.querySelector("#candidates-notice .notice-banner__icon").innerHTML = SL.icono(isError ? "circle-alert" : "check");
   notice.hidden = false;
 }
 
@@ -67,7 +67,7 @@ async function loadPostings() {
     return aOpen ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha);
   });
   postingSelect.replaceChildren(...postings.map((item) =>
-    new Option(`${item.titulo} · ${SL.fecha(item.fecha)}`, item.id)));
+    new Option(`${item.titulo}, ${SL.fecha(item.fecha)}`, item.id)));
 }
 
 async function loadCandidates() {
@@ -99,7 +99,7 @@ function renderHeader() {
   const required = document.querySelector("#candidates-required");
   required.hidden = !requiredCerts.length;
   required.textContent = requiredCerts.length
-    ? `🎓 Esta convocatoria exige: ${requiredCerts.map((codigo) => `${tipoCert(codigo).icono} ${tipoCert(codigo).nombre}`).join(" · ")}`
+    ? `Esta convocatoria exige: ${requiredCerts.map((codigo) => tipoCert(codigo).nombre).join(", ")}.`
     : "";
   openAssignButton.disabled = !isOpen();
 }
@@ -132,8 +132,8 @@ function renderTable() {
     const certs = certsVigentes(worker).length;
     const missing = certsFaltantes(worker);
     const chips = [
-      certs ? `<span class="cert-chip" title="Certificaciones vigentes">🎓 ${certs} ${certs === 1 ? "certificación" : "certificaciones"}</span>` : "",
-      missing.length ? `<span class="cert-chip cert-chip--missing">⚠️ Sin: ${SL.escapeHTML(nombresCerts(missing))}</span>` : ""
+      certs ? `<span class="cert-chip" title="Certificaciones vigentes">${certs} ${certs === 1 ? "certificación" : "certificaciones"}</span>` : "",
+      missing.length ? `<span class="cert-chip cert-chip--missing">Sin: ${SL.escapeHTML(nombresCerts(missing))}</span>` : ""
     ].join("");
     return `
       <tr data-id="${candidate.id_trabajador}" data-status="${state.clave}" data-rating="${rating}" data-certified="${certs > 0}">
@@ -142,15 +142,15 @@ function renderTable() {
             <span class="candidate-avatar candidate-avatar--${SL.colorAvatar(candidate.id_trabajador)}" aria-hidden="true">${SL.escapeHTML(SL.iniciales(person))}</span>
             <span class="candidate-cell__text">
               <strong>${SL.escapeHTML(SL.nombreCompleto(person))}</strong>
-              <span>${SL.escapeHTML([worker.cargo, worker.ubicacion].filter(Boolean).join(" · "))}</span>
+              <span>${SL.escapeHTML([worker.cargo, worker.ubicacion].filter(Boolean).join(", "))}</span>
               ${chips}
             </span>
           </div>
         </th>
-        <td><span class="rating" aria-label="Calificación ${values.global} de 5"><span class="rating__stars" aria-hidden="true">★★★★★</span> <strong>${values.global}</strong></span></td>
-        <td class="candidate-exp">${values.anios} ${values.anios === "1" ? "año" : "años"} · ${values.trabajos} trabajos</td>
+        <td><span class="rating" aria-label="Calificación ${values.global} de 5">${SL.icono("star", "star-icon")} <strong>${values.global}</strong></span></td>
+        <td class="candidate-exp">${values.anios} ${values.anios === "1" ? "año" : "años"}, ${values.trabajos} trabajos</td>
         <td><span class="candidate-punctuality">${values.puntualidad}</span></td>
-        <td><span class="status-pill status-pill--${state.clave}"><span aria-hidden="true">●</span> ${state.label}</span></td>
+        <td><span class="status-pill status-pill--${state.clave}">${state.label}</span></td>
         <td><div class="candidate-actions">${html}</div></td>
       </tr>`;
   }).join("");
@@ -209,9 +209,10 @@ function fillDialogJob() {
   const title = document.createElement("strong");
   title.textContent = posting.titulo;
   job.append(title);
-  [`📅 ${SL.fecha(posting.fecha)}`, `⏱️ ${SL.horario(posting)}`, `📍 ${posting.ubicacion}`, `💰 ${SL.dinero(posting.remuneracion)} COP`]
-    .forEach((text) => {
+  [["fecha", SL.fecha(posting.fecha)], ["hora", SL.horario(posting)], ["lugar", posting.ubicacion], ["pago", `${SL.dinero(posting.remuneracion)} COP`]]
+    .forEach(([tipo, text]) => {
       const line = document.createElement("span");
+      line.className = `meta-item meta-item--${tipo}`;
       line.textContent = text;
       job.append(line);
     });
@@ -249,7 +250,7 @@ async function openDialog(action, workerId) {
 
   if (action === "assign" || action === "select") {
     if (await scheduleClash(workerId)) {
-      dialogWarning.textContent = "⚠️ Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.";
+      dialogWarning.textContent = "Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.";
       dialogWarning.hidden = false;
     }
   }
@@ -311,8 +312,8 @@ openAssignButton.addEventListener("click", async () => {
     available.forEach((worker) => {
       const rating = worker.trabajos_realizados ? ` · ★ ${SL.calificacion(worker.calificacion_global)}` : "";
       const certs = certsVigentes(worker).length;
-      const badge = certs ? ` · 🎓 ${certs}` : "";
-      const missing = certsFaltantes(worker).length ? " · ⚠️ sin la certificación exigida" : "";
+      const badge = certs ? ` · ${certs} ${certs === 1 ? "certificación" : "certificaciones"}` : "";
+      const missing = certsFaltantes(worker).length ? " · sin la certificación exigida" : "";
       assignSelect.append(new Option(`${SL.nombreCompleto(worker.perfil)} · ${worker.cargo}${rating}${badge}${missing}`, worker.id));
     });
   } catch (error) {
@@ -327,9 +328,9 @@ assignSelect.addEventListener("change", async () => {
   const warnings = [];
   const worker = assignWorkers.find((item) => item.id === assignSelect.value);
   const missing = worker ? certsFaltantes(worker) : [];
-  if (missing.length) warnings.push(`⚠️ No tiene vigente lo que exige esta convocatoria: ${nombresCerts(missing)}.`);
+  if (missing.length) warnings.push(`No tiene vigente lo que exige esta convocatoria: ${nombresCerts(missing)}.`);
   if (await scheduleClash(assignSelect.value)) {
-    warnings.push("⚠️ Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.");
+    warnings.push("Este trabajador ya está seleccionado en otra convocatoria que se cruza con este horario.");
   }
   if (warnings.length) {
     assignWarning.textContent = warnings.join(" ");
@@ -400,9 +401,9 @@ async function fillProfile(candidate) {
   document.querySelector("#profile-location").textContent = worker.ubicacion || "Sin ubicación";
   const pill = document.querySelector("#profile-status");
   pill.className = `status-pill status-pill--${state.clave}`;
-  pill.innerHTML = `<span aria-hidden="true">●</span> ${state.label}`;
+  pill.textContent = state.label;
 
-  const stars = '<span class="rating__stars" aria-hidden="true">★★★★★</span>';
+  const stars = SL.icono("star", "star-icon");
   document.querySelector("#profile-ratings").innerHTML = [
     ["Global", values.global], ["Logística", values.logistica], ["Coordinación", values.coordinador]
   ].map(([label, value]) => `<div><dd class="rating">${stars} <strong>${value}</strong></dd><dt>${label}</dt></div>`).join("");
@@ -413,7 +414,7 @@ async function fillProfile(candidate) {
   const outcome = document.querySelector("#profile-outcome");
   outcome.hidden = state.clave === "review";
   outcome.classList.toggle("profile-outcome--discarded", state.clave === "discarded");
-  document.querySelector("#profile-outcome .profile-outcome__icon").textContent = state.clave === "discarded" ? "✕" : "✓";
+  document.querySelector("#profile-outcome .profile-outcome__icon").innerHTML = SL.icono(state.clave === "discarded" ? "x" : "check");
   document.querySelector("#profile-outcome-title").textContent = state.clave === "discarded" ? `Candidato: ${state.label.toLocaleLowerCase("es")}` : "Candidato seleccionado";
   document.querySelector("#profile-outcome-text").textContent = state.clave === "discarded"
     ? `${SL.nombreCompleto(person)} no fue seleccionado para este trabajo.`
@@ -443,7 +444,7 @@ async function fillProfile(candidate) {
       return `
         <li>
           <span class="profile-history__icon" aria-hidden="true">${cat.icon}</span>
-          <span class="profile-history__text"><strong>${SL.escapeHTML(job.evento)}</strong><span>${SL.escapeHTML(job.empresa)} · ${SL.fecha(job.fecha)}</span></span>
+          <span class="profile-history__text"><strong>${SL.escapeHTML(job.evento)}</strong><span>${SL.escapeHTML(job.empresa)}, ${SL.fecha(job.fecha)}</span></span>
           <span class="rating" aria-label="Calificación ${score} de 5">${stars} <strong>${score}</strong></span>
         </li>`;
     }).join("")
@@ -467,10 +468,10 @@ function renderProfileCerts(worker) {
       : "Sin vencimiento";
     return `
       <li class="profile-cert${vigente ? "" : " profile-cert--expired"}">
-        <span class="profile-cert__icon" aria-hidden="true">${tipo.icono}</span>
+        <span class="profile-cert__icon" aria-hidden="true">${SL.icono("award")}</span>
         <div class="profile-cert__body">
           <strong>${SL.escapeHTML(cert.nombre)}</strong>
-          <span>${SL.escapeHTML(cert.entidad)} · Expedida: ${SL.fecha(cert.fecha_expedicion)}</span>
+          <span>${SL.escapeHTML(cert.entidad)}. Expedida: ${SL.fecha(cert.fecha_expedicion)}</span>
           <span>${vence}</span>
           <button type="button" data-ver-cert="${cert.id}">Ver documento</button>
         </div>

@@ -5,17 +5,17 @@
 (async () => {
   const ESTADOS = {
     PENDIENTE: {
-      icono: "⏳",
+      icono: "clock",
       titulo: "Tu empresa está en revisión",
       texto: "Recibimos el registro de tu empresa. Nuestro equipo lo está validando; mientras tanto no puedes publicar convocatorias ni ver candidatos."
     },
     RECHAZADA: {
-      icono: "✖️",
+      icono: "circle-x",
       titulo: "Tu registro no fue aprobado",
       texto: "Revisamos los datos de tu empresa y no pudimos habilitarla. Si crees que se trata de un error, comunícate con el equipo de Smart Logistics."
     },
     SUSPENDIDA: {
-      icono: "⛔",
+      icono: "ban",
       titulo: "Tu empresa está suspendida",
       texto: "La cuenta de tu empresa fue suspendida temporalmente. Tus convocatorias no son visibles y no puedes operar hasta que se reactive."
     }
@@ -31,7 +31,7 @@
   }
 
   const estado = ESTADOS[empresa.estado_validacion] || ESTADOS.PENDIENTE;
-  document.querySelector("#review-icon").textContent = estado.icono;
+  document.querySelector("#review-icon").innerHTML = SL.icono(estado.icono);
   document.querySelector("#review-title").textContent = estado.titulo;
   document.querySelector("#review-text").textContent = estado.texto;
   document.querySelector("#review-steps").hidden = empresa.estado_validacion !== "PENDIENTE";

@@ -1,9 +1,9 @@
 /* =========================================================
    Smart Logistics — Trabajador · Historial laboral
    (sistema «Tablero de despacho»)
-   Lectura de indicadores (en css/trabajador.css) y la tabla de
+   Lectura de indicadores (en css/panel.css) y la tabla de
    trabajos completados como un registro de despacho.
-   Requiere css/trabajador.css. Layout: Flexbox y CSS Grid.
+   Requiere css/panel.css. Layout: Flexbox y CSS Grid.
    ========================================================= */
 
 .history-panel {

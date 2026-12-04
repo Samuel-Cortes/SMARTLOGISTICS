@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/ds/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/panel.css">
   <link rel="stylesheet" href="../css/empresa-crear-convocatoria.css">
   <link rel="stylesheet" href="../css/ds/widgets.css">
   <script src="../js/accesibilidad.js" defer></script>
@@ -61,13 +62,13 @@
 
     <main class="dashboard__main posting-main" id="contenido" tabindex="-1">
       <div class="posting">
-        <a class="posting-back" href="convocatorias.html">← Volver a convocatorias</a>
+        <a class="posting-back" href="convocatorias.html">Volver a convocatorias</a>
         <header class="posting-header">
           <div>
             <h1>Editar convocatoria</h1>
             <p>Modifica los datos de la convocatoria activa</p>
           </div>
-          <span class="status-pill status-pill--active" id="posting-status"><span aria-hidden="true">●</span> Activa</span>
+          <span class="status-pill status-pill--active" id="posting-status">Activa</span>
         </header>
 
         <form class="posting-form" id="edit-posting-form" novalidate>
@@ -77,22 +78,22 @@
             <div class="detail-row" data-field="title" data-kind="text">
               <span class="detail-row__label" id="label-title">Cargo / título</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-title">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-title">Editar</button>
             </div>
             <div class="detail-row" data-field="category" data-kind="category">
               <span class="detail-row__label" id="label-category">Categoría</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-category">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-category">Editar</button>
             </div>
             <div class="detail-row" data-field="location" data-kind="text">
               <span class="detail-row__label" id="label-location">Ubicación</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-location">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-location">Editar</button>
             </div>
             <div class="detail-row" data-field="workers" data-kind="number">
               <span class="detail-row__label" id="label-workers">N.° de trabajadores</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-workers">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-workers">Editar</button>
             </div>
             </div>
           </section>
@@ -103,12 +104,12 @@
             <div class="detail-row" data-field="date" data-kind="date">
               <span class="detail-row__label" id="label-date">Fecha</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-date">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-date">Editar</button>
             </div>
             <div class="detail-row" data-field="hours" data-kind="hours">
               <span class="detail-row__label" id="label-hours">Horario</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-hours">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-hours">Editar</button>
             </div>
             </div>
           </section>
@@ -119,7 +120,7 @@
             <div class="detail-row" data-field="pay" data-kind="pay">
               <span class="detail-row__label" id="label-pay">Pago por trabajador</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-pay">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-pay">Editar</button>
             </div>
             </div>
           </section>
@@ -130,17 +131,17 @@
             <div class="detail-row" data-field="description" data-kind="textarea">
               <span class="detail-row__label" id="label-description">Descripción</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-description">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-description">Editar</button>
             </div>
             <div class="detail-row" data-field="requirements" data-kind="list">
               <span class="detail-row__label" id="label-requirements">Requisitos</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-requirements">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-requirements">Editar</button>
             </div>
             <div class="detail-row" data-field="certifications" data-kind="certs">
               <span class="detail-row__label" id="label-certifications">Certificaciones exigidas</span>
               <div class="detail-row__value" data-value></div>
-              <button class="detail-row__edit" type="button" aria-describedby="label-certifications">✏️ Editar</button>
+              <button class="detail-row__edit" type="button" aria-describedby="label-certifications">Editar</button>
             </div>
             </div>
           </section>
@@ -156,8 +157,8 @@
 
   <dialog class="sl-dialog success-dialog" id="saved-dialog" aria-labelledby="saved-title">
     <div class="sl-dialog__body">
-      <span class="success-dialog__icon" aria-hidden="true">✓</span>
-      <h2 id="saved-title">¡Cambios guardados!</h2>
+      <span class="success-dialog__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-circle-check"/></svg></span>
+      <h2 id="saved-title">Cambios guardados</h2>
       <p class="sl-dialog__text">La convocatoria ha sido actualizada correctamente.</p>
       <div class="success-dialog__summary" id="saved-summary"></div>
       <a class="sl-btn sl-btn--primary" href="convocatorias.html">Ver convocatorias</a>

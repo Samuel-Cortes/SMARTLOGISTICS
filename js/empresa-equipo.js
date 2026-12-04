@@ -52,7 +52,7 @@
           <span class="team-avatar candidate-avatar--${SL.colorAvatar(miembro.id)}" aria-hidden="true">${avatar.innerHTML}</span>
           <div class="team-item__body">
             <strong>${SL.escapeHTML(SL.nombreCompleto(miembro))}${soyYo ? ' <span class="team-you">(tú)</span>' : ""} ${etiqueta}</strong>
-            <span>${SL.escapeHTML(miembro.cargo)} · ${SL.escapeHTML(miembro.email || "Sin correo")}</span>
+            <span>${SL.escapeHTML(miembro.cargo)}, ${SL.escapeHTML(miembro.email || "sin correo")}</span>
             <span>En el equipo desde el ${SL.fecha(miembro.created_at)}</span>
           </div>
           ${acciones.length ? `<div class="team-item__actions">${acciones.join("")}</div>` : ""}
@@ -63,10 +63,10 @@
   function pintarInvitaciones() {
     listaInvitaciones.innerHTML = invitaciones.map((invitacion) => `
       <li class="team-item">
-        <span class="team-avatar team-avatar--pending" aria-hidden="true">✉️</span>
+        <span class="team-avatar team-avatar--pending" aria-hidden="true">${SL.icono("mail")}</span>
         <div class="team-item__body">
           <strong>${SL.escapeHTML(invitacion.email)}</strong>
-          <span>${SL.escapeHTML(invitacion.cargo)} · invitada por ${SL.escapeHTML(invitacion.invitada_por || "el titular")}</span>
+          <span>${SL.escapeHTML(invitacion.cargo)}, invitada por ${SL.escapeHTML(invitacion.invitada_por || "el titular")}</span>
           <span>Vence el ${SL.fecha(invitacion.expira_en)}</span>
         </div>
         ${esTitular ? `<div class="team-item__actions"><button type="button" class="team-action team-action--danger" data-accion="revocar" data-id="${invitacion.id}">Revocar</button></div>` : ""}

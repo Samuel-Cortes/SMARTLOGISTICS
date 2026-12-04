@@ -3,7 +3,7 @@
    (sistema «Tablero de despacho»)
    Asignación directa pendiente en navy, filtros por estado, filas de
    postulaciones y diálogos de cancelación, rechazo y resumen.
-   Requiere css/trabajador.css. Layout: Flexbox y CSS Grid.
+   Requiere css/panel.css. Layout: Flexbox y CSS Grid.
    ========================================================= */
 
 /* ---------- Asignación directa pendiente ---------- */
