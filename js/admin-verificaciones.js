@@ -50,7 +50,7 @@
     let expedicion = "";
     if (doc.fecha_expedicion) {
       const dias = diasDesde(doc.fecha_expedicion);
-      expedicion = ` · expedido el ${SL.fecha(doc.fecha_expedicion)} (hace ${dias} ${dias === 1 ? "día" : "días"})`
+      expedicion = `, expedido el ${SL.fecha(doc.fecha_expedicion)} (hace ${dias} ${dias === 1 ? "día" : "días"})`
         + (dias > 30 ? ' <span class="admin-tag admin-tag--danger">Más de 30 días</span>' : "");
     }
     const acciones = [`<button type="button" class="admin-btn admin-btn--ghost" data-ver="${doc.id}">Ver documento</button>`];
@@ -60,7 +60,7 @@
       <li class="admin-doc">
         <div class="admin-doc__body">
           <strong>${TIPOS[doc.tipo]} ${ESTADOS[doc.estado]}</strong>
-          <span>${SL.escapeHTML(doc.nombre_archivo)} · ${tamano(doc.tamano_bytes)} · cargado el ${SL.escapeHTML(Admin.fechaHora(doc.subido_en))}${doc.subido_por ? ` por ${SL.escapeHTML(doc.subido_por)}` : ""}${expedicion}</span>
+          <span>${SL.escapeHTML(doc.nombre_archivo)}, ${tamano(doc.tamano_bytes)}, cargado el ${SL.escapeHTML(Admin.fechaHora(doc.subido_en))}${doc.subido_por ? ` por ${SL.escapeHTML(doc.subido_por)}` : ""}${expedicion}</span>
           ${doc.estado === "RECHAZADO" && doc.motivo_rechazo ? `<span class="admin-doc__reason">Motivo: ${SL.escapeHTML(doc.motivo_rechazo)}</span>` : ""}
         </div>
         <div class="admin-doc__actions">${acciones.join("")}</div>
@@ -89,9 +89,9 @@
             <div class="admin-company__head">
               <div>
                 <h2>${SL.escapeHTML(empresa.razon_social)}</h2>
-                <p>NIT ${SL.escapeHTML(empresa.nit || "sin registrar")} · ${aprobados} de 3 documentos aprobados</p>
+                <p>NIT ${SL.escapeHTML(empresa.nit || "sin registrar")}. ${aprobados} de 3 documentos aprobados</p>
               </div>
-              <div class="admin-company__tags">${empresa.verificada ? '<span class="admin-tag admin-tag--ok">✓ Verificada</span>' : '<span class="admin-tag admin-tag--muted">Sin verificar</span>'}</div>
+              <div class="admin-company__tags">${empresa.verificada ? '<span class="admin-tag admin-tag--ok">Verificada</span>' : '<span class="admin-tag admin-tag--muted">Sin verificar</span>'}</div>
             </div>
             <ul class="admin-doc-list">
               ${docs.sort((a, b) => ORDEN.indexOf(a.tipo) - ORDEN.indexOf(b.tipo)).map(filaDocumento).join("")}
@@ -99,7 +99,7 @@
             ${faltan.length ? `<p class="admin-doc__missing">Aún no carga: ${faltan.join(", ")}.</p>` : ""}
           </li>`;
       }).join("")
-      : `<li class="sl-empty">${filtro === "PENDIENTES" ? "No hay documentos por revisar. 🎉" : "Ninguna empresa ha cargado documentos todavía."}</li>`;
+      : `<li class="sl-empty">${filtro === "PENDIENTES" ? "No hay documentos por revisar." : "Ninguna empresa ha cargado documentos todavía."}</li>`;
   }
 
   async function cargar() {
@@ -180,7 +180,7 @@
       dialogo.close();
       const femenino = doc.tipo === "CEDULA_REPRESENTANTE";
       avisar(`${TIPOS[doc.tipo]} de «${doc.razon_social}» ${aprobar ? "aprobad" : "rechazad"}${femenino ? "a" : "o"}.`
-        + (resultado.verificada ? " La empresa ya está verificada. ✓" : ""));
+        + (resultado.verificada ? " La empresa ya está verificada." : ""));
       await cargar();
     } catch (error) {
       console.error(error);

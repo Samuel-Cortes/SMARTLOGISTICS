@@ -31,15 +31,15 @@
     listaEmpresas.innerHTML = empresas.value.length
       ? empresas.value.map((empresa) => `
         <li class="admin-item">
-          <span class="admin-item__icon" aria-hidden="true">🏢</span>
+          <span class="admin-item__icon" aria-hidden="true">${SL.icono("building-2")}</span>
           <div class="admin-item__body">
-            <strong>${SL.escapeHTML(empresa.razon_social)}${Admin.etiquetaEstado(empresa.estado_validacion)}${empresa.verificada ? ' <span class="admin-tag admin-tag--ok">✓ Verificada</span>' : ""}</strong>
-            <span>${SL.escapeHTML([empresa.sector, empresa.ciudad].filter(Boolean).join(" · "))}</span>
+            <strong>${SL.escapeHTML(empresa.razon_social)}${Admin.etiquetaEstado(empresa.estado_validacion)}${empresa.verificada ? ' <span class="admin-tag admin-tag--ok">Verificada</span>' : ""}</strong>
+            <span>${SL.escapeHTML([empresa.sector, empresa.ciudad].filter(Boolean).join(", "))}</span>
             <span>${SL.escapeHTML(empresa.correo || "Sin correo")}</span>
           </div>
           <div class="admin-item__meta">
             <span>${SL.fecha(empresa.created_at)}</span>
-            <span>${empresa.coordinadores} coord. · ${empresa.convocatorias} conv.</span>
+            <span>${empresa.coordinadores} coord., ${empresa.convocatorias} conv.</span>
           </div>
         </li>`).join("")
       : '<li class="sl-empty">Aún no hay empresas registradas.</li>';

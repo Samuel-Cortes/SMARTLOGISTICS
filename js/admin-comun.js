@@ -78,13 +78,13 @@ const Admin = (() => {
     return { session, yo };
   }
 
-  // Fecha y hora local legibles: "1 Dic 2026 · 16:45"
+  // Fecha y hora local legibles: "1 Dic 2026, 16:45"
   function fechaHora(iso) {
     if (!iso) return "";
     const fecha = new Date(iso);
     const hora = fecha.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
     const local = new Date(fecha.getTime() - fecha.getTimezoneOffset() * 60000).toISOString();
-    return `${SL.fecha(local)} · ${hora}`;
+    return `${SL.fecha(local)}, ${hora}`;
   }
 
   function accion(clave) {
