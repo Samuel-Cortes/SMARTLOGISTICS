@@ -69,7 +69,7 @@
   min-height: 0;
 }
 
-/* ---------- Marca (hueco del logotipo) ---------- */
+/* ---------- Marca ---------- */
 .sidebar__logo {
   display: flex;
   align-items: center;
@@ -87,22 +87,11 @@
   place-items: center;
   width: var(--brand-mark-size);
   height: var(--brand-mark-size);
-  border-radius: var(--r-2);
-  background: var(--brand-logo) center / contain no-repeat, var(--accent);
-  color: var(--on-accent);
 }
 
 .sidebar .brand__mark svg {
-  width: 70%;
-  height: 70%;
-}
-
-.sidebar .brand--logo .brand__mark {
-  background: var(--brand-logo) center / contain no-repeat;
-}
-
-.sidebar .brand--logo .brand__mark svg {
-  display: none;
+  width: 100%;
+  height: 100%;
 }
 
 .sidebar .brand__name {

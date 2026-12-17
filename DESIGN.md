@@ -270,7 +270,7 @@ Red de corredores entre 12 ciudades de Colombia sobre una cuadrícula de latitud
 Tinte navy al 30% con desenfoque de 14px, saturación 180% y brillo 1,1; borde interior, reflejo superior, canto con brillo desigual y un reflejo que sigue al puntero. En Chromium se suma una distorsión SVG real del fondo. Variantes: barra superior densa (tinta al 84%) y vidrio claro para la barra del área de trabajo. Con transparencia reducida o sin soporte, se vuelve opaco.
 
 ### Marca
-Hueco fijo de 32px (radio 8px) más el nombre en Archivo 800 a ancho 75. Mientras no llegue el logotipo, el hueco muestra una marca provisional de dos nodos y una ruta en tinta sobre naranja; el logo entra definiendo una sola variable y nada se mueve.
+Isotipo de 36px (`--brand-mark-size`) más el nombre en Archivo 800 a ancho 75. El isotipo es plano, sin gradientes: aro y barra alta en el color del texto (tinta sobre concreto, claro sobre navy), barra baja al 55% y cola siempre en naranja. Vive en el sprite como `#i-isotipo`; los archivos sueltos están en `assets/brand/`. El favicon lo lleva sobre una placa navy y a 16px pierde las barras.
 
 ## Do's and Don'ts
 
