@@ -509,11 +509,6 @@
   --brand-mark-size: 48px;
 }
 
-.p-brand-slot .brand__mark {
-  outline: 1.5px dashed var(--text-3);
-  outline-offset: 6px;
-}
-
 /* ---------- Muestra de panel (Operate) sobre navy ---------- */
 .p-panel-band {
   position: relative;

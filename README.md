@@ -319,7 +319,8 @@ SMARTLOGISTICS/
 ├── supabase/
 │   ├── migrations/              # Esquema, RLS y reglas de negocio (SQL)
 │   └── seed.sql                 # Datos y cuentas de demostración
-├── assets/                      # Íconos exportados de Figma
+├── favicon.ico                  # Favicon para navegadores sin soporte de SVG
+├── assets/                      # Íconos y marca (brand/: isotipo y favicons)
 └── docs/                        # Documento de ingeniería, diagramas y capturas del prototipo
 ```
 

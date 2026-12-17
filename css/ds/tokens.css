@@ -146,10 +146,8 @@
   --dur-base: 240ms;
   --dur-slow: 400ms;
 
-  /* ---------- Marca: hueco para el logotipo ---------- */
-  /* Cuando llegue el logo: --brand-logo: url("../../assets/brand/logo.svg"); */
-  --brand-logo: none;
-  --brand-mark-size: 32px;
+  /* ---------- Marca ---------- */
+  --brand-mark-size: 36px;
 
   color-scheme: light;
 }
